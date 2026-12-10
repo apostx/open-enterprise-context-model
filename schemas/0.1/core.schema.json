@@ -50,15 +50,28 @@
       "properties": {
         "url": { "type": "string", "format": "uri" },
         "title": { "$ref": "#/$defs/nonEmptyString" },
-        "type": { "$ref": "#/$defs/nonEmptyString" }
+        "type": { "$ref": "#/$defs/nonEmptyString" },
+        "formats": { "$ref": "#/$defs/linkFormats" }
       },
       "patternProperties": { "^x-": true },
       "additionalProperties": false
     },
     "formats": {
-      "description": "Format blocks: data that only one export format needs, keyed by format identifier. No format blocks are defined yet in this version.",
+      "description": "Format blocks: data that only one export format needs, keyed by format identifier.",
       "type": "object",
-      "properties": {},
+      "properties": {
+        "backstage": { "$ref": "formats/backstage.schema.json" },
+        "calm": { "$ref": "formats/calm.schema.json" },
+        "structurizr": { "$ref": "formats/structurizr.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "linkFormats": {
+      "description": "Format blocks of a link, keyed by format identifier.",
+      "type": "object",
+      "properties": {
+        "backstage": { "$ref": "formats/backstage.schema.json#/$defs/link" }
+      },
       "additionalProperties": false
     },
     "entity": {

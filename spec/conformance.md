@@ -64,3 +64,5 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `wrong-reference-type`       | error    | A reference names an entity of a type the member does not allow.                                                              |
 | `ambiguous-reference`        | warning  | A `local-id` reference resolves in the model's namespace while the root namespace has an entity of the same local identifier. |
 | `containment-cycle`          | error    | A containment hierarchy, such as a `parent` chain, forms a cycle.                                                             |
+| `export-missing-member`      | error    | An exporter needs a member that the entity does not have, such as the owner a format requires.                                |
+| `export-invalid-name`        | error    | An identifier or value cannot be written in the export format, or two become the same there.                                  |

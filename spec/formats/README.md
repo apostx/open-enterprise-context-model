@@ -3,18 +3,18 @@
 Export targets of the model. A format is officially supported, for a version of it, only when the
 requirements of [Conformance](../conformance.md#format-support) are met.
 
-| Format            | Identifier    | Knowledge exported                                           | Status  |
-| ----------------- | ------------- | ------------------------------------------------------------ | ------- |
-| Backstage Catalog | `backstage`   | Domains, systems, components, APIs, resources, groups, users | planned |
-| FINOS CALM        | `calm`        | Architecture, deployment, flows                              | planned |
-| Structurizr       | `structurizr` | Architecture (C4), deployment, flows                         | planned |
-| DBML              | `dbml`        | Database structure                                           | planned |
-| JSON Schema       | `json-schema` | Data types                                                   | planned |
-| OpenAPI           | `openapi`     | HTTP APIs                                                    | planned |
-| AsyncAPI          | `asyncapi`    | Messaging                                                    | planned |
-| Protocol Buffers  | `protobuf`    | gRPC services and messages                                   | planned |
-| GraphQL SDL       | `graphql`     | GraphQL schemas                                              | planned |
-| Apache Avro       | `avro`        | Data types                                                   | planned |
+| Format                            | Identifier    | Knowledge exported                                           | Status                                       |
+| --------------------------------- | ------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no APIs before the contracts module |
+| FINOS CALM                        | `calm`        | Architecture, deployment, flows                              | planned                                      |
+| Structurizr                       | `structurizr` | Architecture (C4), deployment, flows                         | planned                                      |
+| DBML                              | `dbml`        | Database structure                                           | planned                                      |
+| JSON Schema                       | `json-schema` | Data types                                                   | planned                                      |
+| OpenAPI                           | `openapi`     | HTTP APIs                                                    | planned                                      |
+| AsyncAPI                          | `asyncapi`    | Messaging                                                    | planned                                      |
+| Protocol Buffers                  | `protobuf`    | gRPC services and messages                                   | planned                                      |
+| GraphQL SDL                       | `graphql`     | GraphQL schemas                                              | planned                                      |
+| Apache Avro                       | `avro`        | Data types                                                   | planned                                      |
 
 ## Page of a format
 

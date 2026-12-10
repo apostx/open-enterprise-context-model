@@ -58,11 +58,12 @@ npm run oecm -- validate path/to/oecm.yaml   # report problems as file:line:colu
 npm run oecm -- resolve path/to/oecm.yaml    # print the normalized form
 npm run oecm -- bundle path/to/oecm.yaml     # write one self-contained document
 npm run oecm -- lock path/to/oecm.yaml       # pin included https content in oecm.lock.json
+npm run oecm -- export path/to/oecm.yaml --format backstage -o out   # write catalog-info.yaml
 ```
 
 `oecm validate --partial` checks a team's model on its own, reporting references to entities that
 other models define as warnings. [`examples/platform`](examples/platform/README.md) shows a model
-split over several documents.
+split over several documents. The [formats](spec/formats/README.md) page lists the export formats.
 
 ## Repository layout
 
@@ -73,6 +74,7 @@ split over several documents.
 | [`docs/requirements.md`](docs/requirements.md) | Requirements                                      |
 | [`docs/adr/`](docs/adr/README.md)              | Architecture decision records                     |
 | `packages/core`                                | Parsing, composition, validation, normalized form |
+| `packages/export`                              | Exporters                                         |
 | `packages/cli`                                 | The `oecm` command                                |
 | `examples/`                                    | Example models                                    |
 

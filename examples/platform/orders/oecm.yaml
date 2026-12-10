@@ -5,6 +5,7 @@ name: Orders service
 groups:
   team:
     name: Orders team
+    kind: team
     parent: /platform
     email: orders@example.com
 domains:

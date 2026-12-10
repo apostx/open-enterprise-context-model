@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/formats/calm.schema.json",
+  "title": "OECM format block: FINOS CALM",
+  "description": "Data of an entity that only CALM needs.",
+  "type": "object",
+  "properties": {
+    "nodeType": {
+      "description": "The node-type, when the exporter's mapping from the entity's kind does not fit.",
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "description": "Entries added to the metadata of the node or relationship.",
+      "type": "object"
+    },
+    "controls": {
+      "description": "Controls of the node or relationship, as CALM writes them: requirement and configuration per control identifier.",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

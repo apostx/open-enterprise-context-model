@@ -23,5 +23,6 @@ systems:
     name: Payment provider
     summary: Takes card payments for the shop.
     external: true
+    owner: platform
 environments: { $include: ./deployment.yaml#/environments }
 resources: { $include: ./deployment.yaml#/resources }
