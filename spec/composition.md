@@ -90,7 +90,8 @@ components:
 - When the same model is reached more than once (the same include target), it is aggregated once.
   Reaching it under different namespaces is an error.
 - A model can be validated on its own: references to entities that only other models define are
-  then reported as unresolved, which a tool MAY report as warnings for a model checked alone.
+  then reported as unresolved, which a tool MAY report as warnings for a model checked alone
+  (`oecm validate --partial`).
 
 ## Remote content and the lock file
 
@@ -114,7 +115,7 @@ document unless a tool is told otherwise:
 - A tool MAY cache pinned content by digest and use the cache instead of the network, so that a
   pinned model can be resolved offline.
 - Tools offer a way to create and update lock entries, which fetches the content and records its
-  digest.
+  digest (`oecm lock`).
 
 ## Limits
 
@@ -126,7 +127,8 @@ documents expand without bound.
 
 The normalized form is the layout-independent JSON form of a resolved model:
 
-- the members of the root model except `$schema`, `namespace` and `models`;
+- the members of the root model except `$schema`, `namespace` and `models`; the other members of
+  nested models (such as their `name`) describe the layout and are not part of it;
 - one member per collection that has entities in any model, holding the entities of all models,
   keyed by **qualified identifier**;
 - every reference written in qualified form: `namespace/local-id`, or `local-id` for an entity of

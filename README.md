@@ -57,7 +57,12 @@ npm install
 npm run oecm -- validate path/to/oecm.yaml   # report problems as file:line:column
 npm run oecm -- resolve path/to/oecm.yaml    # print the normalized form
 npm run oecm -- bundle path/to/oecm.yaml     # write one self-contained document
+npm run oecm -- lock path/to/oecm.yaml       # pin included https content in oecm.lock.json
 ```
+
+`oecm validate --partial` checks a team's model on its own, reporting references to entities that
+other models define as warnings. [`examples/platform`](examples/platform/README.md) shows a model
+split over several documents.
 
 ## Repository layout
 

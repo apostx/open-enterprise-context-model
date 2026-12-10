@@ -191,8 +191,8 @@ members whose names start with `x-`. Their values are any JSON. Names SHOULD hav
 `x-<vendor>-<name>`. Maps whose keys are data (collections, `properties`, `formats`) do not take
 extensions.
 
-Tools MUST preserve extensions when they resolve, bundle and normalize models, and MUST ignore
-extensions they do not know.
+Tools MUST preserve extensions when they resolve and bundle models, and in the normalized form
+wherever it keeps the object that holds them; they MUST ignore extensions they do not know.
 
 ## Schema annotations
 

@@ -6,6 +6,7 @@
   "$defs": {
     "domain": {
       "description": "A business area, such as payments or customer accounts.",
+      "type": "object",
       "$ref": "../core.schema.json#/$defs/ownedEntity",
       "properties": {
         "kind": {
@@ -28,6 +29,7 @@
     },
     "group": {
       "description": "A unit of the organisation: a team, a department, a business unit or the organisation itself.",
+      "type": "object",
       "$ref": "../core.schema.json#/$defs/entity",
       "properties": {
         "kind": {
@@ -60,6 +62,7 @@
     },
     "person": {
       "description": "A person of the organisation, such as an owner or a team member.",
+      "type": "object",
       "$ref": "../core.schema.json#/$defs/entity",
       "properties": {
         "email": {

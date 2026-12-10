@@ -38,7 +38,7 @@
     "properties": {
       "description": "Further facts as key-value pairs.",
       "type": "object",
-      "propertyNames": { "minLength": 1 },
+      "propertyNames": { "type": "string", "minLength": 1 },
       "additionalProperties": {
         "type": ["string", "number", "boolean"]
       }
@@ -82,6 +82,7 @@
     },
     "ownedEntity": {
       "description": "Members of entities that people build, run or are responsible for.",
+      "type": "object",
       "$ref": "#/$defs/entity",
       "properties": {
         "owner": {
@@ -97,6 +98,7 @@
     },
     "relationship": {
       "description": "A typed relationship between two entities that no specialised collection covers.",
+      "type": "object",
       "$ref": "#/$defs/entity",
       "required": ["type", "source", "target"],
       "properties": {

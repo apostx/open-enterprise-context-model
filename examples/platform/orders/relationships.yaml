@@ -1,0 +1,4 @@
+ordering-depends-on-payments:
+  type: depends-on
+  source: ordering
+  target: /payments

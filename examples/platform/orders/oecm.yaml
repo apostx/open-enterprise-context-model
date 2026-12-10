@@ -1,0 +1,18 @@
+# Owned by the orders team; validated on its own with "oecm validate --partial".
+oecm: '0.1'
+namespace: orders
+name: Orders service
+groups:
+  team:
+    name: Orders team
+    parent: /platform
+    email: orders@example.com
+domains:
+  ordering:
+    name: Ordering
+    summary: Taking and tracking orders.
+    owner: team
+    parent: /commerce
+    tags: [core, { $include: ../tags.yaml#/0 }]
+    lifecycle: active
+relationships: { $include: ./relationships.yaml }

@@ -3,6 +3,7 @@
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/model.schema.json",
   "title": "OECM model 0.1",
   "description": "A resolved OECM model (all includes replaced). The root model states the version in 'oecm'.",
+  "type": "object",
   "$ref": "#/$defs/model",
   "required": ["oecm"],
   "$defs": {
