@@ -66,3 +66,4 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `containment-cycle`          | error    | A containment hierarchy, such as a `parent` chain, forms a cycle.                                                             |
 | `export-missing-member`      | error    | An exporter needs a member that the entity does not have, such as the owner a format requires.                                |
 | `export-invalid-name`        | error    | An identifier or value cannot be written in the export format, or two become the same there.                                  |
+| `export-ignored-member`      | warning  | A member of a format block does not apply to what the entity becomes in the format; the exporter leaves it out.               |

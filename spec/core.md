@@ -22,16 +22,18 @@ Files SHOULD be encoded in UTF-8. JSON documents SHOULD use the extension `.json
 
 A model is an object with these members:
 
-| Member        | Type            | Description                                                                                         |
-| ------------- | --------------- | --------------------------------------------------------------------------------------------------- |
-| `$schema`     | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                               |
-| `oecm`        | string          | The version of the specification the model is written for. REQUIRED in the root model.              |
-| `name`        | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                   |
-| `description` | Markdown text   | OPTIONAL. What the model covers.                                                                    |
-| `namespace`   | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).             |
-| `models`      | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)). |
-| collections   | map of entities | One member per collection of the [modules](modules/README.md), such as `components`.                |
-| `x-*`         | any             | [Extensions](#extensions).                                                                          |
+| Member        | Type            | Description                                                                                               |
+| ------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| `$schema`     | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                                     |
+| `oecm`        | string          | The version of the specification the model is written for. REQUIRED in the root model.                    |
+| `name`        | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                         |
+| `description` | Markdown text   | OPTIONAL. What the model covers.                                                                          |
+| `links`       | list of links   | OPTIONAL. Where to read more about the model ([Links](#links)), such as its decision records.             |
+| `formats`     | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)). |
+| `namespace`   | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).                   |
+| `models`      | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)).       |
+| collections   | map of entities | One member per collection of the [modules](modules/README.md), such as `components`.                      |
+| `x-*`         | any             | [Extensions](#extensions).                                                                                |
 
 No other members are allowed. Collections that would be empty MAY be left out.
 
@@ -140,11 +142,12 @@ Known lifecycle values:
 
 ### Links
 
-| Member  | Type   | Description                                                                   |
-| ------- | ------ | ----------------------------------------------------------------------------- |
-| `url`   | URI    | REQUIRED. Absolute URI of the resource.                                       |
-| `title` | string | What the link opens.                                                          |
-| `type`  | string | What kind of resource it is, such as `documentation`, `runbook`, `dashboard`. |
+| Member    | Type          | Description                                                                                                              |
+| --------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `url`     | URI           | REQUIRED. Absolute URI of the resource.                                                                                  |
+| `title`   | string        | What the link opens.                                                                                                     |
+| `type`    | string        | What kind of resource it is, such as `documentation`, `runbook`, `dashboard`; `adr` for an architecture decision record. |
+| `formats` | format blocks | Data of the link that only one export format needs ([Format blocks](#format-blocks)).                                    |
 
 ### Text
 
@@ -178,8 +181,8 @@ form cycles. Containment hierarchies, such as a chain of `parent` references, MU
 
 ## Format blocks
 
-The `formats` member of an entity, and of inner objects where a module allows it, maps format
-identifiers to format blocks: data that only that export format needs, such as tool-specific
+The `formats` member of a model, of an entity, and of inner objects where a module allows it, maps
+format identifiers to format blocks: data that only that export format needs, such as tool-specific
 annotations of a catalog. Each [format](formats/README.md) defines its identifier and the schema
 of its block. Keys that are not identifiers of a format of this version are errors. Presentation
 data (views, styles, layouts, colours) is not part of the model and has no format block.

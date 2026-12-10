@@ -24,6 +24,16 @@
         "description": {
           "$ref": "core.schema.json#/$defs/markdown"
         },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "core.schema.json#/$defs/link"
+          },
+          "uniqueItems": true
+        },
+        "formats": {
+          "$ref": "core.schema.json#/$defs/formats"
+        },
         "namespace": {
           "$ref": "core.schema.json#/$defs/namespace"
         },

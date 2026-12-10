@@ -1,0 +1,139 @@
+# FINOS CALM
+
+Identifier: `calm`. Status: **partial**. Every construct of architecture documents has a place in
+the model, except flows, which come with the flows module.
+
+- **Version:** CALM 1.3 architecture documents.
+- **Validator:** the export tests check every architecture with the schema of `@finos/calm-schema`
+  1.3.0 and with the reference rules of the CALM validator: unique identifiers, relationships that
+  name existing nodes and interfaces, and nodes that some relationship names. The example's
+  architecture also passes `calm validate --strict` of `@finos/calm-cli`.
+- **Output:** one file, `architecture.json`.
+
+## Coverage matrix
+
+### Architecture
+
+| CALM            | Model                                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `$schema`       | Always `https://calm.finos.org/release/1.3/meta/calm.json`.                                                           |
+| `nodes`         | Actors, systems, components, environments and resources: see [Nodes](#nodes).                                         |
+| `relationships` | Interactions, `depends-on` relationships, containment and deployments: see [Relationships](#relationships).           |
+| `metadata`      | The model's `name`, `description`, `links` other than decision records, and extensions, plus `formats.calm.metadata`. |
+| `controls`      | The model's `formats.calm.controls`.                                                                                  |
+| `flows`         | Business flows: the flows module (planned).                                                                           |
+| `adrs`          | The URLs of the model's `links` of type `adr`.                                                                        |
+
+### Nodes
+
+| CALM                            | Model                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `unique-id`                     | The qualified identifier.                                                                                                       |
+| `node-type`                     | See [Node types](#node-types).                                                                                                  |
+| `name`                          | `name`, else the local identifier.                                                                                              |
+| `description`                   | `summary`, else `description`, else the name.                                                                                   |
+| `details.detailed-architecture` | `formats.calm.detailedArchitecture`                                                                                             |
+| `details.required-pattern`      | `formats.calm.requiredPattern`                                                                                                  |
+| `interfaces`                    | The interfaces that the node provides: see [Interfaces](#interfaces).                                                           |
+| `controls`                      | `formats.calm.controls`                                                                                                         |
+| `metadata`                      | The members that CALM has no field for, such as `owner`, `lifecycle`, `technologies` or `domain`, plus `formats.calm.metadata`. |
+
+### Node types
+
+`formats.calm.nodeType`, when set, is the node type. Otherwise:
+
+| CALM node type                                         | Model                                                                   |
+| ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `actor`                                                | Actors. Their `kind` stays in the metadata.                             |
+| `system`                                               | Systems. Their `kind` stays in the metadata.                            |
+| `ecosystem`                                            | `formats.calm.nodeType`, such as on a system that groups other systems. |
+| `service`, `database`, `network`, `ldap`, `data-asset` | Components and resources whose `kind` is that value.                    |
+| `webclient`                                            | Components whose `kind` is `website` or `webclient`.                    |
+| other node types                                       | The `kind` of components and resources; `environment` for environments. |
+
+### Interfaces
+
+| CALM                                             | Model                                                                                                                                           |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unique-id`                                      | The interface's qualified identifier.                                                                                                           |
+| Interface type: further members                  | `name`; `description` from `summary`, else `description`; `protocol`; `version`; `metadata` with the other members and `formats.calm.metadata`. |
+| Interface definition: `definition-url`, `config` | `formats.calm.definitionUrl` and `formats.calm.config`.                                                                                         |
+
+### Relationships
+
+| CALM                            | Model                                                                                                                                                                                                                |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unique-id`                     | The qualified identifier of the interaction, relationship or deployment; `<container>:composed-of` and `<container>:deployed-in` for containment; `<deployment>:<resource>` when a deployment has several resources. |
+| `description`                   | `summary`, else `description`, else `name`.                                                                                                                                                                          |
+| `relationship-type.interacts`   | Interactions whose source is an actor: the actor, and the target as the node (the provider of a target interface, which stays in the metadata).                                                                      |
+| `relationship-type.connects`    | Other interactions, and `depends-on` relationships between nodes and interfaces: `source` and `destination`, with `interfaces` when an end is an interface.                                                          |
+| `relationship-type.composed-of` | Systems with the systems (`parent`) and components (`system`) inside them; components with their inner modules (`parent`).                                                                                           |
+| `relationship-type.deployed-in` | Environments with their resources (`environment`); resources with the resources inside them (`parent`); deployments in each of their resources, or else in their environment.                                        |
+| `relationship-type.options`     | Choices between alternatives, which CALM patterns offer: not model data.                                                                                                                                             |
+| `protocol`                      | The `protocol` of an interaction when it is one of CALM's protocols, compared without case; other protocols stay in the metadata.                                                                                    |
+| `controls`                      | `formats.calm.controls`                                                                                                                                                                                              |
+| `metadata`                      | The members that CALM has no field for, such as `style`, `technologies`, or the `version`, `instances`, `endpoints` and `healthChecks` of deployments, plus `formats.calm.metadata`.                                 |
+
+### Controls
+
+Controls are written as `formats.calm.controls` holds them: control identifiers, each with a
+`description` and `requirements` (`requirement-url`, and `config-url` or `config`).
+
+### Other CALM documents
+
+| CALM                 | Model                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| Patterns             | Rules that architectures must follow: not model data. Nodes can name one (`requiredPattern`). |
+| Control requirements | Documents that controls name by URL.                                                          |
+| Decorators           | Supplementary data for several nodes and relationships: outside version 0.1.                  |
+| Timelines            | Architecture states over time: outside version 0.1.                                           |
+| Evidence             | Evidence that controls are met: outside version 0.1.                                          |
+
+## Format block
+
+Schema: [`formats/calm.schema.json`](../../schemas/0.1/formats/calm.schema.json). Which members
+apply depends on what the entity, or the model, becomes:
+
+| Member                 | Applies to                                  | Description                                                                     |
+| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `nodeType`             | nodes                                       | The node type, instead of the derived one.                                      |
+| `detailedArchitecture` | nodes                                       | Where the CALM architecture that details the node is.                           |
+| `requiredPattern`      | nodes                                       | Where the CALM pattern is that the detailed architecture must follow.           |
+| `definitionUrl`        | interfaces                                  | Where the schema is that the interface's configuration follows. Needs `config`. |
+| `config`               | interfaces                                  | The interface's configuration. Needs `definitionUrl`.                           |
+| `controls`             | nodes, relationships, the model             | Controls, as CALM writes them.                                                  |
+| `metadata`             | nodes, relationships, interfaces, the model | Entries of the metadata. They win over the ones the exporter writes.            |
+
+Nodes are actors, systems, components, environments and resources; relationships are
+interactions, relationships and deployments.
+
+```yaml
+components:
+  ledger:
+    name: Ledger
+    kind: service
+    formats:
+      calm:
+        controls:
+          audit:
+            description: Every change is audited
+            requirements:
+              - requirement-url: https://controls.example.com/audit.json
+                config: { retention-days: 90 }
+```
+
+## Export
+
+The exporter reports:
+
+- `export-missing-member` when a component or resource has no `kind` and no
+  `formats.calm.nodeType`, as CALM needs a node type;
+- `export-ignored-member` for each member of a format block that does not apply, such as
+  `nodeType` of an interaction, or `metadata` of an interface with `definitionUrl`.
+
+### Not in the architecture
+
+CALM has no place for domains, groups, people, repositories and log sources, so the exporter leaves
+them out; their identifiers can appear in the metadata, such as `owner` or `source`. It also leaves
+out relationships of other types than `depends-on`, relationships between entities that are not
+nodes or interfaces, and deployments with neither resources nor environment.
