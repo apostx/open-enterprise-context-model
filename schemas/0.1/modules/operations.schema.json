@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/modules/operations.schema.json",
+  "title": "OECM operations module",
+  "description": "Knowledge for running systems: where their logs are.",
+  "$defs": {
+    "logSource": {
+      "description": "A place where the logs of a component, deployment or resource can be found.",
+      "type": "object",
+      "$ref": "../core.schema.json#/$defs/entity",
+      "properties": {
+        "subject": {
+          "description": "What writes the logs.",
+          "$ref": "../core.schema.json#/$defs/reference",
+          "x-oecm-ref": {
+            "types": ["system", "component", "deployment", "resource"]
+          }
+        },
+        "kind": {
+          "description": "What the logs record, such as application, access or audit. Other values are allowed.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "format": {
+          "description": "How entries are written, such as json, logfmt or text. Other values are allowed.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "location": {
+          "description": "Where the logs are kept, such as an index, a log group or a path; links point to search pages.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        }
+      },
+      "required": ["subject"],
+      "unevaluatedProperties": false
+    },
+    "logSources": {
+      "type": "object",
+      "x-oecm-collection": "log-source",
+      "propertyNames": {
+        "$ref": "../core.schema.json#/$defs/localId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/logSource"
+      }
+    }
+  }
+}

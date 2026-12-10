@@ -11,3 +11,17 @@ people: { $include: ./org/people.yaml }
 domains:
   commerce: { $include: ./domains.yaml#/commerce }
   payments: { $include: ./domains.yaml#/payments }
+actors:
+  customer: { name: Customer, kind: person, external: true }
+systems:
+  shop:
+    name: Example shop
+    summary: Where customers buy from Example Corp.
+    domain: commerce
+    owner: platform
+  payment-provider:
+    name: Payment provider
+    summary: Takes card payments for the shop.
+    external: true
+environments: { $include: ./deployment.yaml#/environments }
+resources: { $include: ./deployment.yaml#/resources }

@@ -18,20 +18,68 @@
           "description": "The version of the specification the model is written for.",
           "const": "0.1"
         },
-        "name": { "$ref": "core.schema.json#/$defs/nonEmptyString" },
-        "description": { "$ref": "core.schema.json#/$defs/markdown" },
-        "namespace": { "$ref": "core.schema.json#/$defs/namespace" },
+        "name": {
+          "$ref": "core.schema.json#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "core.schema.json#/$defs/markdown"
+        },
+        "namespace": {
+          "$ref": "core.schema.json#/$defs/namespace"
+        },
         "models": {
           "description": "Nested models aggregated into this one.",
           "type": "array",
-          "items": { "$ref": "#/$defs/model" }
+          "items": {
+            "$ref": "#/$defs/model"
+          }
         },
-        "relationships": { "$ref": "core.schema.json#/$defs/relationships" },
-        "domains": { "$ref": "modules/business.schema.json#/$defs/domains" },
-        "groups": { "$ref": "modules/business.schema.json#/$defs/groups" },
-        "people": { "$ref": "modules/business.schema.json#/$defs/people" }
+        "relationships": {
+          "$ref": "core.schema.json#/$defs/relationships"
+        },
+        "domains": {
+          "$ref": "modules/business.schema.json#/$defs/domains"
+        },
+        "groups": {
+          "$ref": "modules/business.schema.json#/$defs/groups"
+        },
+        "people": {
+          "$ref": "modules/business.schema.json#/$defs/people"
+        },
+        "systems": {
+          "$ref": "modules/architecture.schema.json#/$defs/systems"
+        },
+        "components": {
+          "$ref": "modules/architecture.schema.json#/$defs/components"
+        },
+        "actors": {
+          "$ref": "modules/architecture.schema.json#/$defs/actors"
+        },
+        "interfaces": {
+          "$ref": "modules/architecture.schema.json#/$defs/interfaces"
+        },
+        "interactions": {
+          "$ref": "modules/architecture.schema.json#/$defs/interactions"
+        },
+        "environments": {
+          "$ref": "modules/deployment.schema.json#/$defs/environments"
+        },
+        "resources": {
+          "$ref": "modules/deployment.schema.json#/$defs/resources"
+        },
+        "deployments": {
+          "$ref": "modules/deployment.schema.json#/$defs/deployments"
+        },
+        "logSources": {
+          "$ref": "modules/operations.schema.json#/$defs/logSources"
+        },
+        "repositories": {
+          "$ref": "modules/source.schema.json#/$defs/repositories"
+        }
       },
-      "patternProperties": { "^x-": true },
+      "patternProperties": {
+        "^x-": true
+      },
       "additionalProperties": false
     }
   }
