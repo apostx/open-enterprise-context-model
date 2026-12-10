@@ -1,0 +1,205 @@
+# Core
+
+The core defines how models are written and how their entities are identified and related. The
+[modules](modules/README.md) define the entity types.
+
+## Documents
+
+A document is a JSON text (RFC 8259) or a YAML 1.2 stream with exactly one document, whose root is
+an object. YAML documents MUST stay within what JSON can express:
+
+- every mapping key is a string (a plain scalar key such as `123` is read as the string `"123"`);
+- no mapping has the same key twice;
+- only the tags of the YAML 1.2 core schema are used, and only implicitly;
+- anchors and aliases are not used;
+- the special floating-point values `.inf`, `-.inf` and `.nan` are not used.
+
+Files SHOULD be encoded in UTF-8. JSON documents SHOULD use the extension `.json`, YAML documents
+`.yaml` or `.yml`. A model meant to be found by tools SHOULD be named `oecm.yaml` or
+`<name>.oecm.yaml`.
+
+## Models
+
+A model is an object with these members:
+
+| Member        | Type            | Description                                                                                         |
+| ------------- | --------------- | --------------------------------------------------------------------------------------------------- |
+| `$schema`     | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                               |
+| `oecm`        | string          | The version of the specification the model is written for. REQUIRED in the root model.              |
+| `name`        | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                   |
+| `description` | Markdown text   | OPTIONAL. What the model covers.                                                                    |
+| `namespace`   | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).             |
+| `models`      | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)). |
+| collections   | map of entities | One member per collection of the [modules](modules/README.md), such as `components`.                |
+| `x-*`         | any             | [Extensions](#extensions).                                                                          |
+
+No other members are allowed. Collections that would be empty MAY be left out.
+
+## Versions
+
+The `oecm` member holds `MAJOR.MINOR`, such as `"0.1"`; in YAML it SHOULD be quoted so that it is
+read as a string.
+
+- Before 1.0, every minor version is a separate version: a tool that supports `0.1` refuses `0.2`.
+- From 1.0 on, a minor version only adds optional members and values. A tool reads models of the
+  same major version; it reads a newer minor version with a warning and ignores what it does not
+  know. A tool MAY migrate models of an older major version and refuses newer major versions.
+- A nested model MAY state `oecm`; if it does, the version MUST be the same as the root model's.
+
+## Collections and entities
+
+A collection is a model member whose value is an object that maps local identifiers to entities:
+
+```yaml
+oecm: '0.1'
+domains:
+  payments:
+    name: Payments
+  card-payments:
+    name: Card payments
+    parent: payments
+```
+
+- Each collection holds entities of one entity type, named in the singular (`domains` holds
+  `domain` entities). The modules define the collections, their entity types and their members.
+- The key is the entity's local identifier; an entity has no separate identifier member.
+- Every entity type has the [common members](#common-members); modules add their own.
+- Entities are objects with a fixed set of members, plus [extensions](#extensions).
+
+## Identifiers
+
+### Local identifiers
+
+A local identifier is a string of lowercase ASCII letters and digits, in groups separated by a
+single `-`, `_` or `.`, at most 63 characters long: it matches `^[a-z0-9]+([._-][a-z0-9]+)*$`.
+Identifiers SHOULD NOT change; an entity that is renamed keeps its identifier.
+
+### Namespaces
+
+A namespace has the same syntax as a local identifier.
+
+- A model with a `namespace` member defines its entities in that namespace.
+- A nested model without `namespace` uses the namespace of the model it is nested in.
+- A root model without `namespace` defines its entities in the **root namespace**.
+
+The **qualified identifier** of an entity is `namespace/local-id`, or just `local-id` in the root
+namespace. A qualified identifier names exactly one entity, across all entity types: every entity
+is defined in exactly one place, and other models refer to it.
+
+### References
+
+A reference is a string that names an entity:
+
+| Form                 | Meaning                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------- |
+| `local-id`           | The entity in the namespace of the referring model; if there is none, the one in the root namespace. |
+| `namespace/local-id` | The entity in that namespace.                                                                        |
+| `/local-id`          | The entity in the root namespace.                                                                    |
+
+A reference is resolved in the namespace of the model whose entity contains it, after includes are
+resolved ([Composition](composition.md)). Every member that holds a reference says which entity
+types it may refer to; a reference to a missing entity, or to one of another type, is an error.
+When a `local-id` reference resolves in the referring model's namespace while the root namespace
+also has an entity with that local identifier, validators report a warning; writing `/local-id` or
+`namespace/local-id` removes it.
+
+## Common members
+
+### Every entity
+
+| Member        | Type                            | Description                                                                      |
+| ------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| `name`        | string                          | The name people use for the entity. Tools fall back to the local identifier.     |
+| `summary`     | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews. |
+| `description` | Markdown text                   | Everything else worth reading about the entity.                                  |
+| `aliases`     | list of strings                 | Other names the entity is known by, such as abbreviations and former names.      |
+| `tags`        | list of strings                 | Free labels for grouping and selection.                                          |
+| `properties`  | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.       |
+| `links`       | list of [links](#links)         | Where to read more about the entity.                                             |
+| `formats`     | [format blocks](#format-blocks) | Data that only one export format needs.                                          |
+| `x-*`         | any                             | [Extensions](#extensions).                                                       |
+
+All of them are OPTIONAL. Lists MUST NOT contain the same item twice.
+
+### Owned entities
+
+Entity types that describe things people build, run or are responsible for also have:
+
+| Member      | Type      | Description                                                                                                                            |
+| ----------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `owner`     | reference | The group or person responsible for the entity (`group`, `person`).                                                                    |
+| `lifecycle` | string    | Where the entity is in its life. Known values: `planned`, `experimental`, `active`, `deprecated`, `retired`. Other values are allowed. |
+
+Known lifecycle values:
+
+- `planned`: decided or proposed, not built yet;
+- `experimental`: built, not yet relied upon;
+- `active`: in use (assumed when `lifecycle` is left out);
+- `deprecated`: still in use, being phased out;
+- `retired`: no longer exists; kept for history.
+
+### Links
+
+| Member  | Type   | Description                                                                   |
+| ------- | ------ | ----------------------------------------------------------------------------- |
+| `url`   | URI    | REQUIRED. Absolute URI of the resource.                                       |
+| `title` | string | What the link opens.                                                          |
+| `type`  | string | What kind of resource it is, such as `documentation`, `runbook`, `dashboard`. |
+
+### Text
+
+- Members documented as **Markdown text** hold CommonMark. Consumers SHOULD NOT render raw HTML in
+  it and SHOULD NOT load remote resources it refers to without a user's action.
+- Other strings are plain text.
+
+## Relationships
+
+Relationships that no specialised collection covers are entities of the `relationships`
+collection (entity type `relationship`):
+
+| Member   | Type      | Description                                                                                                                                                                                                   |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`   | string    | REQUIRED. The kind of relationship, read as "source type target". Known values: `depends-on`, `replaces`, `related-to`; modules add more. Other values are allowed and have the syntax of a local identifier. |
+| `source` | reference | REQUIRED. The entity the relationship starts at (any entity type).                                                                                                                                            |
+| `target` | reference | REQUIRED. The entity it points to (any entity type).                                                                                                                                                          |
+
+and the [common members](#every-entity).
+
+```yaml
+relationships:
+  billing-replaces-invoicing:
+    type: replaces
+    source: billing
+    target: legacy-invoicing
+```
+
+Relationships, including those expressed by reference members such as a component's `system`, MAY
+form cycles. Containment hierarchies, such as a chain of `parent` references, MUST NOT.
+
+## Format blocks
+
+The `formats` member of an entity, and of inner objects where a module allows it, maps format
+identifiers to format blocks: data that only that export format needs, such as tool-specific
+annotations of a catalog. Each [format](formats/README.md) defines its identifier and the schema
+of its block. Keys that are not identifiers of a format of this version are errors. Presentation
+data (views, styles, layouts, colours) is not part of the model and has no format block.
+
+## Extensions
+
+Every object with a fixed set of members (models, entities and their inner objects) accepts
+members whose names start with `x-`. Their values are any JSON. Names SHOULD have the form
+`x-<vendor>-<name>`. Maps whose keys are data (collections, `properties`, `formats`) do not take
+extensions.
+
+Tools MUST preserve extensions when they resolve, bundle and normalize models, and MUST ignore
+extensions they do not know.
+
+## Schema annotations
+
+The JSON Schemas in [`schemas/`](../schemas/0.1/) use two annotation keywords, so that tools can
+find entities and references without knowing the modules:
+
+- `x-oecm-collection` on the schema of a collection: the entity type of its entities;
+- `x-oecm-ref` on the schema of a reference: an object whose `types` lists the entity types the
+  reference may point to (an empty list means any), and whose `containment`, when `true`, marks the
+  reference as a step of a containment hierarchy, which must not form a cycle.

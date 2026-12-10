@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/core.schema.json",
+  "title": "OECM core definitions",
+  "description": "Definitions shared by all modules: identifiers, references, common entity members and the generic relationships collection.",
+  "$defs": {
+    "localId": {
+      "description": "Local identifier: lowercase ASCII letters and digits in groups separated by a single '-', '_' or '.', at most 63 characters.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "maxLength": 63
+    },
+    "namespace": {
+      "description": "Namespace of the entities a model defines; same syntax as a local identifier.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "maxLength": 63
+    },
+    "reference": {
+      "description": "Reference to an entity: 'local-id' (the referring model's namespace, then the root namespace), 'namespace/local-id', or '/local-id' (root namespace).",
+      "type": "string",
+      "pattern": "^(/?[a-z0-9]+([._-][a-z0-9]+)*|[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*)$",
+      "maxLength": 128
+    },
+    "markdown": {
+      "description": "Markdown text (CommonMark).",
+      "type": "string"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/nonEmptyString" },
+      "uniqueItems": true
+    },
+    "properties": {
+      "description": "Further facts as key-value pairs.",
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    },
+    "link": {
+      "description": "Where to read more about an entity.",
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "formats": {
+      "description": "Format blocks: data that only one export format needs, keyed by format identifier. No format blocks are defined yet in this version.",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "entity": {
+      "description": "Members of every entity. Entity types reference this schema and close it with unevaluatedProperties.",
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "summary": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "$ref": "#/$defs/markdown" },
+        "aliases": { "$ref": "#/$defs/stringList" },
+        "tags": { "$ref": "#/$defs/stringList" },
+        "properties": { "$ref": "#/$defs/properties" },
+        "links": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/link" },
+          "uniqueItems": true
+        },
+        "formats": { "$ref": "#/$defs/formats" }
+      },
+      "patternProperties": { "^x-": true }
+    },
+    "ownedEntity": {
+      "description": "Members of entities that people build, run or are responsible for.",
+      "$ref": "#/$defs/entity",
+      "properties": {
+        "owner": {
+          "description": "The group or person responsible for the entity.",
+          "$ref": "#/$defs/reference",
+          "x-oecm-ref": { "types": ["group", "person"] }
+        },
+        "lifecycle": {
+          "description": "Where the entity is in its life. Known values: planned, experimental, active, deprecated, retired.",
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "relationship": {
+      "description": "A typed relationship between two entities that no specialised collection covers.",
+      "$ref": "#/$defs/entity",
+      "required": ["type", "source", "target"],
+      "properties": {
+        "type": {
+          "description": "The kind of relationship, read as 'source type target'. Known values: depends-on, replaces, related-to.",
+          "$ref": "#/$defs/localId"
+        },
+        "source": {
+          "description": "The entity the relationship starts at.",
+          "$ref": "#/$defs/reference",
+          "x-oecm-ref": { "types": [] }
+        },
+        "target": {
+          "description": "The entity the relationship points to.",
+          "$ref": "#/$defs/reference",
+          "x-oecm-ref": { "types": [] }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "relationships": {
+      "description": "Relationships that no specialised collection covers.",
+      "type": "object",
+      "x-oecm-collection": "relationship",
+      "propertyNames": { "$ref": "#/$defs/localId" },
+      "additionalProperties": { "$ref": "#/$defs/relationship" }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/model.schema.json",
+  "title": "OECM model 0.1",
+  "description": "A resolved OECM model (all includes replaced). The root model states the version in 'oecm'.",
+  "$ref": "#/$defs/model",
+  "required": ["oecm"],
+  "$defs": {
+    "model": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "description": "URI of this schema, for editors. Tools do not fetch it.",
+          "type": "string"
+        },
+        "oecm": {
+          "description": "The version of the specification the model is written for.",
+          "const": "0.1"
+        },
+        "name": { "$ref": "core.schema.json#/$defs/nonEmptyString" },
+        "description": { "$ref": "core.schema.json#/$defs/markdown" },
+        "namespace": { "$ref": "core.schema.json#/$defs/namespace" },
+        "models": {
+          "description": "Nested models aggregated into this one.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/model" }
+        },
+        "relationships": { "$ref": "core.schema.json#/$defs/relationships" },
+        "domains": { "$ref": "modules/business.schema.json#/$defs/domains" },
+        "groups": { "$ref": "modules/business.schema.json#/$defs/groups" },
+        "people": { "$ref": "modules/business.schema.json#/$defs/people" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    }
+  }
+}

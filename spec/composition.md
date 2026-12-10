@@ -1,0 +1,137 @@
+# Composition
+
+A model can live in one document or be split across many: down to single values, across
+repositories and remote locations. Composition is structural; it is independent of the semantic
+relationships between entities.
+
+## Includes
+
+An **include** is an object with exactly one member, `$include` or `$includeText`, whose value is a
+URI reference (RFC 3986). Wherever it appears, it is replaced by what it points to:
+
+| Member         | Replaced by                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `$include`     | The value of a JSON or YAML document; with a fragment, the node the fragment's JSON Pointer selects in it. |
+| `$includeText` | The content of a file, as a string. The reference has no fragment.                                         |
+
+```yaml
+oecm: '0.1'
+description: { $includeText: ./docs/overview.md } # a scalar value
+domains:
+  payments: { $include: ./domains/payments.yaml } # a whole object
+  cards: { $include: ./catalog.yaml#/domains/cards } # one node of another document
+relationships: { $include: ./relationships.yaml } # a whole collection
+```
+
+Rules:
+
+- An include object has no other members, and its value is a non-empty string. There is no merging
+  of an include with sibling members.
+- `$include` and `$includeText` are reserved: they MUST NOT appear as member names anywhere else.
+- The reference is resolved against the URI of the document that contains the include. Relative
+  references are the usual case.
+- The fragment of an `$include` reference is a JSON Pointer (RFC 6901) in its URI fragment form:
+  characters outside the fragment syntax are percent-encoded, so `/a b` is written `#/a%20b`. An
+  empty fragment, or none, selects the whole document. A fragment that refers to the same document
+  (`#/...`) selects a node of the including document.
+- The included value may contain includes of its own; they are resolved against the URI of the
+  document they are written in. When a JSON Pointer passes through an include, that include is
+  resolved first.
+- Resolving an include that is already being resolved, directly or through other includes, is a
+  cycle and an error.
+- The same content may be included in several places.
+- Included nodes belong to the model of the including document: their entities are in that model's
+  namespace, and their references are resolved there.
+
+### Supported references
+
+- **Local files:** relative references and `file:` URIs. Tools MAY restrict them to a directory
+  tree.
+- **Remote content:** `https:` URIs, pinned in the [lock file](#remote-content-and-the-lock-file).
+- Other schemes, including `http:`, are errors.
+
+### Content types
+
+- `$include` reads JSON for files ending in `.json` and YAML otherwise, with the rules of
+  [Documents](core.md#documents).
+- `$includeText` reads UTF-8 text. A leading byte order mark is removed, and line endings are
+  normalized to LF, so that the result does not depend on how a file was checked out.
+
+## Aggregated models
+
+A model lists other models in `models`. Each item is a model object, usually an include; a string
+item is shorthand for `{ $include: <string> }`:
+
+```yaml
+# The central model of an organisation.
+oecm: '0.1'
+name: Example platform
+models:
+  - ./shared.oecm.yaml
+  - ../orders-service/oecm.yaml
+  - https://git.example.com/stock/raw/3f2a9c1/oecm.yaml
+environments:
+  production: { name: Production }
+```
+
+```yaml
+# ../orders-service/oecm.yaml, owned by the orders team.
+oecm: '0.1'
+namespace: orders
+components:
+  orders-api:
+    name: Orders API
+    environments: [production] # the root namespace's production
+```
+
+- The entities of all models form one logical model. Every qualified identifier is defined once.
+- Nested models MAY nest models of their own.
+- A nested model's namespace is its own `namespace`, or that of its parent.
+- When the same model is reached more than once (the same include target), it is aggregated once.
+  Reaching it under different namespaces is an error.
+- A model can be validated on its own: references to entities that only other models define are
+  then reported as unresolved, which a tool MAY report as warnings for a model checked alone.
+
+## Remote content and the lock file
+
+Every `https:` reference MUST be pinned in the lock file, `oecm.lock.json` next to the root
+document unless a tool is told otherwise:
+
+```json
+{
+  "lockfileVersion": 1,
+  "resources": {
+    "https://git.example.com/stock/raw/3f2a9c1/oecm.yaml": {
+      "integrity": "sha256-mZ3bYV1bJ9oxhH9Hk7Yh0m8c7oJm2m2q2Z8n2R1K0xI="
+    }
+  }
+}
+```
+
+- `integrity` follows the Subresource Integrity syntax: `sha256-`, `sha384-` or `sha512-`, then the
+  base64 digest of the exact bytes of the content.
+- A tool MUST refuse remote content that is not pinned or whose digest differs.
+- A tool MAY cache pinned content by digest and use the cache instead of the network, so that a
+  pinned model can be resolved offline.
+- Tools offer a way to create and update lock entries, which fetches the content and records its
+  digest.
+
+## Limits
+
+A tool MAY refuse a model whose resolved form exceeds a size limit, such as a number of nodes
+counted with repetitions; including the same content many times otherwise lets a small set of
+documents expand without bound.
+
+## Normalized form
+
+The normalized form is the layout-independent JSON form of a resolved model:
+
+- the members of the root model except `$schema`, `namespace` and `models`;
+- one member per collection that has entities in any model, holding the entities of all models,
+  keyed by **qualified identifier**;
+- every reference written in qualified form: `namespace/local-id`, or `local-id` for an entity of
+  the root namespace;
+- everything else as it is in the resolved model.
+
+Two layouts of the same model MUST have the same normalized form. Normalized forms are compared,
+and hashed, in the JSON Canonicalization Scheme (RFC 8785).

@@ -1,0 +1,84 @@
+# Open Enterprise Context Model (OECM)
+
+An open, tool-independent data model of enterprise IT knowledge, with reference tooling.
+
+Knowledge about a system is spread over catalogs, diagrams, API contracts, database schemas and
+deployment files, each in its own format. OECM describes it once: business domains and teams,
+systems and components, their interactions, contracts, data stores, flows and deployments. Every
+supported format and viewer is then produced from that one model.
+
+> **Status:** early draft of version 0.1. Until 1.0, anything may change.
+
+## Principles
+
+- **Superset, export only.** Every construct of every supported format can be expressed in the
+  model. Formats are generated from the model; the model is not restored from them.
+  ([ADR 0001](docs/adr/0001-superset-model-export-only.md))
+- **Shared concepts, format blocks.** What several formats can say is modelled once; what only one
+  format needs lives in that format's block. Presentation (views, styles) is not part of the model.
+  ([ADR 0002](docs/adr/0002-shared-concepts-and-format-blocks.md))
+- **One contract model.** Types, operations, messages and channels are described independently of
+  protocols; OpenAPI, AsyncAPI, protobuf, GraphQL, JSON Schema and Avro are generated from them.
+  ([ADR 0003](docs/adr/0003-one-contract-model.md))
+- **Stable identity, any layout.** Entities have location-independent identifiers, optionally
+  namespaced. A model can be one file or split down to single values with `$include`, and teams
+  can own their parts. ([ADR 0004](docs/adr/0004-identifiers-and-relationships.md),
+  [ADR 0005](docs/adr/0005-structural-composition.md))
+- **Facts only.** How well something is known, and where a fact came from, is left to the tools
+  that assemble the model. ([ADR 0006](docs/adr/0006-knowledge-quality-outside-the-model.md))
+
+## A first model
+
+```yaml
+# oecm.yaml
+oecm: '0.1'
+name: Example shop
+groups:
+  checkout-team:
+    name: Checkout team
+    kind: team
+domains:
+  sales:
+    name: Sales
+    owner: checkout-team
+  checkout:
+    name: Checkout
+    parent: sales
+    owner: checkout-team
+    description: { $includeText: ./docs/checkout.md }
+```
+
+## Using the tooling
+
+Requirements: Node.js 22.18 or newer and npm.
+
+```sh
+npm install
+npm run oecm -- validate path/to/oecm.yaml   # report problems as file:line:column
+npm run oecm -- resolve path/to/oecm.yaml    # print the normalized form
+npm run oecm -- bundle path/to/oecm.yaml     # write one self-contained document
+```
+
+## Repository layout
+
+| Path                                           | Content                                           |
+| ---------------------------------------------- | ------------------------------------------------- |
+| [`spec/`](spec/README.md)                      | The specification                                 |
+| [`schemas/`](schemas/0.1/)                     | Normative JSON Schemas (draft 2020-12)            |
+| [`docs/requirements.md`](docs/requirements.md) | Requirements                                      |
+| [`docs/adr/`](docs/adr/README.md)              | Architecture decision records                     |
+| `packages/core`                                | Parsing, composition, validation, normalized form |
+| `packages/cli`                                 | The `oecm` command                                |
+| `examples/`                                    | Example models                                    |
+
+## Development
+
+```sh
+npm test            # unit and fixture tests
+npm run typecheck   # TypeScript checks
+npm run format      # Prettier
+```
+
+## License
+
+Apache License 2.0; see [LICENSE](LICENSE).

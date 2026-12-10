@@ -1,0 +1,66 @@
+# Conformance
+
+## Conforming models
+
+A model conforms to this specification when, after its includes are resolved:
+
+1. every document follows the rules of [Documents](core.md#documents);
+2. its includes follow the rules of [Composition](composition.md);
+3. the root model and every nested model are valid against the
+   [model schema](../schemas/0.1/model.schema.json);
+4. no qualified identifier is defined twice;
+5. every reference resolves to an entity of a type the referring member allows;
+6. no containment hierarchy forms a cycle;
+7. the rules of each module are met.
+
+## Conforming tools
+
+- A **validator** reports every violation of the rules above.
+- A **resolver** produces the [normalized form](composition.md#normalized-form) of a conforming
+  model. Two resolvers produce the same normalized form for the same model.
+- An **exporter** produces a format from a conforming model, as the format's page in
+  [Formats](formats/README.md) describes: everything the model holds that the format can express,
+  and the same output for the same model.
+
+## Format support
+
+A format is officially supported, for a version of it, when:
+
+1. its page has a **coverage matrix**: every construct of the format, mapped to the shared concept
+   or format block that holds it, or marked as presentation;
+2. its **format block**, if any, has a schema;
+3. **export tests** exercise every row of the matrix, compare the output with expected files, and
+   check it with the format's official validator or parser where one exists;
+4. exporting the same model twice gives byte-identical output.
+
+## Diagnostics
+
+The reference tooling reports problems with the following codes. Other tools MAY use them.
+
+| Code                         | Severity | Meaning                                                                                                                       |
+| ---------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `parse-error`                | error    | The document is not well-formed JSON or YAML.                                                                                 |
+| `duplicate-key`              | error    | A mapping has the same key twice.                                                                                             |
+| `unsupported-yaml`           | error    | A YAML feature that JSON cannot express: tags, anchors, aliases, several documents, non-scalar keys, `.inf` or `.nan`.        |
+| `include-invalid`            | error    | An include has other members, a value that is not a non-empty string, or a fragment in `$includeText`.                        |
+| `include-not-found`          | error    | The included document cannot be read.                                                                                         |
+| `include-pointer-not-found`  | error    | The JSON Pointer of an include selects nothing.                                                                               |
+| `include-cycle`              | error    | An include depends on itself.                                                                                                 |
+| `include-unsupported-scheme` | error    | The reference uses a scheme other than `file:` or `https:`.                                                                   |
+| `include-unpinned`           | error    | Remote content has no entry in the lock file.                                                                                 |
+| `include-integrity-mismatch` | error    | Remote content differs from its lock entry.                                                                                   |
+| `model-too-large`            | error    | The resolved model exceeds the tool's size limit.                                                                             |
+| `missing-version`            | error    | The root model has no `oecm` member.                                                                                          |
+| `unsupported-version`        | error    | The tool does not support the model's version.                                                                                |
+| `version-mismatch`           | error    | A nested model states another version than the root model.                                                                    |
+| `model-namespace-conflict`   | error    | The same model is aggregated under different namespaces.                                                                      |
+| `unknown-member`             | error    | A member that the schema does not allow.                                                                                      |
+| `missing-member`             | error    | A required member is missing.                                                                                                 |
+| `invalid-type`               | error    | A value has the wrong JSON type.                                                                                              |
+| `invalid-value`              | error    | A value breaks a constraint of the schema, such as a pattern or an allowed value.                                             |
+| `invalid-identifier`         | error    | A collection key is not a valid local identifier.                                                                             |
+| `duplicate-id`               | error    | A qualified identifier is defined more than once.                                                                             |
+| `unknown-reference`          | error    | A reference names no entity.                                                                                                  |
+| `wrong-reference-type`       | error    | A reference names an entity of a type the member does not allow.                                                              |
+| `ambiguous-reference`        | warning  | A `local-id` reference resolves in the model's namespace while the root namespace has an entity of the same local identifier. |
+| `containment-cycle`          | error    | A containment hierarchy, such as a `parent` chain, forms a cycle.                                                             |

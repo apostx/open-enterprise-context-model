@@ -1,0 +1,11 @@
+{
+  "name": "@oecm/schemas",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Normative JSON Schemas (draft 2020-12) of the Open Enterprise Context Model.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./*": "./*"
+  }
+}
