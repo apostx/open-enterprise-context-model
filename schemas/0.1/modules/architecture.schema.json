@@ -121,9 +121,12 @@
       }
     },
     "interface": {
-      "description": "A way to use a system or component from outside: an API, an event stream, a user interface. Contracts describe its messages.",
+      "description": "A way to use a system or component from outside: an API, an event stream, a user interface. Contracts describe its operations and messages.",
       "type": "object",
-      "$ref": "../core.schema.json#/$defs/ownedEntity",
+      "allOf": [
+        { "$ref": "../core.schema.json#/$defs/ownedEntity" },
+        { "$ref": "contracts.schema.json#/$defs/interfaceMembers" }
+      ],
       "properties": {
         "provider": {
           "description": "The system or component that offers the interface.",

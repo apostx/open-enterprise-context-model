@@ -138,4 +138,6 @@ The exporter reports:
 CALM has no place for domains, groups, people, repositories and log sources, so the exporter leaves
 them out; their identifiers can appear in the metadata, such as `owner` or `source`. It also leaves
 out relationships of other types than `depends-on`, and relationships between entities that are
-not nodes or interfaces. The exporter does not write data stores and tables yet.
+not nodes or interfaces. The exporter does not write data stores and tables yet, nor the entities
+of the [contracts module](../modules/contracts.md) (types, operations, messages, channels and
+security schemes); the members that module adds to interfaces stay in their metadata.

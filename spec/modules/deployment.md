@@ -60,6 +60,12 @@ than its own.
 | ----------- | --------- | ---------------------------------------------------------- |
 | `url`       | URI       | REQUIRED. The URL, such as https://api.example.com/orders. |
 | `interface` | reference | The interface reached at this address. (`interface`)       |
+| `variables` | map       | The variables of a URL template, by name.                  |
+
+With `variables`, the URL is a template (RFC 6570) whose names in braces are the variables, such as
+`https://{region}.api.example.com`: one address for each value. Each name in braces is a variable,
+and each variable is in braces in the URL (`unknown-name`). A variable has a `default` (REQUIRED),
+the value used when no other is chosen, `enum`, the values it may take, and a `description`.
 
 ### Health checks
 

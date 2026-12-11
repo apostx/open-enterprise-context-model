@@ -19,6 +19,11 @@ domains:
 relationships: { $include: ./relationships.yaml }
 dataStores: { $include: ./data.yaml#/dataStores }
 tables: { $include: ./data.yaml#/tables }
+types: { $include: ./contracts.yaml#/types }
+operations: { $include: ./contracts.yaml#/operations }
+messages: { $include: ./contracts.yaml#/messages }
+channels: { $include: ./contracts.yaml#/channels }
+securitySchemes: { $include: ./contracts.yaml#/securitySchemes }
 repositories:
   orders-repo:
     name: orders
@@ -52,6 +57,13 @@ interfaces:
     protocol: https
     version: v1
     owner: team
+    security: [[{ scheme: oauth, scopes: [orders.read] }]]
+  orders-events:
+    name: Order events
+    provider: orders-api
+    protocol: kafka
+    version: v1
+    owner: team
 interactions:
   customer-places-orders:
     summary: Places and tracks orders
@@ -80,6 +92,7 @@ deployments:
     instances: 3
     endpoints:
       - { url: https://api.example.com/orders, interface: orders-http }
+      - { url: kafka://kafka.example.com:9092, interface: orders-events }
     healthChecks:
       - { name: Liveness, url: https://api.example.com/orders/health, interval: 60, timeout: 1000 }
   orders-db-production:

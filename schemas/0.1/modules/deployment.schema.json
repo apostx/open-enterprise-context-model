@@ -172,9 +172,8 @@
       "required": ["url"],
       "properties": {
         "url": {
-          "description": "The URL, such as https://api.example.com/orders.",
-          "type": "string",
-          "format": "uri"
+          "description": "The URL, such as https://api.example.com/orders. With variables, a template in which names in braces are variables, such as https://{region}.example.com.",
+          "type": "string"
         },
         "interface": {
           "description": "The interface reached at this address.",
@@ -182,6 +181,62 @@
           "x-oecm-ref": {
             "types": ["interface"]
           }
+        },
+        "variables": {
+          "description": "The variables of a URL template, by name.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/variable"
+          }
+        }
+      },
+      "if": {
+        "required": ["variables"]
+      },
+      "then": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri-template"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "variable": {
+      "description": "A variable of a URL template.",
+      "type": "object",
+      "required": ["default"],
+      "properties": {
+        "default": {
+          "description": "The value used when no other is chosen.",
+          "type": "string"
+        },
+        "enum": {
+          "description": "The values it may take.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "$ref": "../core.schema.json#/$defs/markdown"
         }
       },
       "patternProperties": {

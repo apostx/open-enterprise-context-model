@@ -12,6 +12,7 @@ A small model split over several documents, to show [composition](../../spec/com
 | `links.yaml`, `tags.yaml` | List items included from other documents                            |
 | `orders/oecm.yaml`        | A team's model in the `orders` namespace, with its own includes     |
 | `orders/data.yaml`        | The team's data store and tables, included collection by collection |
+| `orders/contracts.yaml`   | The team's API and event contracts, included the same way           |
 
 ```sh
 npm run oecm -- validate examples/platform/oecm.yaml

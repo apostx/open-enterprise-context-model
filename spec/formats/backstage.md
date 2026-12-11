@@ -148,4 +148,4 @@ the style, protocol and technologies of interactions, environments, the versions
 endpoints and health checks of deployments, log sources, repositories other than as the source
 location of components, `aliases`, `properties`, `technologies` and `external`. The exporter does
 not write data stores and tables yet, nor the `reads` and `writes` relationships of the data
-module.
+module, nor the entities of the [contracts module](../modules/contracts.md).

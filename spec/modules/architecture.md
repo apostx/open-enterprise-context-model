@@ -65,7 +65,8 @@ Members: the [common members](../core.md#every-entity), the [members of owned en
 | `protocol` | string    | The protocol, such as https, grpc, graphql, websocket, amqp, kafka, mqtt, jdbc or ldap. Other values are allowed. |
 | `version`  | string    | The version of the interface, such as v2.                                                                         |
 
-An interface belongs to its provider. Contracts (planned for a later module) describe its operations and messages; deployments give its addresses.
+An interface belongs to its provider. The [contracts module](contracts.md) describes its operations
+and messages and adds members such as its security and license; deployments give its addresses.
 
 ## Interactions
 

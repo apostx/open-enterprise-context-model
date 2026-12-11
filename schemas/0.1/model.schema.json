@@ -91,6 +91,21 @@
         },
         "tables": {
           "$ref": "modules/data.schema.json#/$defs/tables"
+        },
+        "types": {
+          "$ref": "modules/contracts.schema.json#/$defs/types"
+        },
+        "operations": {
+          "$ref": "modules/contracts.schema.json#/$defs/operations"
+        },
+        "messages": {
+          "$ref": "modules/contracts.schema.json#/$defs/messages"
+        },
+        "channels": {
+          "$ref": "modules/contracts.schema.json#/$defs/channels"
+        },
+        "securitySchemes": {
+          "$ref": "modules/contracts.schema.json#/$defs/securitySchemes"
         }
       },
       "patternProperties": {
