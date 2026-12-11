@@ -17,6 +17,8 @@ domains:
     tags: [core, { $include: ../tags.yaml#/0 }]
     lifecycle: active
 relationships: { $include: ./relationships.yaml }
+dataStores: { $include: ./data.yaml#/dataStores }
+tables: { $include: ./data.yaml#/tables }
 repositories:
   orders-repo:
     name: orders

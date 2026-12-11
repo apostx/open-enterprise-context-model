@@ -134,3 +134,4 @@ Structurizr has no place for groups, people, repositories, interfaces and log so
 domains other than as groups, so the exporter leaves them out; their identifiers can appear in
 properties, such as `owner`. It also leaves out relationships with any of them at an end,
 relationships between a resource and an element, and relationships with a deployment at an end.
+The exporter does not write data stores and tables yet, nor relationships with them at an end.

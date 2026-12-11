@@ -85,6 +85,12 @@
         },
         "repositories": {
           "$ref": "modules/source.schema.json#/$defs/repositories"
+        },
+        "dataStores": {
+          "$ref": "modules/data.schema.json#/$defs/dataStores"
+        },
+        "tables": {
+          "$ref": "modules/data.schema.json#/$defs/tables"
         }
       },
       "patternProperties": {

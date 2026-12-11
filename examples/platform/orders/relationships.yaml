@@ -2,3 +2,11 @@ ordering-depends-on-payments:
   type: depends-on
   source: ordering
   target: /payments
+orders-api-reads-orders:
+  type: reads
+  source: orders-api
+  target: orders-data
+orders-api-writes-orders:
+  type: writes
+  source: orders-api
+  target: orders-data
