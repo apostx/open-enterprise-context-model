@@ -61,6 +61,7 @@ npm run oecm -- lock path/to/oecm.yaml       # pin included https content in oec
 npm run oecm -- export path/to/oecm.yaml --format backstage -o out   # write catalog-info.yaml
 npm run oecm -- export path/to/oecm.yaml --format structurizr        # print workspace.dsl
 npm run oecm -- export path/to/oecm.yaml --format dbml -o out        # one .dbml file a data store
+npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
 ```
 
 `oecm validate --partial` checks a team's model on its own, reporting references to entities that

@@ -303,19 +303,25 @@
     "expressionFormats": {
       "description": "Format blocks of a type expression, keyed by format identifier.",
       "type": "object",
-      "properties": {},
+      "properties": {
+        "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" }
+      },
       "additionalProperties": false
     },
     "fieldFormats": {
       "description": "Format blocks of a field, keyed by format identifier.",
       "type": "object",
-      "properties": {},
+      "properties": {
+        "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" }
+      },
       "additionalProperties": false
     },
     "variantFormats": {
       "description": "Format blocks of a variant, keyed by format identifier.",
       "type": "object",
-      "properties": {},
+      "properties": {
+        "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" }
+      },
       "additionalProperties": false
     },
     "enumValueFormats": {
