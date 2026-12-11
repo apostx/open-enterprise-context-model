@@ -8,7 +8,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no APIs before the contracts module      |
 | [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no flows before the flows module         |
 | [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no dynamic views before the flows module |
-| DBML                              | `dbml`        | Database structure                                           | planned                                           |
+| [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files                    |
 | JSON Schema                       | `json-schema` | Data types                                                   | planned                                           |
 | OpenAPI                           | `openapi`     | HTTP APIs                                                    | planned                                           |
 | AsyncAPI                          | `asyncapi`    | Messaging                                                    | planned                                           |
