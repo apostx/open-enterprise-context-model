@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/formats/structurizr.schema.json",
   "title": "OECM format block: Structurizr",
-  "description": "Data of an entity that only Structurizr needs.",
+  "description": "Data that only Structurizr needs. Which members apply depends on what the entity becomes in Structurizr.",
   "type": "object",
   "properties": {
     "perspectives": {
-      "description": "Perspectives of the element or relationship, such as security or operations.",
+      "description": "Elements, relationships, deployment nodes and instances: perspectives, such as security or operations.",
       "type": "array",
       "uniqueItems": true,
       "items": {
@@ -22,11 +22,16 @@
             "minLength": 1
           },
           "value": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "additionalProperties": false
       }
+    },
+    "infrastructureNode": {
+      "description": "Resources: write the resource as an infrastructure node, such as a load balancer or firewall, rather than a deployment node. It applies to resources inside another resource that hold no resources or deployments.",
+      "type": "boolean"
     }
   },
   "additionalProperties": false

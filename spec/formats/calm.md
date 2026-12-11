@@ -129,11 +129,13 @@ The exporter reports:
 - `export-missing-member` when a component or resource has no `kind` and no
   `formats.calm.nodeType`, as CALM needs a node type;
 - `export-ignored-member` for each member of a format block that does not apply, such as
-  `nodeType` of an interaction, or `metadata` of an interface with `definitionUrl`.
+  `nodeType` of an interaction, or `metadata` of an interface with `definitionUrl`;
+- `export-left-out` for a deployment with neither resources nor environment, which CALM cannot
+  place.
 
 ### Not in the architecture
 
 CALM has no place for domains, groups, people, repositories and log sources, so the exporter leaves
 them out; their identifiers can appear in the metadata, such as `owner` or `source`. It also leaves
-out relationships of other types than `depends-on`, relationships between entities that are not
-nodes or interfaces, and deployments with neither resources nor environment.
+out relationships of other types than `depends-on`, and relationships between entities that are
+not nodes or interfaces.

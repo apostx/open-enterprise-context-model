@@ -20,7 +20,9 @@ A model conforms to this specification when, after its includes are resolved:
   model. Two resolvers produce the same normalized form for the same model.
 - An **exporter** produces a format from a conforming model, as the format's page in
   [Formats](formats/README.md) describes: everything the model holds that the format can express,
-  and the same output for the same model.
+  and the same output for the same model. What the format cannot hold at all, such as a kind of
+  entity it has no place for, the format's page lists; an entity or relationship that the format
+  could hold, but not as the model gives it, the exporter reports with `export-left-out`.
 
 ## Format support
 
@@ -67,3 +69,4 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `export-missing-member`      | error    | An exporter needs a member that the entity does not have, such as the owner a format requires.                                |
 | `export-invalid-name`        | error    | An identifier or value cannot be written in the export format, or two become the same there.                                  |
 | `export-ignored-member`      | warning  | A member of a format block does not apply to what the entity becomes in the format; the exporter leaves it out.               |
+| `export-left-out`            | warning  | The format cannot hold an entity, or a relationship, as the model gives it; the exporter leaves it out.                       |

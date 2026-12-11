@@ -22,4 +22,12 @@ npm run typecheck
 npm run format:check
 ```
 
+The Structurizr export tests also parse their output with the official Structurizr DSL parser when
+it is at hand. It needs Java 21 or later and Maven:
+
+```sh
+mvn -q -f packages/export/test/parsers/structurizr/pom.xml dependency:copy-dependencies
+OECM_STRUCTURIZR_CLASSPATH="$PWD/packages/export/test/parsers/structurizr/target/dependency/*" npm test
+```
+
 Every diagnostic code has a test that triggers it.
