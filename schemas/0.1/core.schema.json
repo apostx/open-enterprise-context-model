@@ -63,6 +63,7 @@
         "asyncapi": { "$ref": "formats/asyncapi.schema.json" },
         "backstage": { "$ref": "formats/backstage.schema.json" },
         "calm": { "$ref": "formats/calm.schema.json" },
+        "graphql": { "$ref": "formats/graphql.schema.json" },
         "json-schema": { "$ref": "formats/json-schema.schema.json" },
         "openapi": { "$ref": "formats/openapi.schema.json" },
         "protobuf": { "$ref": "formats/protobuf.schema.json" },

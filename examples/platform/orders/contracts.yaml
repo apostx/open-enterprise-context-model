@@ -53,6 +53,7 @@ operations:
         method: get
         path: /orders
         parameters: { status: { in: query }, limit: { in: query } }
+      graphql: {}
   get-order:
     interface: orders-http
     summary: Gets an order.
@@ -69,6 +70,7 @@ operations:
         responses:
           - { status: 200 }
           - { status: 404, outcomes: [not-found], mediaTypes: [application/problem+json] }
+      graphql: {}
   place-order:
     interface: orders-http
     summary: Places an order.
@@ -90,6 +92,7 @@ operations:
         responses:
           - { status: 201 }
           - { status: 422, outcomes: [invalid], mediaTypes: [application/problem+json] }
+      graphql: { root: mutation }
   publish-order-events:
     interface: orders-events
     action: send

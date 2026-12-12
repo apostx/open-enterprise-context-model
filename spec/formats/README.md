@@ -13,7 +13,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                         |
 | [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                         |
 | [Protocol Buffers](protobuf.md)   | `protobuf`    | gRPC services and messages                                   | supported                                         |
-| GraphQL SDL                       | `graphql`     | GraphQL schemas                                              | planned                                           |
+| [GraphQL](graphql.md)             | `graphql`     | GraphQL schemas                                              | supported                                         |
 | Apache Avro                       | `avro`        | Data types                                                   | planned                                           |
 
 ## Page of a format

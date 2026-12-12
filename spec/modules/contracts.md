@@ -343,7 +343,9 @@ deployments that name it ([deployment module](deployment.md)).
 
 ## Rules
 
-Tools check these rules after the schema; each break is an error.
+Tools check these rules after the schema; each break is an error. The rules of type expressions
+apply to those in format blocks too, such as the extensions of protobuf blocks and the arguments
+of GraphQL directives.
 
 - A type expression has at most one kind, and only the constraints that apply to its kind
   (`invalid-value`).

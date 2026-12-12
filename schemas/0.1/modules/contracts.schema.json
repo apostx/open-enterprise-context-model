@@ -304,6 +304,7 @@
       "description": "Format blocks of a type expression, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/expression" },
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
         "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
         "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/expression" }
@@ -314,6 +315,7 @@
       "description": "Format blocks of a field, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/field" },
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
         "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
         "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/field" }
@@ -324,6 +326,7 @@
       "description": "Format blocks of a variant, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/field" },
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
         "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
         "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/field" }
@@ -334,6 +337,7 @@
       "description": "Format blocks of an enum value, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/enumValue" },
         "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/enumValue" }
       },
       "additionalProperties": false
