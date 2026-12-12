@@ -70,19 +70,19 @@ The block is the `json-schema` [format block](#format-block) of an expression.
 
 ### Formats, content and annotations
 
-| JSON Schema             | Model                                                                                                                               |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `format`                | `format` of a string; the [scalar](#scalars), such as `int32` or `date-time`.                                                       |
-| `contentEncoding`       | `base64` for the `bytes` scalar; `contentEncoding` of the block, instead.                                                           |
-| `contentMediaType`      | `contentMediaType` of the block.                                                                                                    |
-| `contentSchema`         | `contentSchema` of the block.                                                                                                       |
-| `title`                 | `title`; of a type without one, its [contract name](../modules/contracts.md#contract-names); of an enum value, see [enums](#enums). |
-| `description`           | `description`; of a type, its `summary` and `description`, with an empty line between them.                                         |
-| `default`               | `default`.                                                                                                                          |
-| `examples`              | `examples`.                                                                                                                         |
-| `deprecated`            | `deprecated`, `true` when it gives a reason; of a type without it, `true` when its `lifecycle` is `deprecated` or `retired`.        |
-| `readOnly`, `writeOnly` | `readOnly` and `writeOnly` of fields.                                                                                               |
-| Other keywords          | [Extensions](../core.md#extensions) of expressions, fields, variants and enum values, with their `x-` names.                        |
+| JSON Schema             | Model                                                                                                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format`                | `format` of a string; the [scalar](#scalars), such as `int32` or `date-time`.                                                                 |
+| `contentEncoding`       | `base64` for the `bytes` scalar; `contentEncoding` of the block, instead.                                                                     |
+| `contentMediaType`      | `contentMediaType` of the block.                                                                                                              |
+| `contentSchema`         | `contentSchema` of the block.                                                                                                                 |
+| `title`                 | `title`; of a type without one, its [contract name](../modules/contracts.md#contract-names); of an enum value, see [enums](#types-of-values). |
+| `description`           | `description`; of a type, its `summary` and `description`, with an empty line between them.                                                   |
+| `default`               | `default`.                                                                                                                                    |
+| `examples`              | `examples`.                                                                                                                                   |
+| `deprecated`            | `deprecated`, `true` when it gives a reason; of a type without it, `true` when its `lifecycle` is `deprecated` or `retired`.                  |
+| `readOnly`, `writeOnly` | `readOnly` and `writeOnly` of fields.                                                                                                         |
+| Other keywords          | [Extensions](../core.md#extensions) of expressions, fields, variants and enum values, with their `x-` names.                                  |
 
 ## Format block
 

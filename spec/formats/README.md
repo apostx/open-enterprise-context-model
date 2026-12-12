@@ -10,7 +10,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no dynamic views before the flows module |
 | [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files                    |
 | [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                         |
-| OpenAPI                           | `openapi`     | HTTP APIs                                                    | planned                                           |
+| [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                         |
 | AsyncAPI                          | `asyncapi`    | Messaging                                                    | planned                                           |
 | Protocol Buffers                  | `protobuf`    | gRPC services and messages                                   | planned                                           |
 | GraphQL SDL                       | `graphql`     | GraphQL schemas                                              | planned                                           |

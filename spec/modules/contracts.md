@@ -358,8 +358,10 @@ Tools check these rules after the schema; each break is an error.
   and those of its reply messages of the reply's channel when it has one; the names in braces of a
   channel's `address` are its parameters, and each parameter is in braces in the address.
 - `extends` names types whose kind is `fields`, and no type extends itself, directly or through
-  others (`invalid-value`). A parameter `in: path` is in braces in the path, and a `callback`
-  references a received request with an HTTP binding (`invalid-value`).
+  others (`invalid-value`). A parameter `in: path` is in braces in the path, and a name in braces
+  of the path is a parameter `in: path` where `parameters` has it; with `body`, the other input
+  fields are parameters, and with the `body` of a response, the other fields of its outcomes are
+  headers; a `callback` references a received request with an HTTP binding (`invalid-value`).
 
 Rules that need an entity the model does not have, as when a model is checked on its own
 ([composition](../composition.md)), are skipped.
