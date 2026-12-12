@@ -39,4 +39,12 @@ protoc too and check that both give the same descriptors; they were written with
 OECM_PROTOC=/path/to/protoc npm test
 ```
 
+The Avro export tests parse their output with avro-js, a development dependency, and with the Java
+library of Avro when it is at hand. It needs Java and Maven; the check was written with Java 21:
+
+```sh
+mvn -q -f packages/export/test/parsers/avro/pom.xml dependency:copy-dependencies
+OECM_AVRO_CLASSPATH="$PWD/packages/export/test/parsers/avro/target/dependency/*" npm test
+```
+
 Every diagnostic code has a test that triggers it.

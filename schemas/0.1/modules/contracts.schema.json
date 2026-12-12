@@ -304,6 +304,7 @@
       "description": "Format blocks of a type expression, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "avro": { "$ref": "../formats/avro.schema.json#/$defs/expression" },
         "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/expression" },
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
         "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
@@ -315,6 +316,7 @@
       "description": "Format blocks of a field, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "avro": { "$ref": "../formats/avro.schema.json#/$defs/field" },
         "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/field" },
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
         "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
@@ -326,6 +328,7 @@
       "description": "Format blocks of a variant, keyed by format identifier.",
       "type": "object",
       "properties": {
+        "avro": { "$ref": "../formats/avro.schema.json#/$defs/expression" },
         "graphql": { "$ref": "../formats/graphql.schema.json#/$defs/field" },
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
         "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },

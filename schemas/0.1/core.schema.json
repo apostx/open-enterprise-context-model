@@ -61,6 +61,7 @@
       "type": "object",
       "properties": {
         "asyncapi": { "$ref": "formats/asyncapi.schema.json" },
+        "avro": { "$ref": "formats/avro.schema.json" },
         "backstage": { "$ref": "formats/backstage.schema.json" },
         "calm": { "$ref": "formats/calm.schema.json" },
         "graphql": { "$ref": "formats/graphql.schema.json" },
