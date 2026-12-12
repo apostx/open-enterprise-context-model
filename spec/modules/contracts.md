@@ -275,7 +275,7 @@ Members: the [common members](../core.md#every-entity), the
 | `title`         | string            | A short title.                                                                                                                                            |
 | `deprecated`    | boolean or string | As for type expressions.                                                                                                                                  |
 | `payload`       | type expression   | The content of the message.                                                                                                                               |
-| `headers`       | type expression   | The headers: an object.                                                                                                                                   |
+| `headers`       | type expression   | The headers: an object or a map.                                                                                                                          |
 | `key`           | type expression   | The key of the message, for protocols that key messages, such as Kafka.                                                                                   |
 | `contentType`   | string            | The media type of the payload, such as `application/json`.                                                                                                |
 | `correlationId` | object            | Where the identifier that correlates messages is: `location`, REQUIRED, a runtime expression such as `$message.header#/correlationId`, and `description`. |
@@ -302,15 +302,15 @@ Collection `securitySchemes`, entity type `security-scheme`. A way for clients t
 
 Members: the [common members](../core.md#every-entity), and:
 
-| Member             | Type   | Description                                                                                                                                                                                          |
-| ------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kind`             | string | REQUIRED. `api-key`, `http`, `mutual-tls`, `oauth2`, `openid-connect`, `user-password`, `symmetric-encryption`, `asymmetric-encryption`, `plain`, `scram-sha256`, `scram-sha512` or `gssapi`.        |
-| `in`               | string | Of an API key: where it is sent, `query`, `header`, `cookie`, `user` or `password`.                                                                                                                  |
-| `parameter`        | string | Of an API key sent in a query, header or cookie: the name of that parameter.                                                                                                                         |
-| `scheme`           | string | Of `http`: the authentication scheme, such as `basic` or `bearer`.                                                                                                                                   |
-| `bearerFormat`     | string | Of `http` with `bearer`: the format of the token, such as `JWT`.                                                                                                                                     |
-| `flows`            | object | Of `oauth2`: the flows, by name (`implicit`, `password`, `clientCredentials`, `authorizationCode`), each with `authorizationUrl`, `tokenUrl`, `refreshUrl` and `scopes` (scope name to description). |
-| `openIdConnectUrl` | URI    | Of `openid-connect`: the discovery URL.                                                                                                                                                              |
+| Member             | Type   | Description                                                                                                                                                                                                                                                                                             |
+| ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kind`             | string | REQUIRED. `api-key`, `http`, `mutual-tls`, `oauth2`, `openid-connect`, `user-password`, `symmetric-encryption`, `asymmetric-encryption`, `plain`, `scram-sha256`, `scram-sha512` or `gssapi`.                                                                                                           |
+| `in`               | string | Of an API key: where it is sent, `query`, `header`, `cookie`, `user` or `password`.                                                                                                                                                                                                                     |
+| `parameter`        | string | Of an API key sent in a query, header or cookie: the name of that parameter.                                                                                                                                                                                                                            |
+| `scheme`           | string | Of `http`: the authentication scheme, such as `basic` or `bearer`.                                                                                                                                                                                                                                      |
+| `bearerFormat`     | string | Of `http` with `bearer`: the format of the token, such as `JWT`.                                                                                                                                                                                                                                        |
+| `flows`            | object | Of `oauth2`: the flows, by name (`implicit`, `password`, `clientCredentials`, `authorizationCode`), each with `refreshUrl`, `scopes` (scope name to description) and the URLs it uses: `authorizationUrl` of `implicit`, `tokenUrl` of `password` and `clientCredentials`, both of `authorizationCode`. |
+| `openIdConnectUrl` | URI    | Of `openid-connect`: the discovery URL.                                                                                                                                                                                                                                                                 |
 
 ### Security requirements
 
@@ -361,7 +361,8 @@ Tools check these rules after the schema; each break is an error.
   others (`invalid-value`). A parameter `in: path` is in braces in the path, and a name in braces
   of the path is a parameter `in: path` where `parameters` has it; with `body`, the other input
   fields are parameters, and with the `body` of a response, the other fields of its outcomes are
-  headers; a `callback` references a received request with an HTTP binding (`invalid-value`).
+  headers; a `callback` references a received request with an HTTP binding; the `headers` of a
+  message are an object or a map (`invalid-value`).
 
 Rules that need an entity the model does not have, as when a model is checked on its own
 ([composition](../composition.md)), are skipped.

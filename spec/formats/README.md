@@ -11,7 +11,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files                    |
 | [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                         |
 | [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                         |
-| AsyncAPI                          | `asyncapi`    | Messaging                                                    | planned                                           |
+| [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                         |
 | Protocol Buffers                  | `protobuf`    | gRPC services and messages                                   | planned                                           |
 | GraphQL SDL                       | `graphql`     | GraphQL schemas                                              | planned                                           |
 | Apache Avro                       | `avro`        | Data types                                                   | planned                                           |

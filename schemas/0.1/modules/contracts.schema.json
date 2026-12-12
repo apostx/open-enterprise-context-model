@@ -864,41 +864,50 @@
       "additionalProperties": { "$ref": "#/$defs/securityScheme" }
     },
     "oauthFlows": {
-      "description": "The OAuth 2.0 flows, by name.",
+      "description": "The OAuth 2.0 flows, by name. Each flow has the URLs that it uses.",
       "type": "object",
       "properties": {
         "implicit": {
           "type": "object",
           "$ref": "#/$defs/oauthFlow",
-          "required": ["authorizationUrl"]
+          "required": ["authorizationUrl"],
+          "properties": { "authorizationUrl": { "$ref": "#/$defs/oauthUrl" } },
+          "unevaluatedProperties": false
         },
         "password": {
           "type": "object",
           "$ref": "#/$defs/oauthFlow",
-          "required": ["tokenUrl"]
+          "required": ["tokenUrl"],
+          "properties": { "tokenUrl": { "$ref": "#/$defs/oauthUrl" } },
+          "unevaluatedProperties": false
         },
         "clientCredentials": {
           "type": "object",
           "$ref": "#/$defs/oauthFlow",
-          "required": ["tokenUrl"]
+          "required": ["tokenUrl"],
+          "properties": { "tokenUrl": { "$ref": "#/$defs/oauthUrl" } },
+          "unevaluatedProperties": false
         },
         "authorizationCode": {
           "type": "object",
           "$ref": "#/$defs/oauthFlow",
-          "required": ["authorizationUrl", "tokenUrl"]
+          "required": ["authorizationUrl", "tokenUrl"],
+          "properties": {
+            "authorizationUrl": { "$ref": "#/$defs/oauthUrl" },
+            "tokenUrl": { "$ref": "#/$defs/oauthUrl" }
+          },
+          "unevaluatedProperties": false
         }
       },
       "patternProperties": { "^x-": true },
       "additionalProperties": false
     },
     "oauthFlow": {
-      "description": "An OAuth 2.0 flow.",
+      "description": "Members of every OAuth 2.0 flow; each flow adds the URLs it uses and closes the object.",
       "type": "object",
       "required": ["scopes"],
       "properties": {
-        "authorizationUrl": { "type": "string", "format": "uri" },
-        "tokenUrl": { "type": "string", "format": "uri" },
-        "refreshUrl": { "type": "string", "format": "uri" },
+        "refreshUrl": { "$ref": "#/$defs/oauthUrl" },
         "scopes": {
           "description": "The scopes, by name, with their descriptions.",
           "type": "object",
@@ -906,9 +915,9 @@
           "additionalProperties": { "type": "string" }
         }
       },
-      "patternProperties": { "^x-": true },
-      "additionalProperties": false
+      "patternProperties": { "^x-": true }
     },
+    "oauthUrl": { "type": "string", "format": "uri" },
     "securityRequirements": {
       "description": "Alternatives, any of which is enough; each lists the schemes that are all needed. An empty alternative means no authentication.",
       "type": "array",

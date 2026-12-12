@@ -63,6 +63,7 @@ npm run oecm -- export path/to/oecm.yaml --format structurizr        # print wor
 npm run oecm -- export path/to/oecm.yaml --format dbml -o out        # one .dbml file a data store
 npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
 npm run oecm -- export path/to/oecm.yaml --format openapi -o out     # one .openapi.yaml file an HTTP interface
+npm run oecm -- export path/to/oecm.yaml --format asyncapi -o out    # one .asyncapi.yaml file a messaging interface
 ```
 
 `oecm validate --partial` checks a team's model on its own, reporting references to entities that

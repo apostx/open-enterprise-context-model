@@ -11,7 +11,8 @@ module, or in the format block of an expression.
   gives it.
 - **Output:** one file for each [type](../modules/contracts.md#types),
   `<namespace>/<local identifier>.schema.json`, or `<local identifier>.schema.json` in the root
-  namespace. The OpenAPI and AsyncAPI exporters write type expressions as this page says too.
+  namespace. The OpenAPI exporter writes type expressions as this page says too, and the AsyncAPI
+  exporter in draft-07, as [its page](asyncapi.md#schemas) says.
 
 ## Coverage matrix
 
