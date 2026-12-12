@@ -65,6 +65,7 @@
         "calm": { "$ref": "formats/calm.schema.json" },
         "json-schema": { "$ref": "formats/json-schema.schema.json" },
         "openapi": { "$ref": "formats/openapi.schema.json" },
+        "protobuf": { "$ref": "formats/protobuf.schema.json" },
         "structurizr": { "$ref": "formats/structurizr.schema.json" }
       },
       "additionalProperties": false

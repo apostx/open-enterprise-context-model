@@ -305,7 +305,8 @@
       "type": "object",
       "properties": {
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
-        "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" }
+        "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
+        "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/expression" }
       },
       "additionalProperties": false
     },
@@ -314,7 +315,8 @@
       "type": "object",
       "properties": {
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
-        "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" }
+        "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
+        "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/field" }
       },
       "additionalProperties": false
     },
@@ -323,14 +325,17 @@
       "type": "object",
       "properties": {
         "json-schema": { "$ref": "../formats/json-schema.schema.json#/$defs/expression" },
-        "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" }
+        "openapi": { "$ref": "../formats/openapi.schema.json#/$defs/expression" },
+        "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/field" }
       },
       "additionalProperties": false
     },
     "enumValueFormats": {
       "description": "Format blocks of an enum value, keyed by format identifier.",
       "type": "object",
-      "properties": {},
+      "properties": {
+        "protobuf": { "$ref": "../formats/protobuf.schema.json#/$defs/enumValue" }
+      },
       "additionalProperties": false
     },
     "error": {

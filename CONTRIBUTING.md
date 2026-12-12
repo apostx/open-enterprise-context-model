@@ -30,4 +30,13 @@ mvn -q -f packages/export/test/parsers/structurizr/pom.xml dependency:copy-depen
 OECM_STRUCTURIZR_CLASSPATH="$PWD/packages/export/test/parsers/structurizr/target/dependency/*" npm test
 ```
 
+The Protocol Buffers export tests compile their output with buf, a development dependency. When
+`OECM_PROTOC` names a protoc, such as one from the
+[protobuf releases](https://github.com/protocolbuffers/protobuf/releases), they compile it with
+protoc too and check that both give the same descriptors; they were written with protoc 37.0:
+
+```sh
+OECM_PROTOC=/path/to/protoc npm test
+```
+
 Every diagnostic code has a test that triggers it.

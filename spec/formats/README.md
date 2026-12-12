@@ -12,7 +12,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                         |
 | [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                         |
 | [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                         |
-| Protocol Buffers                  | `protobuf`    | gRPC services and messages                                   | planned                                           |
+| [Protocol Buffers](protobuf.md)   | `protobuf`    | gRPC services and messages                                   | supported                                         |
 | GraphQL SDL                       | `graphql`     | GraphQL schemas                                              | planned                                           |
 | Apache Avro                       | `avro`        | Data types                                                   | planned                                           |
 
