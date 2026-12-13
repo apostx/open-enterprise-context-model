@@ -89,6 +89,10 @@ components:
 - A nested model's namespace is its own `namespace`, or that of its parent.
 - When the same model is reached more than once (the same include target), it is aggregated once.
   Reaching it under different namespaces is an error.
+- The format blocks of the models (`formats`) hold for the whole logical model: they are merged
+  member by member, so that each model can give the format data of its own entities, such as the
+  files of its protobuf packages. Two models that give different values to the same member are an
+  error; a list is one value.
 - A model can be validated on its own: references to entities that only other models define are
   then reported as unresolved, which a tool MAY report as warnings for a model checked alone
   (`oecm validate --partial`).
@@ -127,8 +131,10 @@ documents expand without bound.
 
 The normalized form is the layout-independent JSON form of a resolved model:
 
-- the members of the root model except `$schema`, `namespace` and `models`; the other members of
-  nested models (such as their `name`) describe the layout and are not part of it;
+- the members of the root model except `$schema`, `namespace`, `models` and `formats`; the other
+  members of nested models (such as their `name`, `description` and extensions) describe the layout
+  and are not part of it, though resolving and bundling keep them;
+- `formats`, the format blocks of all models merged, when any model has them;
 - one member per collection that has entities in any model, holding the entities of all models,
   keyed by **qualified identifier**;
 - every reference written in qualified form: `namespace/local-id`, or `local-id` for an entity of

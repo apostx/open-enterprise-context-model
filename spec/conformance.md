@@ -56,6 +56,7 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `unsupported-version`        | error    | The tool does not support the model's version.                                                                                |
 | `version-mismatch`           | error    | A nested model states another version than the root model.                                                                    |
 | `model-namespace-conflict`   | error    | The same model is aggregated under different namespaces.                                                                      |
+| `format-block-conflict`      | error    | Two models give different values to the same member of their format blocks.                                                   |
 | `unknown-member`             | error    | A member that the schema does not allow.                                                                                      |
 | `missing-member`             | error    | A required member is missing.                                                                                                 |
 | `invalid-type`               | error    | A value has the wrong JSON type.                                                                                              |

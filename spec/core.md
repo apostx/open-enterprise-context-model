@@ -184,15 +184,17 @@ form cycles. Containment hierarchies, such as a chain of `parent` references, MU
 The `formats` member of a model, of an entity, and of inner objects where a module allows it, maps
 format identifiers to format blocks: data that only that export format needs, such as tool-specific
 annotations of a catalog. Each [format](formats/README.md) defines its identifier and the schema
-of its block. Keys that are not identifiers of a format of this version are errors. Presentation
-data (views, styles, layouts, colours) is not part of the model and has no format block.
+of its block. Keys that are not identifiers of a format of this version are errors. The blocks of
+aggregated models are merged into those of the logical model
+([Aggregated models](composition.md#aggregated-models)). Presentation data (views, styles,
+layouts, colours) is not part of the model and has no format block.
 
 ## Extensions
 
 Every object with a fixed set of members (models, entities and their inner objects) accepts
 members whose names start with `x-`. Their values are any JSON. Names SHOULD have the form
 `x-<vendor>-<name>`. Maps whose keys are data (collections, `properties`, `formats`) do not take
-extensions.
+extensions, nor do format blocks, which follow the schemas of their formats.
 
 Tools MUST preserve extensions when they resolve and bundle models, and in the normalized form
 wherever it keeps the object that holds them; they MUST ignore extensions they do not know.
