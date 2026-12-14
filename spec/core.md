@@ -27,6 +27,8 @@ A model is an object with these members:
 | `$schema`     | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                                     |
 | `oecm`        | string          | The version of the specification the model is written for. REQUIRED in the root model.                    |
 | `name`        | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                         |
+| `title`       | string          | OPTIONAL. Its name in English ([Names and languages](#names-and-languages)).                              |
+| `language`    | language tag    | OPTIONAL. The language of the names in the model ([Names and languages](#names-and-languages)).           |
 | `description` | Markdown text   | OPTIONAL. What the model covers.                                                                          |
 | `links`       | list of links   | OPTIONAL. Where to read more about the model ([Links](#links)), such as its decision records.             |
 | `formats`     | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)). |
@@ -109,19 +111,41 @@ also has an entity with that local identifier, validators report a warning; writ
 
 ### Every entity
 
-| Member        | Type                            | Description                                                                      |
-| ------------- | ------------------------------- | -------------------------------------------------------------------------------- |
-| `name`        | string                          | The name people use for the entity. Tools fall back to the local identifier.     |
-| `summary`     | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews. |
-| `description` | Markdown text                   | Everything else worth reading about the entity.                                  |
-| `aliases`     | list of strings                 | Other names the entity is known by, such as abbreviations and former names.      |
-| `tags`        | list of strings                 | Free labels for grouping and selection.                                          |
-| `properties`  | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.       |
-| `links`       | list of [links](#links)         | Where to read more about the entity.                                             |
-| `formats`     | [format blocks](#format-blocks) | Data that only one export format needs.                                          |
-| `x-*`         | any                             | [Extensions](#extensions).                                                       |
+| Member        | Type                            | Description                                                                       |
+| ------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| `name`        | string                          | The name people use for the entity. Tools fall back to the local identifier.      |
+| `title`       | string                          | A human-friendly name in English ([Names and languages](#names-and-languages)).   |
+| `language`    | language tag                    | The language of the entity's names ([Names and languages](#names-and-languages)). |
+| `summary`     | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews.  |
+| `description` | Markdown text                   | Everything else worth reading about the entity.                                   |
+| `aliases`     | list of strings                 | Other names the entity is known by, such as abbreviations and former names.       |
+| `tags`        | list of strings                 | Free labels for grouping and selection.                                           |
+| `properties`  | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.        |
+| `links`       | list of [links](#links)         | Where to read more about the entity.                                              |
+| `formats`     | [format blocks](#format-blocks) | Data that only one export format needs.                                           |
+| `x-*`         | any                             | [Extensions](#extensions).                                                        |
 
 All of them are OPTIONAL. Lists MUST NOT contain the same item twice.
+
+### Names and languages
+
+English is the base language of models. Names are kept as the systems that a model describes have
+them, in whatever language, such as the French names of a legacy database; `title` gives the
+English name beside them, and is never a translation of English names into other languages.
+
+- `title` is a human-friendly name in English, for displays, such as `title: Customer addresses`
+  for the table `CLI_ADRESSES`. Tools display `title`, then `name`, then the local identifier.
+  Exporters write it where the format has a display name or a title.
+- `language` is the language of the names of an object and of the objects it holds, as a BCP 47
+  language tag, such as `fr` or `fr-CA`. It is inherited: an object without one has the language
+  of the object it is in, an entity that of its model, a nested model that of the model it is
+  nested in, and the root model English. Names in another language than their surroundings, such
+  as one English column of a French table, state their own.
+
+Models, entities, type expressions (with fields, variants and errors), and the inner objects that
+name something of a store or a contract have both: enums and their values, columns, primary
+keys, indexes, checks, relations and derivations of the data module, and enum values and channel
+parameters of the contracts module.
 
 ### Owned entities
 

@@ -49,6 +49,8 @@
       "type": "object",
       "required": ["name", "values"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "description": "The name in the database.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -67,6 +69,8 @@
             "type": "object",
             "required": ["name"],
             "properties": {
+              "title": { "$ref": "../core.schema.json#/$defs/title" },
+              "language": { "$ref": "../core.schema.json#/$defs/language" },
               "name": {
                 "$ref": "../core.schema.json#/$defs/nonEmptyString"
               },
@@ -177,6 +181,8 @@
           "description": "The columns of the key, in their order.",
           "$ref": "#/$defs/columnNames"
         },
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "description": "The name of the constraint in the database, such as orders_pkey.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -208,6 +214,8 @@
       "type": "object",
       "required": ["name", "type"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "description": "The name in the database.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -263,6 +271,8 @@
       "type": "object",
       "required": ["expression"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
@@ -281,6 +291,8 @@
       "type": "object",
       "required": ["columns"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
@@ -343,6 +355,8 @@
       "type": "object",
       "required": ["columns", "table"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "description": "The name in the database, such as the name of the foreign key constraint.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -397,6 +411,8 @@
       "type": "object",
       "required": ["from"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },

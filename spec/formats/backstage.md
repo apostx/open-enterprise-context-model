@@ -19,7 +19,7 @@ entities, which come with the contracts module, and AI resources, which are outs
 | `kind`                                                 | The entity type: see [Kinds](#kinds).                                                                   |
 | `metadata.name`                                        | The local identifier.                                                                                   |
 | `metadata.namespace`                                   | The namespace, with `.` and `_` turned into `-`. The root namespace is Backstage's `default`, left out. |
-| `metadata.title`                                       | `name`                                                                                                  |
+| `metadata.title`                                       | `title`, else `name`                                                                                    |
 | `metadata.description`                                 | `summary`, else `description`.                                                                          |
 | `metadata.labels`                                      | `formats.backstage.labels`                                                                              |
 | `metadata.annotations`                                 | `formats.backstage.annotations`, plus `backstage.io/source-location` from the `source` of a component.  |

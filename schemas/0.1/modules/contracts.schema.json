@@ -108,10 +108,8 @@
           "minItems": 1,
           "items": { "$ref": "#/$defs/expression" }
         },
-        "title": {
-          "description": "A short title.",
-          "$ref": "../core.schema.json#/$defs/nonEmptyString"
-        },
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "description": { "$ref": "../core.schema.json#/$defs/markdown" },
         "nullable": {
           "description": "Whether the value may also be null.",
@@ -286,6 +284,8 @@
       "type": "object",
       "required": ["name"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
           "description": "The symbol, as protobuf, GraphQL and Avro write it.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -801,6 +801,8 @@
       "type": "object",
       "required": ["name"],
       "properties": {
+        "title": { "$ref": "../core.schema.json#/$defs/title" },
+        "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": { "$ref": "../core.schema.json#/$defs/nonEmptyString" },
         "description": { "$ref": "../core.schema.json#/$defs/markdown" },
         "enum": {

@@ -62,17 +62,18 @@ allows any value.
 
 Members of every type expression:
 
-| Member        | Type                              | Description                                                                                |
-| ------------- | --------------------------------- | ------------------------------------------------------------------------------------------ |
-| `title`       | string                            | A short title, such as the title of a JSON Schema.                                         |
-| `description` | Markdown text                     | What the value means.                                                                      |
-| `nullable`    | boolean                           | Whether the value may also be null.                                                        |
-| `default`     | any                               | The value assumed when the value is absent. It SHOULD be a value of the expression.        |
-| `examples`    | list                              | Example values. They SHOULD be values of the expression.                                   |
-| `deprecated`  | boolean or string                 | Whether the value is being phased out; a string gives the reason or what to use instead.   |
-| `links`       | list of [links](../core.md#links) | Where to read more.                                                                        |
-| `formats`     | format blocks                     | Data that only one export format needs, for the formats with a block for type expressions. |
-| `x-*`         | any                               | [Extensions](../core.md#extensions).                                                       |
+| Member        | Type                              | Description                                                                                                    |
+| ------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `title`       | string                            | A name in English, such as the title of a JSON Schema ([Names and languages](../core.md#names-and-languages)). |
+| `language`    | language tag                      | The language of the names in the expression, such as those of its fields.                                      |
+| `description` | Markdown text                     | What the value means.                                                                                          |
+| `nullable`    | boolean                           | Whether the value may also be null.                                                                            |
+| `default`     | any                               | The value assumed when the value is absent. It SHOULD be a value of the expression.                            |
+| `examples`    | list                              | Example values. They SHOULD be values of the expression.                                                       |
+| `deprecated`  | boolean or string                 | Whether the value is being phased out; a string gives the reason or what to use instead.                       |
+| `links`       | list of [links](../core.md#links) | Where to read more.                                                                                            |
+| `formats`     | format blocks                     | Data that only one export format needs, for the formats with a block for type expressions.                     |
+| `x-*`         | any                               | [Extensions](../core.md#extensions).                                                                           |
 
 Constraints narrow the values of a kind; each applies only to the kinds listed:
 
@@ -163,7 +164,7 @@ Members: the [common members](../core.md#every-entity), the
 | Member       | Type                                              | Description                                                                                                                                                                                                 |
 | ------------ | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `interface`  | reference                                         | REQUIRED. The interface the operation belongs to. (`interface`) Containment.                                                                                                                                |
-| `title`      | string                                            | A short title.                                                                                                                                                                                              |
+| `title`      | string                                            | A name in English, as for every entity.                                                                                                                                                                     |
 | `deprecated` | boolean or string                                 | As for type expressions.                                                                                                                                                                                    |
 | `action`     | `receive` or `send`                               | `receive` (assumed when left out): the interface's provider handles it, as when it serves a request or consumes a message. `send`: the provider does it, as when it calls a webhook or publishes a message. |
 | `input`      | type expression                                   | What the operation takes: an object whose fields are its parameters.                                                                                                                                        |
@@ -272,7 +273,7 @@ Members: the [common members](../core.md#every-entity), the
 
 | Member          | Type              | Description                                                                                                                                               |
 | --------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`         | string            | A short title.                                                                                                                                            |
+| `title`         | string            | A name in English, as for every entity.                                                                                                                   |
 | `deprecated`    | boolean or string | As for type expressions.                                                                                                                                  |
 | `payload`       | type expression   | The content of the message.                                                                                                                               |
 | `headers`       | type expression   | The headers: an object or a map.                                                                                                                          |
@@ -291,7 +292,7 @@ Members: the [common members](../core.md#every-entity), the
 
 | Member       | Type               | Description                                                                                                                                                                                      |
 | ------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`      | string             | A short title.                                                                                                                                                                                   |
+| `title`      | string             | A name in English, as for every entity.                                                                                                                                                          |
 | `address`    | string             | The address, such as a topic name; names in braces are parameters, as in `orders.{region}`.                                                                                                      |
 | `parameters` | list of parameters | The parameters of the address: `name` (REQUIRED), `description`, `enum` (strings), `default`, `examples` (strings), and `location`, a runtime expression saying where in a message the value is. |
 | `messages`   | list of references | The messages that travel on the channel. (`message`)                                                                                                                                             |

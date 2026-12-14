@@ -30,6 +30,16 @@
       "type": "string",
       "minLength": 1
     },
+    "title": {
+      "description": "A human-friendly name in English, the base language of models, for displays: for a name that is technical or in another language.",
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "description": "The language of the names of an object and of what it holds, as a BCP 47 language tag, such as fr; inherited, and English without one.",
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+    },
     "stringList": {
       "type": "array",
       "items": { "$ref": "#/$defs/nonEmptyString" },
@@ -84,6 +94,8 @@
       "description": "Members of every entity. Entity types reference this schema and close it with unevaluatedProperties.",
       "type": "object",
       "properties": {
+        "title": { "$ref": "#/$defs/title" },
+        "language": { "$ref": "#/$defs/language" },
         "name": { "$ref": "#/$defs/nonEmptyString" },
         "summary": { "$ref": "#/$defs/nonEmptyString" },
         "description": { "$ref": "#/$defs/markdown" },
