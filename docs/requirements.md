@@ -28,9 +28,9 @@ as DomainMap are consumers of the model, not its owners or dependencies.
 - **A source for export.** Formats are produced from the model. Importing a format into the model
   is not required: a single format holds only part of the knowledge, so the model cannot be
   restored from it.
-- **Facts about the described systems only.** The model does not record how well something is
-  known, where a fact came from, how it was verified, how confident anyone is in it, or which
-  sources disagree. Such knowledge-quality data belongs to the tools that assemble the model.
+- **Facts first, knowledge about them optional.** The model describes the systems; where a fact
+  came from, how far it can be relied on and which sources disagree are optional knowledge about
+  it, in one shared form ([ADR 0009](adr/0009-knowledge-about-the-model.md)).
 - **Not a presentation format.** Views, styles, layouts and colours are not part of the model.
   Exporters and viewers derive presentation from it.
 - **Not a context-selection engine.** Selecting context for a task, ranking and AI-specific
@@ -140,7 +140,7 @@ supported only as described above. The **v0.1** column marks the areas of the fi
 | 24  | CI/CD and release processes                          | Tekton, CDEvents, SLSA, in-toto                                                                                            |        |
 | 25  | Observability, reliability and troubleshooting       | OpenTelemetry, OpenMetrics, OpenSLO, Grafana dashboard JSON                                                                | partly |
 | 26  | Documentation and operational knowledge              | CommonMark, AsciiDoc                                                                                                       | partly |
-| 27  | Provenance and evidence                              | W3C PROV-O, in-toto, SLSA (as facts about artefacts; knowledge quality stays outside the model)                            |        |
+| 27  | Provenance and evidence                              | W3C PROV-O, W3C DQV, in-toto, SLSA; sources and reliability of the model's own knowledge                                   |        |
 
 Where existing formats do not cover useful knowledge (for example data ownership, side effects,
 failure behaviour or architecture rationale), the model defines first-class concepts of its own.
@@ -180,10 +180,10 @@ language, an AI integration or a viewer.
 
 ## Changes from the first draft
 
-- **Knowledge quality left the model.** Provenance, verification status, the distinction of
-  verified, inferred, unknown and conflicting information, and intended versus observed state are
-  the concern of the tools that assemble the model. Ownership, source code locations, lifecycle
-  and running versions stay, as facts of the described systems.
+- **Knowledge quality is optional knowledge about the model.** Sources, the basis of each claim
+  (which also tells intended from observed state), competing claims and reliability have one
+  shared form ([ADR 0009](adr/0009-knowledge-about-the-model.md)), which replaced the first
+  decision to leave them to the tools that assemble the model.
 - **Superset and export only.** "Full coverage" and "lossless export" were made precise: the model
   can express every construct of a supported format, and export writes everything the target can
   express. Round trips through a format are not a goal.

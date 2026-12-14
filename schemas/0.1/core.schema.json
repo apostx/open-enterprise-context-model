@@ -40,6 +40,74 @@
       "type": "string",
       "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
     },
+    "dateTime": {
+      "description": "A date and time with its offset, as in RFC 3339, such as 2026-05-04T10:00:00Z.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "memberPointer": {
+      "description": "A JSON Pointer to a member of an entity, from the entity, such as /columns/0/type.",
+      "type": "string",
+      "pattern": "^(/([^~/]|~[01])*)+$"
+    },
+    "citation": {
+      "description": "Where a claim of an entity comes from.",
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "description": "The source.",
+          "$ref": "#/$defs/reference",
+          "x-oecm-ref": { "types": ["source"] }
+        },
+        "basis": {
+          "description": "How the source knows: documented, declared, observed, inferred or asserted.",
+          "enum": ["documented", "declared", "observed", "inferred", "asserted"]
+        },
+        "about": {
+          "description": "The members that the source gives; the whole entity when left out.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/memberPointer" },
+          "uniqueItems": true
+        },
+        "capturedAt": { "$ref": "#/$defs/dateTime" },
+        "note": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "citations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/citation" },
+      "uniqueItems": true
+    },
+    "reliability": {
+      "description": "How far the knowledge can be relied on, from 0 to 1.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "alternative": {
+      "description": "Another value that a source gives a member of the entity.",
+      "type": "object",
+      "required": ["member"],
+      "properties": {
+        "member": { "$ref": "#/$defs/memberPointer" },
+        "value": {
+          "description": "The value the source gives; left out, the source says the member has none."
+        },
+        "rank": {
+          "description": "normal: an open contradiction; deprecated: known to be wrong or outdated, kept for history.",
+          "enum": ["normal", "deprecated"]
+        },
+        "citations": { "$ref": "#/$defs/citations" },
+        "reliability": { "$ref": "#/$defs/reliability" },
+        "note": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
     "stringList": {
       "type": "array",
       "items": { "$ref": "#/$defs/nonEmptyString" },
@@ -107,7 +175,13 @@
           "items": { "$ref": "#/$defs/link" },
           "uniqueItems": true
         },
-        "formats": { "$ref": "#/$defs/formats" }
+        "formats": { "$ref": "#/$defs/formats" },
+        "citations": { "$ref": "#/$defs/citations" },
+        "alternatives": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/alternative" }
+        },
+        "reliability": { "$ref": "#/$defs/reliability" }
       },
       "patternProperties": { "^x-": true }
     },

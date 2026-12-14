@@ -36,6 +36,9 @@
         "formats": {
           "$ref": "core.schema.json#/$defs/formats"
         },
+        "reliabilityRules": {
+          "$ref": "modules/knowledge.schema.json#/$defs/reliabilityRules"
+        },
         "namespace": {
           "$ref": "core.schema.json#/$defs/namespace"
         },
@@ -108,6 +111,9 @@
         },
         "securitySchemes": {
           "$ref": "modules/contracts.schema.json#/$defs/securitySchemes"
+        },
+        "sources": {
+          "$ref": "modules/knowledge.schema.json#/$defs/sources"
         }
       },
       "patternProperties": {

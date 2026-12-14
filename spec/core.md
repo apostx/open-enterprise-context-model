@@ -22,20 +22,21 @@ Files SHOULD be encoded in UTF-8. JSON documents SHOULD use the extension `.json
 
 A model is an object with these members:
 
-| Member        | Type            | Description                                                                                               |
-| ------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
-| `$schema`     | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                                     |
-| `oecm`        | string          | The version of the specification the model is written for. REQUIRED in the root model.                    |
-| `name`        | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                         |
-| `title`       | string          | OPTIONAL. Its name in English ([Names and languages](#names-and-languages)).                              |
-| `language`    | language tag    | OPTIONAL. The language of the names in the model ([Names and languages](#names-and-languages)).           |
-| `description` | Markdown text   | OPTIONAL. What the model covers.                                                                          |
-| `links`       | list of links   | OPTIONAL. Where to read more about the model ([Links](#links)), such as its decision records.             |
-| `formats`     | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)). |
-| `namespace`   | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).                   |
-| `models`      | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)).       |
-| collections   | map of entities | One member per collection of the [modules](modules/README.md), such as `components`.                      |
-| `x-*`         | any             | [Extensions](#extensions).                                                                                |
+| Member             | Type            | Description                                                                                                      |
+| ------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `$schema`          | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                                            |
+| `oecm`             | string          | The version of the specification the model is written for. REQUIRED in the root model.                           |
+| `name`             | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                                |
+| `title`            | string          | OPTIONAL. Its name in English ([Names and languages](#names-and-languages)).                                     |
+| `language`         | language tag    | OPTIONAL. The language of the names in the model ([Names and languages](#names-and-languages)).                  |
+| `description`      | Markdown text   | OPTIONAL. What the model covers.                                                                                 |
+| `links`            | list of links   | OPTIONAL. Where to read more about the model ([Links](#links)), such as its decision records.                    |
+| `formats`          | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)).        |
+| `reliabilityRules` | object          | OPTIONAL, in the root model only. How tools compute reliability ([Knowledge](modules/knowledge.md#reliability)). |
+| `namespace`        | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).                          |
+| `models`           | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)).              |
+| collections        | map of entities | One member per collection of the [modules](modules/README.md), such as `components`.                             |
+| `x-*`              | any             | [Extensions](#extensions).                                                                                       |
 
 No other members are allowed. Collections that would be empty MAY be left out.
 
@@ -111,19 +112,22 @@ also has an entity with that local identifier, validators report a warning; writ
 
 ### Every entity
 
-| Member        | Type                            | Description                                                                       |
-| ------------- | ------------------------------- | --------------------------------------------------------------------------------- |
-| `name`        | string                          | The name people use for the entity. Tools fall back to the local identifier.      |
-| `title`       | string                          | A human-friendly name in English ([Names and languages](#names-and-languages)).   |
-| `language`    | language tag                    | The language of the entity's names ([Names and languages](#names-and-languages)). |
-| `summary`     | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews.  |
-| `description` | Markdown text                   | Everything else worth reading about the entity.                                   |
-| `aliases`     | list of strings                 | Other names the entity is known by, such as abbreviations and former names.       |
-| `tags`        | list of strings                 | Free labels for grouping and selection.                                           |
-| `properties`  | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.        |
-| `links`       | list of [links](#links)         | Where to read more about the entity.                                              |
-| `formats`     | [format blocks](#format-blocks) | Data that only one export format needs.                                           |
-| `x-*`         | any                             | [Extensions](#extensions).                                                        |
+| Member         | Type                            | Description                                                                           |
+| -------------- | ------------------------------- | ------------------------------------------------------------------------------------- |
+| `name`         | string                          | The name people use for the entity. Tools fall back to the local identifier.          |
+| `title`        | string                          | A human-friendly name in English ([Names and languages](#names-and-languages)).       |
+| `language`     | language tag                    | The language of the entity's names ([Names and languages](#names-and-languages)).     |
+| `summary`      | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews.      |
+| `description`  | Markdown text                   | Everything else worth reading about the entity.                                       |
+| `aliases`      | list of strings                 | Other names the entity is known by, such as abbreviations and former names.           |
+| `tags`         | list of strings                 | Free labels for grouping and selection.                                               |
+| `properties`   | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.            |
+| `links`        | list of [links](#links)         | Where to read more about the entity.                                                  |
+| `formats`      | [format blocks](#format-blocks) | Data that only one export format needs.                                               |
+| `citations`    | list of citations               | Where the entity's claims come from ([Knowledge](modules/knowledge.md)).              |
+| `alternatives` | list of alternatives            | Other values that sources give its members ([Knowledge](modules/knowledge.md)).       |
+| `reliability`  | number                          | How far the entity can be relied on, from 0 to 1 ([Knowledge](modules/knowledge.md)). |
+| `x-*`          | any                             | [Extensions](#extensions).                                                            |
 
 All of them are OPTIONAL. Lists MUST NOT contain the same item twice.
 
