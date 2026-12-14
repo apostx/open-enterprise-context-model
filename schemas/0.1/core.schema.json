@@ -181,7 +181,17 @@
           "type": "array",
           "items": { "$ref": "#/$defs/alternative" }
         },
-        "reliability": { "$ref": "#/$defs/reliability" }
+        "reliability": { "$ref": "#/$defs/reliability" },
+        "formerIds": {
+          "description": "Identifiers that the entity had before, in the form of references; references to them resolve to the entity.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(/?[a-z0-9]+([._-][a-z0-9]+)*|[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*)$",
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        }
       },
       "patternProperties": { "^x-": true }
     },

@@ -36,6 +36,18 @@
         "formats": {
           "$ref": "core.schema.json#/$defs/formats"
         },
+        "revision": {
+          "description": "The revision of the model, such as a version number or a commit, which changes with every change.",
+          "$ref": "core.schema.json#/$defs/nonEmptyString"
+        },
+        "generatedAt": {
+          "description": "When the model was produced.",
+          "$ref": "core.schema.json#/$defs/dateTime"
+        },
+        "generator": {
+          "description": "The tool that produced the model, with its version.",
+          "$ref": "core.schema.json#/$defs/nonEmptyString"
+        },
         "reliabilityRules": {
           "$ref": "modules/knowledge.schema.json#/$defs/reliabilityRules"
         },

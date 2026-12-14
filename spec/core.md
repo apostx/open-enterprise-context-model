@@ -32,6 +32,9 @@ A model is an object with these members:
 | `description`      | Markdown text   | OPTIONAL. What the model covers.                                                                                 |
 | `links`            | list of links   | OPTIONAL. Where to read more about the model ([Links](#links)), such as its decision records.                    |
 | `formats`          | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)).        |
+| `revision`         | string          | OPTIONAL. The revision of the model, such as a version number or a commit; it changes with every change.         |
+| `generatedAt`      | date-time       | OPTIONAL. When the model was produced, as in RFC 3339.                                                           |
+| `generator`        | string          | OPTIONAL. The tool that produced the model, with its version.                                                    |
 | `reliabilityRules` | object          | OPTIONAL, in the root model only. How tools compute reliability ([Knowledge](modules/knowledge.md#reliability)). |
 | `namespace`        | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).                          |
 | `models`           | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)).              |
@@ -77,7 +80,13 @@ domains:
 
 A local identifier is a string of lowercase ASCII letters and digits, in groups separated by a
 single `-`, `_` or `.`, at most 63 characters long: it matches `^[a-z0-9]+([._-][a-z0-9]+)*$`.
-Identifiers SHOULD NOT change; an entity that is renamed keeps its identifier.
+Identifiers SHOULD NOT change; an entity that is renamed keeps its identifier. When an identifier
+changes nonetheless, the entity lists the identifiers it had in `formerIds`, written as references
+in its model's namespace, such as `old-name` or `billing/old-name`:
+
+- A reference that names no entity but a former identifier resolves to the entity, with a warning.
+- A former identifier MUST NOT be the identifier of an entity, nor a former identifier of another.
+- The normalized form writes former identifiers in qualified form.
 
 ### Namespaces
 
@@ -127,6 +136,7 @@ also has an entity with that local identifier, validators report a warning; writ
 | `citations`    | list of citations               | Where the entity's claims come from ([Knowledge](modules/knowledge.md)).              |
 | `alternatives` | list of alternatives            | Other values that sources give its members ([Knowledge](modules/knowledge.md)).       |
 | `reliability`  | number                          | How far the entity can be relied on, from 0 to 1 ([Knowledge](modules/knowledge.md)). |
+| `formerIds`    | list of strings                 | Identifiers that the entity had before ([Local identifiers](#local-identifiers)).     |
 | `x-*`          | any                             | [Extensions](#extensions).                                                            |
 
 All of them are OPTIONAL. Lists MUST NOT contain the same item twice.

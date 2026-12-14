@@ -82,7 +82,8 @@ contradictions:
 
 1. Each citation has the weight of its basis. When the rules give a half-life, the weight halves
    for every half-life of age, from the citation's `capturedAt`, or else its source's, to the time
-   of the assessment.
+   of the assessment: the model's `generatedAt`, or else the current time, unless the tool is
+   given one.
 2. The citations combine as independent evidence: the reliability is `1 − ∏(1 − weight)`.
 3. Each contradiction multiplies it by the contradiction factor.
 
