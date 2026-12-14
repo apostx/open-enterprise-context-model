@@ -277,11 +277,10 @@ neither a response nor errors: `oneWay` of an operation with an output or errors
 
 The exporter reports:
 
-- `export-invalid-name` for names that it changes, as [Names](#names) says; namespaces that are
-  not Avro namespaces; and definitions without a namespace that are written in `oecm`, as
-  [Namespaces](#namespaces) says.
-- `export-missing-member` for a variant without a name that the exporter makes a definition for,
-  which is named after its position, such as `PaymentVariant5`.
+- `export-changed` for names that it changes, as [Names](#names) says; namespaces that are not Avro
+  namespaces; definitions without a namespace that are written in `oecm`, as
+  [Namespaces](#namespaces) says; and a variant without a name that the exporter makes a definition
+  for, which is named after its position, such as `PaymentVariant5`.
 - `export-left-out` for types that hold themselves without a record between, which are JSON
   text; keys of maps that are not strings, which are strings; a decimal whose scale is greater
   than its precision, which is `big-decimal` in bytes; a decimal in a fixed without a precision,

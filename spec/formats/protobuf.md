@@ -260,22 +260,20 @@ integers: other uses are left out. The extensions of the options messages need n
 
 The exporter reports:
 
-- `export-invalid-name` for names that it changes, as [Names](#names) says; namespaces that are
-  not packages; a `jsonName` that another field has, or that starts with `[` and ends with `]`,
-  which is left out; numbers of fields that are reserved or used twice, and of enum values that
-  are reserved, which are replaced; reserved ranges outside the numbers that can be reserved,
-  that start after they end, or that overlap others, which are left out; extensions with a
-  number below 1000, or with the number of another extension of the same options message, which
-  are left out; values of custom options that are not one value of the protobuf text format,
-  which are left out; and paths that another file has, which are numbered.
-- `export-missing-member` for an extension without a number, which is left out; a variant
-  without a name, which is named after its oneof and its position, such as `value_4`; and an
-  enum without the value 0, which gets `<ENUM>_UNSPECIFIED`.
-- `export-left-out` for a `parent` that is not a message, that would nest a type in itself, or
-  whose package differs from the type's; keys of maps that protobuf cannot have, which are
-  strings; a type that holds itself through lists or maps, which is `google.protobuf.Value`;
-  references that would make files import each other; operations with a gRPC binding that the
-  provider sends, which gRPC does not have; and custom options of extensions that are left out.
+- `export-changed` for names that it changes, as [Names](#names) says; namespaces that are not
+  packages; numbers of fields that are reserved or used twice, and of enum values that are reserved,
+  which are replaced; paths that another file has, which are numbered; a variant without a name,
+  which is named after its oneof and its position, such as `value_4`; and an enum without the value
+  0, which gets `<ENUM>_UNSPECIFIED`.
+- `export-left-out` for a `jsonName` that another field has, or that starts with `[` and ends with
+  `]`; reserved ranges outside the numbers that can be reserved, that start after they end, or that
+  overlap others; extensions without a number, with a number below 1000, or with the number of
+  another extension of the same options message; values of custom options that are not one value of
+  the protobuf text format; a `parent` that is not a message, that would nest a type in itself, or
+  whose package differs from the type's; keys of maps that protobuf cannot have, which are strings;
+  a type that holds itself through lists or maps, which is `google.protobuf.Value`; references that
+  would make files import each other; operations with a gRPC binding that the provider sends, which
+  gRPC does not have; and custom options of extensions that are left out.
 - `export-ignored-member` for members of the block that an entity does not have, or that do not
   apply: the members of the block of a type that is written with `type` or as its expression;
   `number`, `jsonName` and `import` of a union field, which is a oneof; `import` without `type`;

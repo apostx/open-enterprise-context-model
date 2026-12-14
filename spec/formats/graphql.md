@@ -251,19 +251,17 @@ arguments have values. The values of arguments that the directive does not have 
 
 The exporter reports:
 
-- `export-invalid-name` for names that it changes, as [Names](#names) says.
-- `export-missing-member` for a variant without a name, which is named after its position, such
-  as `variant5`; object types and input object types without fields, and a query type without
-  requests, which get the field `_`; and a use of a directive without a value for a required
-  argument, which is left out.
-- `export-left-out` for operations with a GraphQL binding that the provider sends, which GraphQL
-  does not have; requests whose `parent` is not an object type, or that no request reaches;
-  `streaming` other than the output of a subscription; uses of directives that
-  `directiveDefinitions` does not have; types that hold themselves through their expressions,
-  which are `JSON`; required fields of input object types that hold themselves, which are
-  nullable, and the first field of a `@oneOf` input object type whose variants all hold it, which
-  is `JSON`; defaults and values of arguments that are not values of their types; and the
-  deprecation of arguments and input fields that have to be given.
+- `export-changed` for names that it changes, as [Names](#names) says; a variant without a name,
+  which is named after its position, such as `variant5`; and object types and input object types
+  without fields, and a query type without requests, which get the field `_`.
+- `export-left-out` for a use of a directive without a value for a required argument; operations
+  with a GraphQL binding that the provider sends, which GraphQL does not have; requests whose
+  `parent` is not an object type, or that no request reaches; `streaming` other than the output of a
+  subscription; uses of directives that `directiveDefinitions` does not have; types that hold
+  themselves through their expressions, which are `JSON`; required fields of input object types that
+  hold themselves, which are nullable, and the first field of a `@oneOf` input object type whose
+  variants all hold it, which is `JSON`; defaults and values of arguments that are not values of
+  their types; and the deprecation of arguments and input fields that have to be given.
 - `export-ignored-member` for members of the block that an entity does not have, or that do not
   apply: those of the block of a type written with `type` or as its expression, `inputName` of a
   custom scalar or an enum, `specifiedBy` of a type that is not a custom scalar, and `kind:

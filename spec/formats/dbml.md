@@ -112,13 +112,14 @@ written in backticks. A column type is written as it is when DBML reads it uncha
 The exporter reports:
 
 - `export-invalid-name` for two tables or two enums of a store that DBML reads as the same, as a
-  table without `schema` is in `public`; two domains of a file with the same name; a custom
-  property whose key DBML reads as a setting, such as `note`, or as the key of another one; a front
-  matter key with `:`, a line break or spaces at its ends, a key that starts with `---`, the key
-  `diagram_type`, or a value with a line break; and an expression with a backtick. What it reports is left out.
-- `export-left-out` for a table without columns, which DBML cannot hold; a relation or lineage
-  source with a table of another store, or with a table left out; a relation between the same
-  columns as one written before; and lineage edges that an earlier step has.
+  table without `schema` is in `public`; the second is left out.
+- `export-left-out` for two domains of a file with the same name, whose tables are left ungrouped; a
+  custom property whose key DBML reads as a setting, such as `note`, or as the key of another one; a
+  front matter key with `:`, a line break or spaces at its ends, a key that starts with `---`, the
+  key `diagram_type`, or a value with a line break; an expression with a backtick; a table without
+  columns, which DBML cannot hold; a relation or lineage source with a table of another store, or
+  with a table left out; a relation between the same columns as one written before; and lineage
+  edges that an earlier step has.
 
 ### Not in the files
 

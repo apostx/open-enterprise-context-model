@@ -21,8 +21,11 @@ A model conforms to this specification when, after its includes are resolved:
 - An **exporter** produces a format from a conforming model, as the format's page in
   [Formats](formats/README.md) describes: everything the model holds that the format can express,
   and the same output for the same model. What the format cannot hold at all, such as a kind of
-  entity it has no place for, the format's page lists; an entity or relationship that the format
-  could hold, but not as the model gives it, the exporter reports with `export-left-out`.
+  entity it has no place for, the format's page lists. What the format could hold, but not as the
+  model gives it, the exporter writes another way and reports with `export-changed`, or leaves out
+  and reports with `export-left-out`. These are warnings, as the output is still valid in the
+  format; tools SHOULD offer a way to treat them as errors and write nothing, such as
+  `oecm export --strict`.
 
 ## Format support
 
@@ -39,37 +42,38 @@ A format is officially supported, for a version of it, when:
 
 The reference tooling reports problems with the following codes. Other tools MAY use them.
 
-| Code                         | Severity | Meaning                                                                                                                       |
-| ---------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `parse-error`                | error    | The document is not well-formed JSON or YAML.                                                                                 |
-| `duplicate-key`              | error    | A mapping has the same key twice.                                                                                             |
-| `unsupported-yaml`           | error    | A YAML feature that JSON cannot express: tags, anchors, aliases, several documents, non-scalar keys, `.inf` or `.nan`.        |
-| `include-invalid`            | error    | An include has other members, a value that is not a non-empty string, or a fragment in `$includeText`.                        |
-| `include-not-found`          | error    | The included document cannot be read.                                                                                         |
-| `include-pointer-not-found`  | error    | The JSON Pointer of an include selects nothing.                                                                               |
-| `include-cycle`              | error    | An include depends on itself.                                                                                                 |
-| `include-unsupported-scheme` | error    | The reference uses a scheme other than `file:` or `https:`.                                                                   |
-| `include-unpinned`           | error    | Remote content has no entry in the lock file.                                                                                 |
-| `include-integrity-mismatch` | error    | Remote content differs from its lock entry.                                                                                   |
-| `model-too-large`            | error    | The resolved model exceeds the tool's size limit.                                                                             |
-| `missing-version`            | error    | The root model has no `oecm` member.                                                                                          |
-| `unsupported-version`        | error    | The tool does not support the model's version.                                                                                |
-| `version-mismatch`           | error    | A nested model states another version than the root model.                                                                    |
-| `model-namespace-conflict`   | error    | The same model is aggregated under different namespaces.                                                                      |
-| `format-block-conflict`      | error    | Two models give different values to the same member of their format blocks.                                                   |
-| `unknown-member`             | error    | A member that the schema does not allow.                                                                                      |
-| `missing-member`             | error    | A required member is missing.                                                                                                 |
-| `invalid-type`               | error    | A value has the wrong JSON type.                                                                                              |
-| `invalid-value`              | error    | A value breaks a constraint of the schema, such as a pattern or an allowed value.                                             |
-| `invalid-identifier`         | error    | A collection key is not a valid local identifier.                                                                             |
-| `duplicate-id`               | error    | A qualified identifier is defined more than once.                                                                             |
-| `unknown-reference`          | error    | A reference names no entity.                                                                                                  |
-| `wrong-reference-type`       | error    | A reference names an entity of a type the member does not allow.                                                              |
-| `ambiguous-reference`        | warning  | A `local-id` reference resolves in the model's namespace while the root namespace has an entity of the same local identifier. |
-| `containment-cycle`          | error    | A containment hierarchy, such as a `parent` chain, forms a cycle.                                                             |
-| `duplicate-name`             | error    | Two things that need different names have the same name, such as two columns of a table.                                      |
-| `unknown-name`               | error    | A name that must name something, such as a column of a key, names nothing.                                                    |
-| `export-missing-member`      | error    | An exporter needs a member that the entity does not have, such as the owner a format requires.                                |
-| `export-invalid-name`        | error    | An identifier or value cannot be written in the export format, or two become the same there.                                  |
-| `export-ignored-member`      | warning  | A member of a format block does not apply to what the entity becomes in the format; the exporter leaves it out.               |
-| `export-left-out`            | warning  | The format cannot hold an entity, or a relationship, as the model gives it; the exporter leaves it out.                       |
+| Code                         | Severity | Meaning                                                                                                                                             |
+| ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parse-error`                | error    | The document is not well-formed JSON or YAML.                                                                                                       |
+| `duplicate-key`              | error    | A mapping has the same key twice.                                                                                                                   |
+| `unsupported-yaml`           | error    | A YAML feature that JSON cannot express: tags, anchors, aliases, several documents, non-scalar keys, `.inf` or `.nan`.                              |
+| `include-invalid`            | error    | An include has other members, a value that is not a non-empty string, or a fragment in `$includeText`.                                              |
+| `include-not-found`          | error    | The included document cannot be read.                                                                                                               |
+| `include-pointer-not-found`  | error    | The JSON Pointer of an include selects nothing.                                                                                                     |
+| `include-cycle`              | error    | An include depends on itself.                                                                                                                       |
+| `include-unsupported-scheme` | error    | The reference uses a scheme other than `file:` or `https:`.                                                                                         |
+| `include-unpinned`           | error    | Remote content has no entry in the lock file.                                                                                                       |
+| `include-integrity-mismatch` | error    | Remote content differs from its lock entry.                                                                                                         |
+| `model-too-large`            | error    | The resolved model exceeds the tool's size limit.                                                                                                   |
+| `missing-version`            | error    | The root model has no `oecm` member.                                                                                                                |
+| `unsupported-version`        | error    | The tool does not support the model's version.                                                                                                      |
+| `version-mismatch`           | error    | A nested model states another version than the root model.                                                                                          |
+| `model-namespace-conflict`   | error    | The same model is aggregated under different namespaces.                                                                                            |
+| `format-block-conflict`      | error    | Two models give different values to the same member of their format blocks.                                                                         |
+| `unknown-member`             | error    | A member that the schema does not allow.                                                                                                            |
+| `missing-member`             | error    | A required member is missing.                                                                                                                       |
+| `invalid-type`               | error    | A value has the wrong JSON type.                                                                                                                    |
+| `invalid-value`              | error    | A value breaks a constraint of the schema, such as a pattern or an allowed value.                                                                   |
+| `invalid-identifier`         | error    | A collection key is not a valid local identifier.                                                                                                   |
+| `duplicate-id`               | error    | A qualified identifier is defined more than once.                                                                                                   |
+| `unknown-reference`          | error    | A reference names no entity.                                                                                                                        |
+| `wrong-reference-type`       | error    | A reference names an entity of a type the member does not allow.                                                                                    |
+| `ambiguous-reference`        | warning  | A `local-id` reference resolves in the model's namespace while the root namespace has an entity of the same local identifier.                       |
+| `containment-cycle`          | error    | A containment hierarchy, such as a `parent` chain, forms a cycle.                                                                                   |
+| `duplicate-name`             | error    | Two things that need different names have the same name, such as two columns of a table.                                                            |
+| `unknown-name`               | error    | A name that must name something, such as a column of a key, names nothing.                                                                          |
+| `export-missing-member`      | error    | An exporter needs a member that the entity does not have, such as the owner a format requires.                                                      |
+| `export-invalid-name`        | error    | Two identifiers become the same in the export format, or one cannot be written there, and the exporter cannot write them another way.               |
+| `export-changed`             | warning  | The format cannot hold a name, number or path as the model gives it, or needs one the model lacks; the exporter writes another one, which it names. |
+| `export-ignored-member`      | warning  | A member of a format block does not apply to what the entity becomes in the format; the exporter leaves it out.                                     |
+| `export-left-out`            | warning  | The format cannot hold an entity, a relationship or a value as the model gives it; the exporter leaves it out.                                      |

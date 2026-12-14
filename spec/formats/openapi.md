@@ -227,22 +227,21 @@ first response that carries its error, or that carries the output when it has no
 
 The exporter reports:
 
-- `export-missing-member` for an interface without `version`, which Info needs; a callback
-  without `path`; and a security scheme without what its type needs: `parameter` of an API key,
-  `scheme` of `http`, `flows` of `oauth2`, `openIdConnectUrl` of `openid-connect`. The document is
-  written without them.
-- `export-invalid-name` for a path that does not start with `/`, and a path that OpenAPI reads as
-  another path of the document with other names of parameters: the request is left out; for an
-  operation ID that another operation of the document has, which is left out; for a callback with
-  the name of another callback of the same request, which is left out; and for a schema key with
-  characters that OpenAPI does not allow.
-- `export-left-out` for a second request with the same method and path, and for the callbacks of a
-  request that is left out; a link to a request that no document has in its paths; an alternative
-  of security requirements that needs a scheme of a kind that OpenAPI does not have, such as
+- `export-missing-member` for an interface without `version`, which Info needs, and a security
+  scheme without what its type needs: `parameter` of an API key, `scheme` of `http`, `flows` of
+  `oauth2`, `openIdConnectUrl` of `openid-connect`. The document is written without them.
+- `export-changed` for a schema key with characters that OpenAPI does not allow, which are written
+  with `_`.
+- `export-left-out` for a request whose path does not start with `/`, or that OpenAPI reads as
+  another path of the document with other names of parameters; an operation ID that another
+  operation of the document has; a callback without `path`, or with the name of another callback of
+  the same request; a second request with the same method and path, and the callbacks of a request
+  that is left out; a link to a request that no document has in its paths; an alternative of
+  security requirements that needs a scheme of a kind that OpenAPI does not have, such as
   `scram-sha256`, or an API key sent as a user name or password; `streaming`; the keywords of the
   JSON Schema block of an input or an outcome that parameters, headers or a `body` field split,
-  which are of the whole object; an `encoding` without a multipart or form media type; and an
-  `add` member that its object has already, or a pointer that names no object.
+  which are of the whole object; an `encoding` without a multipart or form media type; and an `add`
+  member that its object has already, or a pointer that names no object.
 - `export-ignored-member` for members of the block of entities other than interfaces and types.
 
 ### Not in the files

@@ -177,10 +177,9 @@ fields.
 
 The exporter reports:
 
-- `export-invalid-name` for an anchor that another schema of the same file has already, as anchors
-  must differ within a document. The repeated anchor is left out.
-- `export-left-out` for the keys of a map that are not strings, integers or booleans, which JSON
-  object members cannot have, and for `unevaluatedProperties` in the block of an object whose
+- `export-left-out` for an anchor that another schema of the same file has already, as anchors must
+  differ within a document; the keys of a map that are not strings, integers or booleans, which JSON
+  object members cannot have; and `unevaluatedProperties` in the block of an object whose
   `additionalFields` is written as `unevaluatedProperties` already.
 - `export-ignored-member` for members of the block of entities other than types, of the model, and
   `union` in the block of an expression that is not a union.

@@ -235,21 +235,21 @@ The exporter reports:
   security scheme without what its type needs: `parameter` and `in` of an API key, `scheme` of
   `http`, `flows` of `oauth2`, `openIdConnectUrl` of `openid-connect`. The document is written
   without them.
-- `export-invalid-name` for keys of components and names of parameters with characters that
-  AsyncAPI does not allow, which are written with `_`; names of extensions that it does not allow,
-  which are left out; and a `location` that is not a runtime expression into a header or the
-  payload of a message, such as `$message.header#/id`: the location of a parameter is left out,
-  and so are a correlation ID and the address of a reply with one.
-- `export-left-out` for the query, fragment or user information of an endpoint's URL, and a scheme
-  with variables, such as `{scheme}://broker.example.com`; the `identifier` of a license;
-  `deprecated` and `examples` of operations, and `deprecated` of messages; the `key` and extensions
-  of message examples, and examples with neither headers nor a payload; the `key` of a message in
-  the document of an interface whose protocol is not Kafka, or when the message's block has a Kafka
-  binding with a key; the scopes of a scheme other than `oauth2` and `openid-connect`; extensions of
-  `flows`; a `bearerFormat` of another scheme than `bearer`; alternatives of security requirements
-  with no scheme or several; the address of a reply whose channel has an address, and the messages
-  of a reply without a channel; the keywords of the JSON Schema block that draft-07 lacks; and an
-  `add` member that its object has already, or a pointer that names no object.
+- `export-changed` for keys of components and names of parameters with characters that AsyncAPI does
+  not allow, which are written with `_`.
+- `export-left-out` for names of extensions that AsyncAPI does not allow; a `location` that is not a
+  runtime expression into a header or the payload of a message, such as `$message.header#/id`: the
+  location of a parameter is left out, and so are a correlation ID and the address of a reply with
+  one; the query, fragment or user information of an endpoint's URL, and a scheme with variables,
+  such as `{scheme}://broker.example.com`; the `identifier` of a license; `deprecated` and
+  `examples` of operations, and `deprecated` of messages; the `key` and extensions of message
+  examples, and examples with neither headers nor a payload; the `key` of a message in the document
+  of an interface whose protocol is not Kafka, or when the message's block has a Kafka binding with
+  a key; the scopes of a scheme other than `oauth2` and `openid-connect`; extensions of `flows`; a
+  `bearerFormat` of another scheme than `bearer`; alternatives of security requirements with no
+  scheme or several; the address of a reply whose channel has an address, and the messages of a
+  reply without a channel; the keywords of the JSON Schema block that draft-07 lacks; and an `add`
+  member that its object has already, or a pointer that names no object.
 - `export-ignored-member` for members of the block that an entity does not have, such as
   `bindings` of an interface.
 

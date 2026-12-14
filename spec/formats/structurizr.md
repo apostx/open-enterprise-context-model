@@ -119,14 +119,14 @@ and text that ends with `\` gets a space after it.
 
 The exporter reports:
 
-- `export-invalid-name` when two qualified identifiers become the same identifier, when a tag holds
-  a `,`, which separates tags, or when a domain name holds a `/` while domains nest;
+- `export-invalid-name` when two qualified identifiers become the same identifier, or when a domain
+  name holds a `/` while domains nest;
 - `export-ignored-member` for each member of a format block that does not apply, such as
   `perspectives` of a domain, or `infrastructureNode` of a resource that holds other resources;
-- `export-left-out` for a component outside any system, a resource without an environment, a
-  deployment without resources or of a component without a system, a relationship between an
-  element and an element inside it, and a relationship with the same ends and description as one
-  written before.
+- `export-left-out` for a tag that holds a `,`, which separates tags; a component outside any
+  system, a resource without an environment, a deployment without resources or of a component
+  without a system, a relationship between an element and an element inside it, and a relationship
+  with the same ends and description as one written before.
 
 ### Not in the workspace
 

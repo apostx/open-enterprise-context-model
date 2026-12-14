@@ -137,9 +137,10 @@ The exporter reports:
 
 - `export-missing-member` when an entity has no owner, not even an inherited one, or when a
   component, resource or group has no `kind`, which Backstage requires as its type;
-- `export-invalid-name` when two namespaces become the same Backstage namespace, a namespace
-  becomes `default`, a tag has no characters that Backstage allows, or a label or annotation is
-  longer than Backstage allows.
+- `export-invalid-name` when two namespaces become the same Backstage namespace, or a namespace
+  becomes `default`;
+- `export-left-out` for a tag without characters that Backstage allows, and a label or annotation
+  whose key or value Backstage does not allow, such as one longer than it allows.
 
 ### Not in the catalog
 
