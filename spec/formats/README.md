@@ -3,19 +3,19 @@
 Export targets of the model. A format is officially supported, for a version of it, only when the
 requirements of [Conformance](../conformance.md#format-support) are met.
 
-| Format                            | Identifier    | Knowledge exported                                           | Status                                            |
-| --------------------------------- | ------------- | ------------------------------------------------------------ | ------------------------------------------------- |
-| [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources                          |
-| [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no flows before the flows module         |
-| [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no dynamic views before the flows module |
-| [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files                    |
-| [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                         |
-| [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                         |
-| [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                         |
-| [Protocol Buffers](protobuf.md)   | `protobuf`    | gRPC services and messages                                   | supported                                         |
-| [GraphQL](graphql.md)             | `graphql`     | GraphQL schemas                                              | supported                                         |
-| [Apache Avro](avro.md)            | `avro`        | Data types and protocols                                     | supported                                         |
-| [SKOS](skos.md)                   | `skos`        | Glossaries, topics and terms                                 | partial: no SKOS-XL, no ordered collections       |
+| Format                            | Identifier    | Knowledge exported                                           | Status                                       |
+| --------------------------------- | ------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources                     |
+| [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no data stores, tables or contracts |
+| [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | supported                                    |
+| [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files               |
+| [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                    |
+| [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                    |
+| [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                    |
+| [Protocol Buffers](protobuf.md)   | `protobuf`    | gRPC services and messages                                   | supported                                    |
+| [GraphQL](graphql.md)             | `graphql`     | GraphQL schemas                                              | supported                                    |
+| [Apache Avro](avro.md)            | `avro`        | Data types and protocols                                     | supported                                    |
+| [SKOS](skos.md)                   | `skos`        | Glossaries, topics and terms                                 | partial: no SKOS-XL, no ordered collections  |
 
 Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
 alternatives and reliabilities ([Knowledge](../modules/knowledge.md)), former identifiers, the

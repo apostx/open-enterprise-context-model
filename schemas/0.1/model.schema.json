@@ -130,6 +130,9 @@
         "sources": {
           "$ref": "modules/knowledge.schema.json#/$defs/sources"
         },
+        "flows": {
+          "$ref": "modules/flows.schema.json#/$defs/flows"
+        },
         "documents": {
           "$ref": "modules/documents.schema.json#/$defs/documents"
         },

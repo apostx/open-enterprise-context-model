@@ -21,7 +21,7 @@ the model, except flows, which come with the flows module.
 | `relationships` | Interactions, `depends-on` relationships, containment and deployments: see [Relationships](#relationships).           |
 | `metadata`      | The model's `name`, `description`, `links` other than decision records, and extensions, plus `formats.calm.metadata`. |
 | `controls`      | The model's `formats.calm.controls`.                                                                                  |
-| `flows`         | Business flows: the flows module (planned).                                                                           |
+| `flows`         | [Flows](../modules/flows.md): see [Flows](#flows).                                                                    |
 | `adrs`          | The URLs of the model's `links` of type `adr`.                                                                        |
 
 ### Nodes
@@ -74,6 +74,22 @@ the model, except flows, which come with the flows module.
 | `controls`                      | `formats.calm.controls`                                                                                                                                                                                              |
 | `metadata`                      | The members that CALM has no field for, such as `style`, `technologies`, or the `version`, `instances`, `endpoints` and `healthChecks` of deployments, plus `formats.calm.metadata`.                                 |
 
+### Flows
+
+| CALM                                   | Model                                                                                                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unique-id`                            | The qualified identifier of the flow.                                                                                                                                               |
+| `name`                                 | `name`, else the local identifier.                                                                                                                                                  |
+| `description`                          | `summary`, else `description`, else the name.                                                                                                                                       |
+| `requirement-url`                      | The URL of the first of the flow's `links` of type `requirement`.                                                                                                                   |
+| `transitions`                          | The interaction steps, depth first in the order they are written: branches, failure paths and the steps of subflows included.                                                       |
+| `transitions[].relationship-unique-id` | The `interaction` of the step.                                                                                                                                                      |
+| `transitions[].sequence-number`        | 1, 2, 3… in that order.                                                                                                                                                             |
+| `transitions[].description`            | The `description` of the step, else the description of the interaction, else its identifier.                                                                                        |
+| `transitions[].direction`              | `destination-to-source` for `leg: response`; otherwise left out, which means `source-to-destination`.                                                                               |
+| `controls`                             | `formats.calm.controls`                                                                                                                                                             |
+| `metadata`                             | The members that CALM has no field for, such as `trigger`, `phases`, the other `links` and all the `steps`, so that choices, waits and outcomes stay, plus `formats.calm.metadata`. |
+
 ### Controls
 
 Controls are written as `formats.calm.controls` holds them: control identifiers, each with a
@@ -94,15 +110,15 @@ Controls are written as `formats.calm.controls` holds them: control identifiers,
 Schema: [`formats/calm.schema.json`](../../schemas/0.1/formats/calm.schema.json). Which members
 apply depends on what the entity, or the model, becomes:
 
-| Member                 | Applies to                                  | Description                                                                     |
-| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- |
-| `nodeType`             | nodes                                       | The node type, instead of the derived one.                                      |
-| `detailedArchitecture` | nodes                                       | Where the CALM architecture that details the node is.                           |
-| `requiredPattern`      | nodes                                       | Where the CALM pattern is that the detailed architecture must follow.           |
-| `definitionUrl`        | interfaces                                  | Where the schema is that the interface's configuration follows. Needs `config`. |
-| `config`               | interfaces                                  | The interface's configuration. Needs `definitionUrl`.                           |
-| `controls`             | nodes, relationships, the model             | Controls, as CALM writes them.                                                  |
-| `metadata`             | nodes, relationships, interfaces, the model | Entries of the metadata. They win over the ones the exporter writes.            |
+| Member                 | Applies to                                         | Description                                                                     |
+| ---------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `nodeType`             | nodes                                              | The node type, instead of the derived one.                                      |
+| `detailedArchitecture` | nodes                                              | Where the CALM architecture that details the node is.                           |
+| `requiredPattern`      | nodes                                              | Where the CALM pattern is that the detailed architecture must follow.           |
+| `definitionUrl`        | interfaces                                         | Where the schema is that the interface's configuration follows. Needs `config`. |
+| `config`               | interfaces                                         | The interface's configuration. Needs `definitionUrl`.                           |
+| `controls`             | nodes, relationships, flows, the model             | Controls, as CALM writes them.                                                  |
+| `metadata`             | nodes, relationships, interfaces, flows, the model | Entries of the metadata. They win over the ones the exporter writes.            |
 
 Nodes are actors, systems, components, environments and resources; relationships are
 interactions, relationships and deployments.
@@ -131,7 +147,7 @@ The exporter reports:
 - `export-ignored-member` for each member of a format block that does not apply, such as
   `nodeType` of an interaction, or `metadata` of an interface with `definitionUrl`;
 - `export-left-out` for a deployment with neither resources nor environment, which CALM cannot
-  place.
+  place, and for a flow without interaction steps, as a CALM flow needs transitions.
 
 ### Not in the architecture
 

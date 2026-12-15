@@ -1,7 +1,7 @@
 # Structurizr DSL
 
-Identifier: `structurizr`. Status: **partial**. Every construct of a workspace's model has a place
-in the model, except dynamic views, which come with the flows module.
+Identifier: `structurizr`. Status: **supported**. Every construct of a workspace's model has a
+place in the model, and each [flow](../modules/flows.md) becomes a dynamic view.
 
 - **Version:** the Structurizr DSL, as `structurizr-dsl` 6.2 parses it.
 - **Parser:** the export tests compare the output with expected files. With the official parser at
@@ -83,12 +83,30 @@ Views are presentation, so the model holds none. The exporter generates, each wi
   `<identifier>-containers` for each one with containers;
 - `component` `<identifier>-components` for each container with components;
 - `deployment * <environment>` `<identifier>-deployment` for each environment with resources;
+- `dynamic` `<identifier>` for each flow: see [Flows](#flows);
 - `styles` with shapes for the tags `Person`, `database`, `queue` and `website`.
 
-| Structurizr                                                                             | Model                                       |
-| --------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `dynamic` views                                                                         | Business flows: the flows module (planned). |
-| `filtered`, `custom` and `image` views, `themes`, `branding`, `terminology`, animations | Presentation: not model data.               |
+| Structurizr                                                                             | Model                                    |
+| --------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `dynamic` views                                                                         | [Flows](../modules/flows.md): see below. |
+| `filtered`, `custom` and `image` views, `themes`, `branding`, `terminology`, animations | Presentation: not model data.            |
+
+### Flows
+
+A flow becomes `dynamic <scope> "<identifier>" "<name>"` with `autoLayout`:
+
+| Structurizr       | Model                                                                                                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| scope             | The one software system whose containers or components the flow's interactions connect, unless an interaction connects the system itself; else `*`.                                                    |
+| `a -> b "text"`   | Each interaction step, in the order the steps are written: the branches of choices, failure paths and the steps of subflows in line. The text is the step's `description`, else the interaction's.     |
+| elements          | People stay people. In a scoped view, the elements of the scope are containers, a component as its container, and other elements their software system; in an unscoped view, all are software systems. |
+| `b -> a`          | An interaction step with `leg: response`, which Structurizr shows as a response.                                                                                                                       |
+| `{ { … } { … } }` | Parallel branches with interaction steps, as parallel sequences.                                                                                                                                       |
+
+Structurizr derives the relationships between the containing elements from the ones written, so
+every line names a relationship. An interaction step is left out of the view when its interaction
+is not written, or when both of its ends become the same element; actions, conditions, waits, phases
+and outcomes have no place in a dynamic view.
 
 ## Format block
 
@@ -125,8 +143,9 @@ The exporter reports:
   `perspectives` of a domain, or `infrastructureNode` of a resource that holds other resources;
 - `export-left-out` for a tag that holds a `,`, which separates tags; a component outside any
   system, a resource without an environment, a deployment without resources or of a component
-  without a system, a relationship between an element and an element inside it, and a relationship
-  with the same ends and description as one written before.
+  without a system, a relationship between an element and an element inside it, a relationship
+  with the same ends and description as one written before, and a flow without interactions
+  between elements, which gets no dynamic view.
 
 ### Not in the workspace
 
