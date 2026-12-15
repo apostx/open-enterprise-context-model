@@ -32,8 +32,8 @@ The block is the `graphql` [format block](#format-block).
 | Schema definition     | Written when the schema has a description or uses directives, when a root type does not have its default name, or when a type that is not a root type has the default name of one, such as a type `Mutation`.          |
 | Directives            | `directives` of the interface's block, at `SCHEMA`.                                                                                                                                                                    |
 | Directive definitions | `directiveDefinitions` of the model's block: every schema defines them. See [Directives](#directives).                                                                                                                 |
-| Type extensions       | Not written: a schema is written whole, and `extend` is a way of writing a definition in parts.                                                                                                                        |
-| Types of no request   | Not written: a schema has the types that its requests reach. See [Files](#files).                                                                                                                                      |
+| Type extensions       | Another way of writing: a schema is written whole, and `extend` writes a definition in parts.                                                                                                                          |
+| Types of no request   | Outside the document: the types of the model belong to no one schema, and a schema has the types that its requests reach. See [Files](#files).                                                                         |
 
 ### Fields of requests
 
@@ -117,7 +117,7 @@ The block is the `graphql` [format block](#format-block).
 | Locations                               | `locations` of the entry: those of the type system and those of queries, such as `FIELD`.                                                                                                  |
 | Uses                                    | `directives` of a block: each use has `name` and `arguments`, the values by argument name, as JSON values of the model. See [Values](#values).                                             |
 | `@deprecated`, `@specifiedBy`, `@oneOf` | `deprecated` of the model; `specifiedBy` of a block; a union where values are input.                                                                                                       |
-| `@include`, `@skip`                     | Directives of queries, which are not written.                                                                                                                                              |
+| `@include`, `@skip`                     | Not model data: directives of queries.                                                                                                                                                     |
 
 ## Format block
 
@@ -274,7 +274,8 @@ interface` of a type that is not an object; the block of an operation without a 
 
 GraphQL has no place for these, so the exporter leaves them out: the members of entities other
 than those the coverage matrix names, such as `owner`, `domain`, `tags`, `aliases`, `properties`
-and `links`, and the `lifecycle` of types and interfaces; the deprecation of types, of the
+and `links`, and the `lifecycle` of types and interfaces; the `title`, `summary` and `description`
+of types written as no GraphQL type, such as a list; the deprecation of types, of the
 outputs of requests, and of the members of unions; the description of a variant that names an
 object type, where values are output; of expressions, `default` where values are
 output, `examples`, `links`, and the constraints, such as `minLength`, `pattern` and `maximum`;

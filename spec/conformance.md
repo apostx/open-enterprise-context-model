@@ -36,7 +36,11 @@ A format is officially supported, for a version of it, when:
 2. its **format block**, if any, has a schema;
 3. **export tests** exercise every row of the matrix, compare the output with expected files, and
    check it with the format's official validator or parser where one exists;
-4. exporting the same model twice gives byte-identical output.
+4. a row that is not written gives one of the reasons that the
+   [list of formats](formats/README.md#page-of-a-format) fixes, and each text of the test models,
+   such as a name or a description, is in the output, in a diagnostic, or among what the format's
+   page says it has no place for;
+5. exporting the same model twice gives byte-identical output.
 
 A format whose matrix has constructs that the model does not cover yet is **partial**: its page and
 the [list of formats](formats/README.md) say which.

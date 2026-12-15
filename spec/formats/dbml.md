@@ -52,32 +52,32 @@ has a place in the model; architecture files (`diagram_type: arch`) do not yet.
 | `records` values: strings, numbers, booleans, `null`, expressions | Values of rows; an expression is an object with `expression`.                                                                         |
 | `records` `[example]`                                             | `example`.                                                                                                                            |
 | `headercolor`                                                     | The `background` of the last element [style](../modules/views.md#styles), by identifier, whose tag is a tag or the kind of the table. |
-| `as` aliases, `TablePartial` and `~partial`                       | Ways of writing a file: not model data. The exporter writes every table and column in full.                                           |
+| `as` aliases, `TablePartial` and `~partial`                       | Another way of writing a file: the exporter writes every table and column in full.                                                    |
 
 ### Between tables
 
-| DBML                                 | Model                                                                                                                                              |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Ref`, in long, short or inline form | A [relation](../modules/data.md#relations) of the referring table: `columns`, `table`, `targetColumns`.                                            |
-| `Ref` name                           | `name`.                                                                                                                                            |
-| `>`, `<`                             | `cardinality` many-to-one; `<` is `>` read from the other end.                                                                                     |
-| `-`                                  | `cardinality` one-to-one; the referring end is the second.                                                                                         |
-| `<>`                                 | `cardinality` many-to-many.                                                                                                                        |
-| `?` at an end                        | `optional`: `target` at the referenced end, `source` at the referring end, or `both`.                                                              |
-| Composite ends: `table.(a, b)`       | Several `columns` and `targetColumns`.                                                                                                             |
-| `delete`, `update`                   | `onDelete`, `onUpdate`: `cascade`, `restrict`, `set-null`, `set-default`, `no-action`.                                                             |
-| `note` of a `Ref`                    | `description`.                                                                                                                                     |
-| Custom properties of a `Ref`         | `properties` and extensions of the relation.                                                                                                       |
-| `color`, `inactive`                  | Presentation.                                                                                                                                      |
-| `TableGroup` and its tables          | The `domain` of the tables: the group has the domain's `name`, else its local identifier.                                                          |
-| `note` of a `TableGroup`             | The domain's `description`, else its `summary`.                                                                                                    |
-| Custom properties of a `TableGroup`  | Members of the domain that DBML has no setting for, such as `kind`, `owner` and `parent`, and its `properties`.                                    |
-| `color` of a `TableGroup`            | Presentation.                                                                                                                                      |
-| `Dep`, in block or short form        | A step of the [lineage](../modules/data.md#lineage) of the downstream table: `name`, `description`, `properties`.                                  |
-| `Dep` edges: `a -> b`, `a.x -> b.y`  | Items of `from`: `table`, with `sourceColumns` for upstream columns and `columns` for downstream columns.                                          |
-| `color` of a `Dep`                   | Presentation.                                                                                                                                      |
-| Sticky notes, `DiagramView`          | Presentation.                                                                                                                                      |
-| `Metadata` blocks, imports           | Other ways of writing custom properties and of splitting files: not model data. The exporter writes custom properties inline, in one file a store. |
+| DBML                                 | Model                                                                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Ref`, in long, short or inline form | A [relation](../modules/data.md#relations) of the referring table: `columns`, `table`, `targetColumns`.                             |
+| `Ref` name                           | `name`.                                                                                                                             |
+| `>`, `<`                             | `cardinality` many-to-one; `<` is `>` read from the other end.                                                                      |
+| `-`                                  | `cardinality` one-to-one; the referring end is the second.                                                                          |
+| `<>`                                 | `cardinality` many-to-many.                                                                                                         |
+| `?` at an end                        | `optional`: `target` at the referenced end, `source` at the referring end, or `both`.                                               |
+| Composite ends: `table.(a, b)`       | Several `columns` and `targetColumns`.                                                                                              |
+| `delete`, `update`                   | `onDelete`, `onUpdate`: `cascade`, `restrict`, `set-null`, `set-default`, `no-action`.                                              |
+| `note` of a `Ref`                    | `description`.                                                                                                                      |
+| Custom properties of a `Ref`         | `properties` and extensions of the relation.                                                                                        |
+| `color`, `inactive`                  | Presentation.                                                                                                                       |
+| `TableGroup` and its tables          | The `domain` of the tables: the group has the domain's `name`, else its local identifier.                                           |
+| `note` of a `TableGroup`             | The domain's `description`, else its `summary`.                                                                                     |
+| Custom properties of a `TableGroup`  | Members of the domain that DBML has no setting for, such as `kind`, `owner` and `parent`, and its `properties`.                     |
+| `color` of a `TableGroup`            | Presentation.                                                                                                                       |
+| `Dep`, in block or short form        | A step of the [lineage](../modules/data.md#lineage) of the downstream table: `name`, `description`, `properties`.                   |
+| `Dep` edges: `a -> b`, `a.x -> b.y`  | Items of `from`: `table`, with `sourceColumns` for upstream columns and `columns` for downstream columns.                           |
+| `color` of a `Dep`                   | Presentation.                                                                                                                       |
+| Sticky notes, `DiagramView`          | Presentation.                                                                                                                       |
+| `Metadata` blocks, imports           | Another way of writing custom properties and of splitting files: the exporter writes custom properties inline, in one file a store. |
 
 ## Format block
 

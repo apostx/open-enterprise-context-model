@@ -22,16 +22,17 @@ for, standard or custom, are written with `options` of the block.
 
 ### File
 
-| Protocol Buffers  | Model                                                                                                                                                                                                 |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `syntax`          | Always `proto3`.                                                                                                                                                                                      |
-| `package`         | The `package` of the types and interfaces in the file; for entities without one, and for messages, their namespace: see [Files](#files).                                                              |
-| `import`          | The files that define the types and the custom options that the file uses; `imports` of the file's entry in `files` of the model's block, with the modifier `public` or `weak`.                       |
-| `option`          | `options` of the file's entry.                                                                                                                                                                        |
-| `message`, `enum` | [Types](#message), messages of the model, and the values of requests and responses.                                                                                                                   |
-| `service`         | An [interface](#service-and-method) with gRPC requests.                                                                                                                                               |
-| `extend`          | `extend` of the file's entry: see [Extend](#extend-and-custom-options).                                                                                                                               |
-| Comments          | A comment before each definition, field, enum value, service and method, with the text that the model gives it, its parts separated by an empty line. Trailing and detached comments are not written. |
+| Protocol Buffers               | Model                                                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `syntax`                       | Always `proto3`.                                                                                                                                                                |
+| `package`                      | The `package` of the types and interfaces in the file; for entities without one, and for messages, their namespace: see [Files](#files).                                        |
+| `import`                       | The files that define the types and the custom options that the file uses; `imports` of the file's entry in `files` of the model's block, with the modifier `public` or `weak`. |
+| `option`                       | `options` of the file's entry.                                                                                                                                                  |
+| `message`, `enum`              | [Types](#message), messages of the model, and the values of requests and responses.                                                                                             |
+| `service`                      | An [interface](#service-and-method) with gRPC requests.                                                                                                                         |
+| `extend`                       | `extend` of the file's entry: see [Extend](#extend-and-custom-options).                                                                                                         |
+| Comments                       | A comment before each definition, field, enum value, service and method, with the text that the model gives it, its parts separated by an empty line.                           |
+| Trailing and detached comments | Another way of writing comments: the exporter writes each comment before what it is about.                                                                                      |
 
 ### Message
 
@@ -284,17 +285,18 @@ The exporter reports:
 
 ### Not in the files
 
-protobuf has no place for these, so the exporter leaves them out: the members of entities other
-than those the coverage matrix names, such as `owner`, `domain`, `tags`, `aliases`, `properties`
-and `links`, and the `lifecycle` other than `deprecated` and `retired`; the reason that a
-`deprecated` string gives; of expressions, `default`, `examples`, `links`, `readOnly`,
-`writeOnly`, and the constraints, such as `minLength`, `pattern` and `maximum`, which a validation
-library such as protovalidate can have as custom options in `options`; the ranges of `int8`,
-`int16`, `uint8` and `uint16`, and integers beyond 64 bits; the nullability of the items of lists
-and of the values of maps; `additionalFields` of objects; `discriminator` of unions; the types of
-the items of tuples; and the `value` of enum values. Of operations: `errors`, which gRPC reports
-with status codes, `examples` and `security`; operations without a gRPC binding, and message
-exchanges, which the OpenAPI and AsyncAPI exporters write. Of messages: `headers`, `key`,
-`contentType`, `correlationId` and `examples`. Of interfaces: `provider`, `version`, `contact`,
-`license`, `termsOfService`, `security` and `tagDefinitions`, and their endpoints. Channels and
-security schemes have no protobuf form.
+protobuf has no place for these, so the exporter leaves them out: the members of entities other than
+those the coverage matrix names, such as `owner`, `domain`, `tags`, `aliases`, `properties` and
+`links`, and the `lifecycle` other than `deprecated` and `retired`; the reason that a `deprecated`
+string gives; of expressions, `default`, `examples`, `links`, `readOnly`, `writeOnly`, and the
+constraints, such as `minLength`, `pattern` and `maximum`, which a validation library such as
+protovalidate can have as custom options in `options`; the ranges of `int8`, `int16`, `uint8` and
+`uint16`, and integers beyond 64 bits; the nullability of the items of lists and of the values of
+maps; the `title`, `summary` and `description` of types written as no message or enum;
+`additionalFields` of objects; `discriminator` of unions; the types of the items of tuples; and the
+`value` of enum values. Of operations: `errors`, which gRPC reports with status codes, `examples`
+and `security`; operations without a gRPC binding, and message exchanges, which the OpenAPI and
+AsyncAPI exporters write. Of messages: the `summary` and `description` of one whose payload is a
+type, which has its own; `headers`, `key`, `contentType`, `correlationId` and `examples`. Of
+interfaces: `provider`, `version`, `contact`, `license`, `termsOfService`, `security` and
+`tagDefinitions`, and their endpoints. Channels and security schemes have no protobuf form.

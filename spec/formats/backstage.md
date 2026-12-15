@@ -26,7 +26,7 @@ resources, which are outside version 0.1.
 | `metadata.tags`                                        | `tags`, in lowercase, with every run of other characters than `a-z0-9:+#` turned into `-`.              |
 | `metadata.links[]` `url`, `title`, `type`              | `links[]` `url`, `title`, `type`                                                                        |
 | `metadata.links[].icon`                                | `links[].formats.backstage.icon`                                                                        |
-| `metadata.uid`, `metadata.etag`, `relations`, `status` | Set by the catalog, not written in catalog files.                                                       |
+| `metadata.uid`, `metadata.etag`, `relations`, `status` | Derived by the catalog, which sets them; catalog files do not have them.                                |
 
 ### Kinds
 
@@ -40,7 +40,7 @@ resources, which are outside version 0.1.
 | `User`         | `people`                                                                                  |
 | `API`          | `interfaces`, with the definitions that the contract exporters write.                     |
 | `Location`     | Not model data: it tells a catalog where to read catalog files, such as the exported one. |
-| `AiResource`   | Skills, rules and plugins of AI coding tools: outside version 0.1.                        |
+| `AiResource`   | Not covered yet: skills, rules and plugins of AI coding tools come in a later version.    |
 
 ### Domain
 
@@ -70,7 +70,7 @@ resources, which are outside version 0.1.
 | `spec.providesApis`   | The interfaces that the component provides.                                                                                                                             |
 | `spec.consumesApis`   | The interfaces that the component's interactions target, and those whose operations the interactions use, or whose operations carry the messages and channels they use. |
 | `spec.dependsOn`      | The targets of the component's interactions (the provider of a target interface; never actors), the resources of its deployments, and `depends-on` relationships.       |
-| `spec.dependencyOf`   | Not written: Backstage adds it from `spec.dependsOn` of the other end.                                                                                                  |
+| `spec.dependencyOf`   | Derived by Backstage from `spec.dependsOn` of the other end.                                                                                                            |
 
 ### Resource
 
@@ -80,7 +80,7 @@ resources, which are outside version 0.1.
 | `spec.owner`        | `owner`, else the owner of the nearest parent resource or of the system. |
 | `spec.system`       | `system`                                                                 |
 | `spec.dependsOn`    | `parent`, the resource it runs in, and `depends-on` relationships.       |
-| `spec.dependencyOf` | Not written: Backstage adds it from `spec.dependsOn`.                    |
+| `spec.dependencyOf` | Derived by Backstage from `spec.dependsOn` of the other end.             |
 
 ### API
 

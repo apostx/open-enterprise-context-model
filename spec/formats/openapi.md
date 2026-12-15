@@ -96,7 +96,7 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 | `schema`                                               | The field.                                                                                                |
 | `content`                                              | With `mediaType` of the parameter: the field, for that media type.                                        |
 | `examples`                                             | The field's value in the `input` of each [operation example](../modules/contracts.md#operation-examples). |
-| `example`                                              | Not written: `examples` holds the examples.                                                               |
+| `example`                                              | Another way of writing: `examples` holds the examples.                                                    |
 | Extensions                                             | Extensions of the parameter.                                                                              |
 
 ### Request Body, Media Type and Encoding
@@ -174,7 +174,7 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 | `discriminator`: `propertyName`, `mapping`                   | `discriminator` of a union; `mapping` has the variants that name types, by their names, with the `$ref` of the type. |
 | `xml`: `name`, `namespace`, `prefix`, `attribute`, `wrapped` | `xml` of the block of a type or an expression.                                                                       |
 | `externalDocs`                                               | The first of the `links` of a type or an expression.                                                                 |
-| `example`                                                    | Not written: `examples` holds the examples.                                                                          |
+| `example`                                                    | Another way of writing: `examples` holds the examples.                                                               |
 
 ## Format block
 
@@ -267,7 +267,9 @@ OpenAPI has no place for these, so the exporter leaves them out: of interfaces, 
 `protocol`, `owner`, `lifecycle`, `package`, `tags`, `aliases` and `properties`; of operations,
 `owner`, `aliases` and `properties`, and the `title` of one with a `summary`; the links after the
 first; the reason that a `deprecated` string gives; the `name` of security schemes and the
-extensions of security requirements; the names of deployments, and the endpoints of other
+extensions of security requirements; the `name` of errors, whose responses have their status; the
+names of variants without a discriminator; the names of fields that a binding names otherwise,
+such as a header; the names of deployments, and the endpoints of other
 interfaces. Of an input or an outcome that parameters, headers or a `body` field split, the object
 itself (its title, description, default, examples and extensions) is not written: its fields are.
 Errors that no response carries are not written, as the

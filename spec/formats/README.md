@@ -28,9 +28,19 @@ Each format gets a page with:
 
 1. the versions it covers and the official validator or parser used by the tests;
 2. the **coverage matrix**: one row per construct of the format, naming the shared concept or the
-   format block member that holds it, or marking it as presentation that the model does not hold.
-   A test checks that the expected files of the format's tests have every row that the exporter
-   writes. A row that the model does not cover yet makes the format partial;
+   format block member that holds it. A row of a construct that the exporter does not write starts
+   with its reason, one of:
+   - **Presentation**: how a tool draws the knowledge, beyond what the views module holds;
+   - **Not model data**: such as settings of a tool or rules for other documents;
+   - **Derived by** a tool, such as an inverse relation that the catalog adds;
+   - **Deprecated by** the format;
+   - **Another way of writing** what other rows write, such as aliases or traits;
+   - **Outside the document**: knowledge that the model holds and other documents carry;
+   - **Not covered yet**: a gap of this version, which makes the format partial.
+
+   A row is either written or not: a written row does not leave out part of its construct. A test
+   checks that the expected files of the format's tests have every row that the exporter writes;
+
 3. the schema of its **format block**, if the format needs one;
 4. how the exporter maps the model, including what it generates (such as default views) and what it
    reports when required data is missing.

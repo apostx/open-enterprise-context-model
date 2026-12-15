@@ -308,6 +308,9 @@ those the coverage matrix names, such as `owner`, `domain`, `tags`, `properties`
 such as `minLength`, `pattern` and `maximum`, `readOnly` and `writeOnly` but for leaving read-only
 fields out of requests, and `default` but that of fields and of an input that is one parameter;
 the `title` and `description` of values that are not fields, types or definitions made for them;
+the `title`, `summary` and `description` of types written as no record, enum or fixed, which have
+no `doc`, and of messages whose payload is a type, which has its own; the names of variants that
+are no records;
 the ranges of `int8`, `int16`, `uint8` and `uint16`, which are `int`, and integers beyond those of
 `long`; the offset of a time of day, and of a timestamp, which is an instant; the types of the
 keys of maps; that a constant has its value, and not only its type; the types of the items of

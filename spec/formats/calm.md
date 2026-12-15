@@ -69,7 +69,7 @@ the model, flows included; the exporter does not write data stores, tables and c
 | `relationship-type.connects`    | Other interactions, and `depends-on` relationships between nodes and interfaces: `source` and `destination`, with `interfaces` when an end is an interface.                                                          |
 | `relationship-type.composed-of` | Systems with the systems (`parent`) and components (`system`) inside them; components with their inner modules (`parent`).                                                                                           |
 | `relationship-type.deployed-in` | Environments with their resources (`environment`); resources with the resources inside them (`parent`); deployments in each of their resources, or else in their environment.                                        |
-| `relationship-type.options`     | Choices between alternatives, which CALM patterns offer: not model data.                                                                                                                                             |
+| `relationship-type.options`     | Not model data: choices between alternatives, which CALM patterns offer.                                                                                                                                             |
 | `protocol`                      | The `protocol` of an interaction when it is one of CALM's protocols, compared without case; other protocols stay in the metadata.                                                                                    |
 | `controls`                      | `formats.calm.controls`                                                                                                                                                                                              |
 | `metadata`                      | The members that CALM has no field for, such as `style`, `technologies`, or the `version`, `instances`, `endpoints` and `healthChecks` of deployments, plus `formats.calm.metadata`.                                 |
@@ -97,13 +97,13 @@ Controls are written as `formats.calm.controls` holds them: control identifiers,
 
 ### Other CALM documents
 
-| CALM                 | Model                                                                                         |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| Patterns             | Rules that architectures must follow: not model data. Nodes can name one (`requiredPattern`). |
-| Control requirements | Documents that controls name by URL.                                                          |
-| Decorators           | Supplementary data for several nodes and relationships: outside version 0.1.                  |
-| Timelines            | Architecture states over time: outside version 0.1.                                           |
-| Evidence             | Evidence that controls are met: outside version 0.1.                                          |
+| CALM                 | Model                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Patterns             | Not model data: rules that architectures must follow. A node names its pattern in `details.required-pattern`. |
+| Control requirements | Documents that controls name by URL.                                                                          |
+| Decorators           | Not covered yet: supplementary data for several nodes and relationships comes in a later version.             |
+| Timelines            | Not covered yet: architecture states over time come in a later version.                                       |
+| Evidence             | Not covered yet: evidence that controls are met comes in a later version.                                     |
 
 ## Format block
 

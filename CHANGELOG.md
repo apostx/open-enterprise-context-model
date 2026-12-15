@@ -36,8 +36,10 @@ The first draft of the specification, with its schemas and reference tooling.
   with its [coverage matrix](spec/formats/README.md). AsyncAPI writes the payloads of Avro messages
   as Avro schemas, and those of Protocol Buffers messages as Protocol Buffers sources. OpenAPI
   writes the parameters and responses that operations share once, in components, with references
-  that give their own descriptions. A test checks that the expected files have every row of the
-  matrices that the exporters write.
+  that give their own descriptions. Structurizr dynamic views have the summary of their flow as
+  their description. Tests check that the expected files have every row of the matrices that the
+  exporters write, that a row not written gives one of a fixed set of reasons, and that every text
+  of the test models is written, reported or named on its format's page as having no place.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
   `reliability`, `index` and `get` (with `--select` for parts of entities).
 

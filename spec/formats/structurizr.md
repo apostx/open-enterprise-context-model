@@ -21,9 +21,9 @@ Each [flow](../modules/flows.md) becomes a dynamic view.
 | `workspace` name and description                                                                                                 | The model's `name` and `description`.                                                             |
 | `model`                                                                                                                          | See [Elements](#elements), [Relationships](#relationships) and [Deployment](#deployment).         |
 | `views`                                                                                                                          | The [views and styles](../modules/views.md) of the model, or generated ones: see [Views](#views). |
-| `configuration`: users, visibility, scope                                                                                        | Settings of a hosted workspace: not model data.                                                   |
-| `!docs`, `!adrs`                                                                                                                 | Documentation files that a workspace imports: not model data. Links stay properties.              |
-| `!identifiers`, `!impliedRelationships`, `!include`, `!const`, `!var`, `!script`, `!plugin`, `!extend`, `!ref`, `!element(s)`, … | Directives for writing a workspace: not model data. The exporter uses the DSL's defaults.         |
+| `configuration`: users, visibility, scope                                                                                        | Not model data: settings of a hosted workspace.                                                   |
+| `!docs`, `!adrs`                                                                                                                 | Not model data: documentation files that a workspace imports. Links stay properties.              |
+| `!identifiers`, `!impliedRelationships`, `!include`, `!const`, `!var`, `!script`, `!plugin`, `!extend`, `!ref`, `!element(s)`, … | Another way of writing a workspace: the exporter uses the DSL's defaults.                         |
 | `enterprise`                                                                                                                     | Deprecated by Structurizr: groups take its place.                                                 |
 
 ### Elements
@@ -35,7 +35,7 @@ Each [flow](../modules/flows.md) becomes a dynamic view.
 | `container`                 | Components with a `system`.                                                                                                                                                                                                                                                              |
 | `component`                 | Inner modules: the components inside a component with a `system`, in that container. Modules inside other modules keep `parent` as a property.                                                                                                                                           |
 | `group`                     | Domains: the systems of a domain, or of the nearest parent system that has one, in a group named after the domain. Subdomains are nested groups, separated by `/` (the `structurizr.groupSeparator` property, written only when domains nest).                                           |
-| `element` (custom elements) | Elements outside the C4 model: outside version 0.1.                                                                                                                                                                                                                                      |
+| `element` (custom elements) | Not covered yet: elements outside the C4 model come in a later version.                                                                                                                                                                                                                  |
 | identifier                  | The qualified identifier, with `/` written as `__` and `.` as `_`.                                                                                                                                                                                                                       |
 | name                        | `name`, else the local identifier. Names must differ among siblings, so a repeated name gets the qualified identifier in parentheses.                                                                                                                                                    |
 | `description`               | `summary`, else `description`. A `description` beside a `summary` stays a property.                                                                                                                                                                                                      |
@@ -72,7 +72,7 @@ Each [flow](../modules/flows.md) becomes a dynamic view.
 | `healthCheck`                               | `healthChecks`: `name`, `url`, `interval` and `timeout`. A `timeout` without an `interval` gets Structurizr's default interval, 60 seconds. |
 | `description` of an instance                | `name`, else `summary`, else `description`.                                                                                                 |
 | `tags`, `url`, `properties`, `perspectives` | As for elements. `version`, `instances` and `endpoints` of deployments are properties.                                                      |
-| `deploymentGroup`                           | Groups of instances that relate only among themselves: outside version 0.1.                                                                 |
+| `deploymentGroup`                           | Not covered yet: groups of instances that relate only among themselves come in a later version.                                             |
 
 ### Views
 
@@ -101,8 +101,8 @@ The views of the model:
 | `autoLayout`                 | Unless `layout.automatic` is false: `direction` as `tb`, `bt`, `lr` or `rl`, then `rankSeparation` and `nodeSeparation`.                                                                                                |
 | `animation`                  | `animation`, a line for each step.                                                                                                                                                                                      |
 | `properties`                 | The members that the DSL has no place for, such as `owner`.                                                                                                                                                             |
-| element positions, vertices  | `positions` and `vertices`: Structurizr keeps them in the JSON workspace, which the DSL does not write.                                                                                                                 |
-| `custom` and `image` views   | Custom elements and images, which the model does not hold.                                                                                                                                                              |
+| element positions, vertices  | Presentation: `positions` and `vertices`, which Structurizr keeps in the JSON workspace and the DSL does not write.                                                                                                     |
+| `custom` and `image` views   | Not covered yet: custom elements and images come in a later version.                                                                                                                                                    |
 
 `styles` hold the [styles](../modules/views.md#styles) of the model, and the exporter's own shapes
 for the tags `Person`, `database`, `queue` and `website` when no element style names them:
@@ -111,11 +111,13 @@ for the tags `Person`, `database`, `queue` and `website` when no element style n
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `element "<tag>"`: `shape`, `icon`, `width`, `height`, `background`, `color`, `stroke`, `strokeWidth`, `border`, `opacity`, `fontSize`, `metadata`, `description` | An element style; `shape` without `-`, `metadata` and `description` from `showMetadata` and `showDescription`. |
 | `relationship "<tag>"`: `thickness`, `color`, `style`, `routing`, `position`, `opacity`, `fontSize`                                                               | A relationship style; `style` from `line`.                                                                     |
-| `themes`, `branding`, `terminology`                                                                                                                               | Settings of how a tool draws every workspace: not model data.                                                  |
+| `themes`, `branding`, `terminology`                                                                                                                               | Not model data: settings of how a tool draws every workspace.                                                  |
 
 ### Flows
 
-A flow becomes `dynamic <scope> "<identifier>" "<name>"` with `autoLayout`:
+A flow becomes `dynamic <scope> "<identifier>" "<summary>"`, with its `name` as the `title` and
+`autoLayout`; a dynamic view of the model has its own key and description, or else the summary
+of its flow:
 
 | Structurizr       | Model                                                                                                                                                                                                  |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -126,9 +128,10 @@ A flow becomes `dynamic <scope> "<identifier>" "<name>"` with `autoLayout`:
 | `{ { … } { … } }` | Parallel branches with interaction steps, as parallel sequences.                                                                                                                                       |
 
 Structurizr derives the relationships between the containing elements from the ones written, so
-every line names a relationship. An interaction step is left out of the view when its interaction
-is not written, or when both of its ends become the same element; actions, conditions, waits, phases
-and outcomes have no place in a dynamic view.
+every line names a relationship. An interaction step is left out of the view when its interaction is
+not written, or when both of its ends become the same element; actions, conditions, waits, phases,
+outcomes, the descriptions of failure paths and the names of branches have no place in a dynamic
+view. A view of the model that shows a flow has its own name.
 
 ## Format block
 

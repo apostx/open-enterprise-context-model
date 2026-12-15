@@ -101,7 +101,7 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 | Reply `address`: `description`, `location` | `address` of the reply.                                                                                                                                                 |
 | Reply `channel`                            | A reference to the reply's `channel`.                                                                                                                                   |
 | Reply `messages`                           | `messages` of the reply, each a reference to the message in the reply's channel.                                                                                        |
-| `traits`                                   | Not written: operations have all their members in place.                                                                                                                |
+| `traits`                                   | Another way of writing: operations have all their members in place.                                                                                                     |
 | Extensions                                 | Extensions of the operation, of its reply and of the reply's address.                                                                                                   |
 
 ### Message, Correlation ID and Message Example
@@ -118,7 +118,7 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 | `externalDocs`                                      | The first of its `links`.                                                                                                                                                 |
 | `bindings`                                          | `bindings` of the message's block. In the document of an interface whose `protocol` is `kafka` or `kafka-secure`, the Kafka binding has the message's `key` as its `key`. |
 | `examples`: `headers`, `payload`, `name`, `summary` | `examples` of the message.                                                                                                                                                |
-| `traits`                                            | Not written: messages have all their members in place.                                                                                                                    |
+| `traits`                                            | Another way of writing: messages have all their members in place.                                                                                                         |
 | Extensions                                          | Extensions of the message and of its correlation ID.                                                                                                                      |
 
 ### Components
@@ -157,13 +157,14 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 
 ### Schema
 
-| AsyncAPI                                              | Model                                                                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Schema Object                                         | A type expression, as for [JSON Schema](json-schema.md), with the `json-schema` block, in draft-07: see [Schemas](#schemas).                                                                                                                                                                               |
-| `deprecated`                                          | As for JSON Schema.                                                                                                                                                                                                                                                                                        |
-| `externalDocs`                                        | The first of the `links` of a type or an expression.                                                                                                                                                                                                                                                       |
-| `discriminator`                                       | `add` of the block, at the schema of the type that others extend, such as `/components/schemas/Item`.                                                                                                                                                                                                      |
-| Multi Format Schema Object (`schemaFormat`, `schema`) | The payload of an Avro or Protocol Buffers message: see [Avro payloads](#avro-payloads) and [Protocol Buffers payloads](#protocol-buffers-payloads). Other schema formats, such as JSON Schema or RAML types, are another way of writing the same type expressions, which are written as AsyncAPI schemas. |
+| AsyncAPI                                                           | Model                                                                                                                                                |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schema Object                                                      | A type expression, as for [JSON Schema](json-schema.md), with the `json-schema` block, in draft-07: see [Schemas](#schemas).                         |
+| `deprecated`                                                       | As for JSON Schema.                                                                                                                                  |
+| `externalDocs`                                                     | The first of the `links` of a type or an expression.                                                                                                 |
+| `discriminator`                                                    | `add` of the block, at the schema of the type that others extend, such as `/components/schemas/Item`.                                                |
+| Multi Format Schema Object (`schemaFormat`, `schema`)              | The payload of an Avro or Protocol Buffers message: see [Avro payloads](#avro-payloads) and [Protocol Buffers payloads](#protocol-buffers-payloads). |
+| Other schema formats, such as JSON Schema, RAML or OpenAPI schemas | Another way of writing the same type expressions, which are written as AsyncAPI schemas.                                                             |
 
 ## Format block
 
