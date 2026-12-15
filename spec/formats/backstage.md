@@ -30,17 +30,18 @@ resources, which are outside version 0.1.
 
 ### Kinds
 
-| Backstage kind | Model                                                                                     |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| `Domain`       | `domains`                                                                                 |
-| `System`       | `systems`                                                                                 |
-| `Component`    | `components`                                                                              |
-| `Resource`     | `resources`                                                                               |
-| `Group`        | `groups`                                                                                  |
-| `User`         | `people`                                                                                  |
-| `API`          | `interfaces`, with the definitions that the contract exporters write.                     |
-| `Location`     | Not model data: it tells a catalog where to read catalog files, such as the exported one. |
-| `AiResource`   | Not covered yet: skills, rules and plugins of AI coding tools come in a later version.    |
+| Backstage kind                             | Model                                                                                     |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `Domain`                                   | `domains`                                                                                 |
+| `System`                                   | `systems`                                                                                 |
+| `Component`                                | `components`                                                                              |
+| `Resource`                                 | `resources`                                                                               |
+| `Group`                                    | `groups`                                                                                  |
+| `User`                                     | `people`                                                                                  |
+| `API`                                      | `interfaces`, with the definitions that the contract exporters write.                     |
+| `Location`                                 | Not model data: it tells a catalog where to read catalog files, such as the exported one. |
+| `AiResource`                               | Not covered yet: skills, rules and plugins of AI coding tools come in a later version.    |
+| `API` of type `mcp-server`: `spec.remotes` | Not covered yet: the remote endpoints of MCP servers come in a later version.             |
 
 ### Domain
 

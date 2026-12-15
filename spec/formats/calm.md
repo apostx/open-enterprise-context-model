@@ -61,18 +61,18 @@ the model, flows included; the exporter does not write data stores, tables and c
 
 ### Relationships
 
-| CALM                            | Model                                                                                                                                                                                                                |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `unique-id`                     | The qualified identifier of the interaction, relationship or deployment; `<container>:composed-of` and `<container>:deployed-in` for containment; `<deployment>:<resource>` when a deployment has several resources. |
-| `description`                   | `summary`, else `description`, else `name`.                                                                                                                                                                          |
-| `relationship-type.interacts`   | Interactions whose source is an actor: the actor, and the target as the node (the provider of a target interface, which stays in the metadata).                                                                      |
-| `relationship-type.connects`    | Other interactions, and `depends-on` relationships between nodes and interfaces: `source` and `destination`, with `interfaces` when an end is an interface.                                                          |
-| `relationship-type.composed-of` | Systems with the systems (`parent`) and components (`system`) inside them; components with their inner modules (`parent`).                                                                                           |
-| `relationship-type.deployed-in` | Environments with their resources (`environment`); resources with the resources inside them (`parent`); deployments in each of their resources, or else in their environment.                                        |
-| `relationship-type.options`     | Not model data: choices between alternatives, which CALM patterns offer.                                                                                                                                             |
-| `protocol`                      | The `protocol` of an interaction when it is one of CALM's protocols, compared without case; other protocols stay in the metadata.                                                                                    |
-| `controls`                      | `formats.calm.controls`                                                                                                                                                                                              |
-| `metadata`                      | The members that CALM has no field for, such as `style`, `technologies`, or the `version`, `instances`, `endpoints` and `healthChecks` of deployments, plus `formats.calm.metadata`.                                 |
+| CALM                                                                                                              | Model                                                                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unique-id`                                                                                                       | The qualified identifier of the interaction, relationship or deployment; `<container>:composed-of` and `<container>:deployed-in` for containment; `<deployment>:<resource>` when a deployment has several resources. |
+| `description`                                                                                                     | `summary`, else `description`, else `name`.                                                                                                                                                                          |
+| `relationship-type.interacts`                                                                                     | Interactions whose source is an actor: the actor, and the target as the node (the provider of a target interface, which stays in the metadata).                                                                      |
+| `relationship-type.connects`: `source`, `destination`, each a `node` with its `interfaces`                        | Other interactions, and `depends-on` relationships between nodes and interfaces: `source` and `destination`, with `interfaces` when an end is an interface.                                                          |
+| `relationship-type.composed-of`: `container`, `nodes`                                                             | Systems with the systems (`parent`) and components (`system`) inside them; components with their inner modules (`parent`).                                                                                           |
+| `relationship-type.deployed-in`: `container`, `nodes`                                                             | Environments with their resources (`environment`); resources with the resources inside them (`parent`); deployments in each of their resources, or else in their environment.                                        |
+| `relationship-type.options`                                                                                       | Not model data: choices between alternatives, which CALM patterns offer.                                                                                                                                             |
+| `protocol`: `HTTP`, `HTTPS`, `FTP`, `SFTP`, `JDBC`, `WebSocket`, `SocketIO`, `LDAP`, `AMQP`, `TLS`, `mTLS`, `TCP` | The `protocol` of an interaction when it is one of CALM's protocols, compared without case; other protocols stay in the metadata.                                                                                    |
+| `controls`                                                                                                        | `formats.calm.controls`                                                                                                                                                                                              |
+| `metadata`                                                                                                        | The members that CALM has no field for, such as `style`, `technologies`, or the `version`, `instances`, `endpoints` and `healthChecks` of deployments, plus `formats.calm.metadata`.                                 |
 
 ### Flows
 
@@ -92,8 +92,10 @@ the model, flows included; the exporter does not write data stores, tables and c
 
 ### Controls
 
-Controls are written as `formats.calm.controls` holds them: control identifiers, each with a
-`description` and `requirements` (`requirement-url`, and `config-url` or `config`).
+| CALM                                                      | Model                                                    |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| Control identifiers, `description`                        | The keys and `description` of `formats.calm.controls`.   |
+| `requirements`: `requirement-url`, `config-url`, `config` | The `requirements` of each control, as they are written. |
 
 ### Other CALM documents
 

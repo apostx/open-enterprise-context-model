@@ -59,15 +59,15 @@ as `avro.java.string`, are written with `properties` of the block.
 
 ### Other schemas
 
-| Avro            | Model                                                                                                                                                                                                      |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Primitive types | The scalars of the model: see [Types of values](#types-of-values). `type` of the block replaces the type, such as `int` for a `time`.                                                                      |
-| Logical types   | The scalars that Avro has logical types for: `decimal`, `date`, `date-time` and `uuid`, and `time` and `duration` written as other types; `logicalType` of the block. See [Logical types](#logical-types). |
-| `array`         | A list.                                                                                                                                                                                                    |
-| `map`           | A map, whose keys are strings.                                                                                                                                                                             |
-| Unions          | A union, and a value that also allows null, such as `["null", "string"]`.                                                                                                                                  |
-| Attributes      | `properties` of the block of a value written as a primitive type, an array or a map.                                                                                                                       |
-| Schema files    | A type, written as its definition or as the schema of its expression; the payload and the key of a message of the model: see [Files](#files).                                                              |
+| Avro                                               | Model                                                                                                                                                                                                      |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primitive types: `type`                            | The scalars of the model: see [Types of values](#types-of-values). `type` of the block replaces the type, such as `int` for a `time`.                                                                      |
+| Logical types: `logicalType`, `precision`, `scale` | The scalars that Avro has logical types for: `decimal`, `date`, `date-time` and `uuid`, and `time` and `duration` written as other types; `logicalType` of the block. See [Logical types](#logical-types). |
+| `array`: `items`                                   | A list.                                                                                                                                                                                                    |
+| `map`: `values`                                    | A map, whose keys are strings.                                                                                                                                                                             |
+| Unions                                             | A union, and a value that also allows null, such as `["null", "string"]`.                                                                                                                                  |
+| Attributes                                         | `properties` of the block of a value written as a primitive type, an array or a map.                                                                                                                       |
+| Schema files                                       | A type, written as its definition or as the schema of its expression; the payload and the key of a message of the model: see [Files](#files).                                                              |
 
 ### Protocols
 

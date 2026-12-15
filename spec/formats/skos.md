@@ -59,6 +59,7 @@ examples are in English, as every text of a model
 | `skos:note`                                                | Another way of writing: `description` is written as the more specific `dct:description`. |
 | `skos:broader`, `skos:narrower`                            | `broader`; the exporter writes `skos:narrower` on the broader term too.                  |
 | `skos:broaderTransitive`, `skos:narrowerTransitive`        | Derived by SKOS from `broader`.                                                          |
+| `skos:semanticRelation`, `skos:mappingRelation`            | Derived by SKOS: the properties that the relations and the matches written are kinds of. |
 | `skos:related`                                             | `related`.                                                                               |
 | `skos:exactMatch`, `skos:closeMatch`                       | `matches` of `kind` `exact` (the default) and `close`.                                   |
 | `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch` | `matches` of `kind` `broader`, `narrower` and `related`.                                 |

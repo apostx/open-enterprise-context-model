@@ -108,16 +108,16 @@ The block is the `graphql` [format block](#format-block).
 
 ### Directives
 
-| GraphQL                                 | Model                                                                                                                                                                                      |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `directive`                             | An entry of `directiveDefinitions` of the model's block, by its name.                                                                                                                      |
-| Description                             | `description` of the entry.                                                                                                                                                                |
-| Arguments                               | `arguments` of the entry: fields of the model, written as arguments are, with their types, defaults, descriptions, deprecations and directives. Their types are named after the directive. |
-| `repeatable`                            | `repeatable` of the entry.                                                                                                                                                                 |
-| Locations                               | `locations` of the entry: those of the type system and those of queries, such as `FIELD`.                                                                                                  |
-| Uses                                    | `directives` of a block: each use has `name` and `arguments`, the values by argument name, as JSON values of the model. See [Values](#values).                                             |
-| `@deprecated`, `@specifiedBy`, `@oneOf` | `deprecated` of the model; `specifiedBy` of a block; a union where values are input.                                                                                                       |
-| `@include`, `@skip`                     | Not model data: directives of queries.                                                                                                                                                     |
+| GraphQL                                 | Model                                                                                                                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `directive`                             | An entry of `directiveDefinitions` of the model's block, by its name.                                                                                                                                         |
+| Description                             | `description` of the entry.                                                                                                                                                                                   |
+| Arguments                               | `arguments` of the entry: fields of the model, written as arguments are, with their types, defaults, descriptions, deprecations and directives. Their types are named after the directive.                    |
+| `repeatable`                            | `repeatable` of the entry.                                                                                                                                                                                    |
+| Locations                               | `locations` of the entry: those of the type system and those of queries, `QUERY`, `MUTATION`, `SUBSCRIPTION`, `FIELD`, `FRAGMENT_DEFINITION`, `FRAGMENT_SPREAD`, `INLINE_FRAGMENT` and `VARIABLE_DEFINITION`. |
+| Uses                                    | `directives` of a block: each use has `name` and `arguments`, the values by argument name, as JSON values of the model. See [Values](#values).                                                                |
+| `@deprecated`, `@specifiedBy`, `@oneOf` | `deprecated` of the model; `specifiedBy` of a block; a union where values are input.                                                                                                                          |
+| `@include`, `@skip`                     | Not model data: directives of queries.                                                                                                                                                                        |
 
 ## Format block
 

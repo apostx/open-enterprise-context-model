@@ -25,6 +25,8 @@ for, standard or custom, are written with `options` of the block.
 | Protocol Buffers               | Model                                                                                                                                                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `syntax`                       | Always `proto3`.                                                                                                                                                                |
+| `name` of a file               | The path of the file: see [Files](#files).                                                                                                                                      |
+| Several files of one package   | Another way of writing: the definitions of a package are in one file, with the same names.                                                                                      |
 | `package`                      | The `package` of the types and interfaces in the file; for entities without one, and for messages, their namespace: see [Files](#files).                                        |
 | `import`                       | The files that define the types and the custom options that the file uses; `imports` of the file's entry in `files` of the model's block, with the modifier `public` or `weak`. |
 | `option`                       | `options` of the file's entry.                                                                                                                                                  |

@@ -20,18 +20,19 @@ The block is the `json-schema` [format block](#format-block) of an expression.
 
 ### Core
 
-| JSON Schema                              | Model                                                                                                                 |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `$schema`                                | Always `https://json-schema.org/draft/2020-12/schema`, at the root of a file.                                         |
-| `$id`                                    | `id` of the block of a type, at the root of the type's own file.                                                      |
-| `$vocabulary`                            | `vocabulary` of the block of a type, at the root of the type's own file.                                              |
-| `$ref`                                   | An expression with `type`, and each type of `extends`: `#` for the type of the file, `#/$defs/<key>` for other types. |
-| `$defs`                                  | The types that the file's type refers to, directly or through other types, by [key](#files).                          |
-| `$anchor`                                | `anchor` of the block.                                                                                                |
-| `$dynamicAnchor`                         | `dynamicAnchor` of the block.                                                                                         |
-| `$dynamicRef`                            | `dynamicRef` of the block.                                                                                            |
-| `$comment`                               | `comment` of the block.                                                                                               |
-| A `$ref` to a schema of another document | The schema, as a type of the model: the exporter writes it in `$defs`.                                                |
+| JSON Schema                                                        | Model                                                                                                                                        |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$schema`                                                          | Always `https://json-schema.org/draft/2020-12/schema`, at the root of a file.                                                                |
+| `$id`                                                              | `id` of the block of a type, at the root of the type's own file.                                                                             |
+| `$vocabulary`                                                      | `vocabulary` of the block of a type, at the root of the type's own file.                                                                     |
+| `$ref`                                                             | An expression with `type`, and each type of `extends`: `#` for the type of the file, `#/$defs/<key>` for other types.                        |
+| `$defs`                                                            | The types that the file's type refers to, directly or through other types, by [key](#files).                                                 |
+| `$anchor`                                                          | `anchor` of the block.                                                                                                                       |
+| `$dynamicAnchor`                                                   | `dynamicAnchor` of the block.                                                                                                                |
+| `$dynamicRef`                                                      | `dynamicRef` of the block.                                                                                                                   |
+| `definitions`, `dependencies`, `$recursiveAnchor`, `$recursiveRef` | Deprecated by JSON Schema 2020-12: `$defs`, `dependentSchemas` and `dependentRequired`, `$dynamicAnchor` and `$dynamicRef` take their place. |
+| `$comment`                                                         | `comment` of the block.                                                                                                                      |
+| A `$ref` to a schema of another document                           | The schema, as a type of the model: the exporter writes it in `$defs`.                                                                       |
 
 ### Applicators
 
