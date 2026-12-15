@@ -48,3 +48,16 @@ OECM_AVRO_CLASSPATH="$PWD/packages/export/test/parsers/avro/target/dependency/*"
 ```
 
 Every diagnostic code has a test that triggers it.
+
+## Releases
+
+Work happens on `develop`; `main` receives released versions. For a release:
+
+1. Set the version in every `package.json` and run `npm install --package-lock-only`.
+2. Add the version to [CHANGELOG.md](CHANGELOG.md), and set the status in
+   [README.md](README.md) and [spec/README.md](spec/README.md).
+3. Run every check above, the official parsers included.
+4. Merge `develop` into `main` and tag the merge `v<version>`.
+
+A new version of the specification gets its own schema directory, such as `schemas/0.2`, and the
+`oecm` member of models states it.

@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to the specification, the schemas and the reference tooling. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[Semantic Versioning](https://semver.org/), and until 1.0 any version may change incompatibly.
+
+## [0.1.0] - 2026-12-15
+
+The first draft of the specification, with its schemas and reference tooling.
+
+### Specification
+
+- [Core](spec/core.md): documents, models and versions; collections, identifiers and namespaces;
+  references and typed relationships; common members, such as owner, lifecycle, title and an
+  inherited language; presence in environments; format blocks and extensions.
+- [Composition](spec/composition.md): `$include` and `$includeText` on any node, aggregated models
+  with one owner for each entity, pinned remote content with a lock file, and the normalized form.
+- [Conformance](spec/conformance.md): conforming models and tools, format support and the
+  diagnostic codes.
+- [Modules](spec/modules/README.md): business, architecture, deployment, operations, source, data
+  (with snapshots of data stores), contracts, knowledge (sources, citations, alternatives and
+  reliability), glossary, documents, flows and views.
+- Normative JSON Schemas (draft 2020-12) in [`schemas/0.1`](schemas/0.1/).
+- [Decision records](docs/adr/README.md) 0001 to 0010, and the [requirements](docs/requirements.md).
+
+### Tooling
+
+- `@oecm/core`: parsing, include resolution, validation, the normalized and canonical forms, and
+  the computation of reliabilities.
+- `@oecm/export`: exporters to the Backstage catalog, FINOS CALM 1.3, the Structurizr DSL, DBML,
+  JSON Schema, OpenAPI 3.1, AsyncAPI 3.0, Protocol Buffers, GraphQL SDL, Apache Avro and SKOS, each
+  with its [coverage matrix](spec/formats/README.md).
+- `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export` and
+  `reliability`.
+
+[0.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v0.1.0
