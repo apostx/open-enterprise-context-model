@@ -108,6 +108,8 @@
           "minItems": 1,
           "items": { "$ref": "#/$defs/expression" }
         },
+        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
+        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
         "title": { "$ref": "../core.schema.json#/$defs/title" },
         "language": { "$ref": "../core.schema.json#/$defs/language" },
         "description": { "$ref": "../core.schema.json#/$defs/markdown" },
@@ -284,6 +286,8 @@
       "type": "object",
       "required": ["name"],
       "properties": {
+        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
+        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
         "title": { "$ref": "../core.schema.json#/$defs/title" },
         "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": {
@@ -801,6 +805,8 @@
       "type": "object",
       "required": ["name"],
       "properties": {
+        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
+        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
         "title": { "$ref": "../core.schema.json#/$defs/title" },
         "language": { "$ref": "../core.schema.json#/$defs/language" },
         "name": { "$ref": "../core.schema.json#/$defs/nonEmptyString" },

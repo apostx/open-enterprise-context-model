@@ -14,7 +14,9 @@ Schema: [`modules/data.schema.json`](../../schemas/0.1/modules/data.schema.json)
 Names of tables, columns, enums, constraints and indexes are their names in the database, as the
 database spells them. The model does not change their case or quote them; exporters do what their
 format needs. `title` gives a name in English beside them, and `language` the language they are
-in, on every object here that has a `name` ([Names and languages](../core.md#names-and-languages)).
+in, on every object here that has a `name` ([Names and languages](../core.md#names-and-languages));
+those objects also say in which environments they are
+([Presence in environments](../core.md#presence-in-environments)).
 
 ## Data stores
 

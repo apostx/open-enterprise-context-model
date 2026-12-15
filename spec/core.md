@@ -121,23 +121,25 @@ also has an entity with that local identifier, validators report a warning; writ
 
 ### Every entity
 
-| Member         | Type                            | Description                                                                           |
-| -------------- | ------------------------------- | ------------------------------------------------------------------------------------- |
-| `name`         | string                          | The name people use for the entity. Tools fall back to the local identifier.          |
-| `title`        | string                          | A human-friendly name in English ([Names and languages](#names-and-languages)).       |
-| `language`     | language tag                    | The language of the entity's names ([Names and languages](#names-and-languages)).     |
-| `summary`      | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews.      |
-| `description`  | Markdown text                   | Everything else worth reading about the entity.                                       |
-| `aliases`      | list of strings                 | Other names the entity is known by, such as abbreviations and former names.           |
-| `tags`         | list of strings                 | Free labels for grouping and selection.                                               |
-| `properties`   | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.            |
-| `links`        | list of [links](#links)         | Where to read more about the entity.                                                  |
-| `formats`      | [format blocks](#format-blocks) | Data that only one export format needs.                                               |
-| `citations`    | list of citations               | Where the entity's claims come from ([Knowledge](modules/knowledge.md)).              |
-| `alternatives` | list of alternatives            | Other values that sources give its members ([Knowledge](modules/knowledge.md)).       |
-| `reliability`  | number                          | How far the entity can be relied on, from 0 to 1 ([Knowledge](modules/knowledge.md)). |
-| `formerIds`    | list of strings                 | Identifiers that the entity had before ([Local identifiers](#local-identifiers)).     |
-| `x-*`          | any                             | [Extensions](#extensions).                                                            |
+| Member               | Type                            | Description                                                                                     |
+| -------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `name`               | string                          | The name people use for the entity. Tools fall back to the local identifier.                    |
+| `title`              | string                          | A human-friendly name in English ([Names and languages](#names-and-languages)).                 |
+| `language`           | language tag                    | The language of the entity's names ([Names and languages](#names-and-languages)).               |
+| `summary`            | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews.                |
+| `description`        | Markdown text                   | Everything else worth reading about the entity.                                                 |
+| `aliases`            | list of strings                 | Other names the entity is known by, such as abbreviations and former names.                     |
+| `tags`               | list of strings                 | Free labels for grouping and selection.                                                         |
+| `properties`         | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.                      |
+| `links`              | list of [links](#links)         | Where to read more about the entity.                                                            |
+| `formats`            | [format blocks](#format-blocks) | Data that only one export format needs.                                                         |
+| `citations`          | list of citations               | Where the entity's claims come from ([Knowledge](modules/knowledge.md)).                        |
+| `alternatives`       | list of alternatives            | Other values that sources give its members ([Knowledge](modules/knowledge.md)).                 |
+| `reliability`        | number                          | How far the entity can be relied on, from 0 to 1 ([Knowledge](modules/knowledge.md)).           |
+| `formerIds`          | list of strings                 | Identifiers that the entity had before ([Local identifiers](#local-identifiers)).               |
+| `environments`       | list of references              | The only environments the entity is in ([Presence in environments](#presence-in-environments)). |
+| `exceptEnvironments` | list of references              | The environments the entity is not in ([Presence in environments](#presence-in-environments)).  |
+| `x-*`                | any                             | [Extensions](#extensions).                                                                      |
 
 All of them are OPTIONAL. Lists MUST NOT contain the same item twice.
 
@@ -156,10 +158,26 @@ English name beside them, and is never a translation of English names into other
   nested in, and the root model English. Names in another language than their surroundings, such
   as one English column of a French table, state their own.
 
-Models, entities, type expressions (with fields, variants and errors), and the inner objects that
-name something of a store or a contract have both: enums and their values, columns, primary
-keys, indexes, checks, relations and derivations of the data module, and enum values and channel
-parameters of the contracts module.
+Models, entities, type expressions (with fields, variants and errors), and the **named inner
+objects** have both. The named inner objects are the enums and their values, columns, primary
+keys, indexes, checks, relations and derivations of the data module, and the enum values and
+channel parameters of the contracts module.
+
+### Presence in environments
+
+Something that exists only in some environments, such as a table that is not in production yet,
+or a column that only the test database has, says where:
+
+| Member               | Type               | Description                                             |
+| -------------------- | ------------------ | ------------------------------------------------------- |
+| `environments`       | list of references | Present only in these environments. (`environment`)     |
+| `exceptEnvironments` | list of references | Present in every environment but these. (`environment`) |
+
+- An object has at most one of them; without either, it is present wherever what holds it is.
+- Entities, type expressions and the named inner objects have them. An inner object is present
+  only where its entity is too.
+- They state the intended presence. Where a deployment says that a component runs in an
+  environment, the deployment is the record of it; `environments` summarises it.
 
 ### Owned entities
 

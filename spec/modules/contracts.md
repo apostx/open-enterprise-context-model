@@ -62,18 +62,19 @@ allows any value.
 
 Members of every type expression:
 
-| Member        | Type                              | Description                                                                                                    |
-| ------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `title`       | string                            | A name in English, such as the title of a JSON Schema ([Names and languages](../core.md#names-and-languages)). |
-| `language`    | language tag                      | The language of the names in the expression, such as those of its fields.                                      |
-| `description` | Markdown text                     | What the value means.                                                                                          |
-| `nullable`    | boolean                           | Whether the value may also be null.                                                                            |
-| `default`     | any                               | The value assumed when the value is absent. It SHOULD be a value of the expression.                            |
-| `examples`    | list                              | Example values. They SHOULD be values of the expression.                                                       |
-| `deprecated`  | boolean or string                 | Whether the value is being phased out; a string gives the reason or what to use instead.                       |
-| `links`       | list of [links](../core.md#links) | Where to read more.                                                                                            |
-| `formats`     | format blocks                     | Data that only one export format needs, for the formats with a block for type expressions.                     |
-| `x-*`         | any                               | [Extensions](../core.md#extensions).                                                                           |
+| Member                               | Type                              | Description                                                                                                    |
+| ------------------------------------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `title`                              | string                            | A name in English, such as the title of a JSON Schema ([Names and languages](../core.md#names-and-languages)). |
+| `language`                           | language tag                      | The language of the names in the expression, such as those of its fields.                                      |
+| `environments`, `exceptEnvironments` | lists of references               | Where the value is present ([Presence in environments](../core.md#presence-in-environments)).                  |
+| `description`                        | Markdown text                     | What the value means.                                                                                          |
+| `nullable`                           | boolean                           | Whether the value may also be null.                                                                            |
+| `default`                            | any                               | The value assumed when the value is absent. It SHOULD be a value of the expression.                            |
+| `examples`                           | list                              | Example values. They SHOULD be values of the expression.                                                       |
+| `deprecated`                         | boolean or string                 | Whether the value is being phased out; a string gives the reason or what to use instead.                       |
+| `links`                              | list of [links](../core.md#links) | Where to read more.                                                                                            |
+| `formats`                            | format blocks                     | Data that only one export format needs, for the formats with a block for type expressions.                     |
+| `x-*`                                | any                               | [Extensions](../core.md#extensions).                                                                           |
 
 Constraints narrow the values of a kind; each applies only to the kinds listed:
 

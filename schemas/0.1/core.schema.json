@@ -108,6 +108,16 @@
       "patternProperties": { "^x-": true },
       "additionalProperties": false
     },
+    "environmentList": {
+      "description": "Environments, for where something is present: only in these, or in all but these.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reference",
+        "x-oecm-ref": { "types": ["environment"] }
+      },
+      "uniqueItems": true
+    },
     "stringList": {
       "type": "array",
       "items": { "$ref": "#/$defs/nonEmptyString" },
@@ -164,6 +174,8 @@
       "properties": {
         "title": { "$ref": "#/$defs/title" },
         "language": { "$ref": "#/$defs/language" },
+        "environments": { "$ref": "#/$defs/environmentList" },
+        "exceptEnvironments": { "$ref": "#/$defs/environmentList" },
         "name": { "$ref": "#/$defs/nonEmptyString" },
         "summary": { "$ref": "#/$defs/nonEmptyString" },
         "description": { "$ref": "#/$defs/markdown" },
