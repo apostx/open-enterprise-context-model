@@ -1,0 +1,21 @@
+# The smallest useful dataset: two components and one interaction between them.
+specVersion: '0.9'
+dataset:
+  id: minimal-example
+  name: Minimal example
+components:
+  - id: web-app
+    name: Web app
+    kind: web-client
+    purpose: Lets customers browse and order books.
+  - id: orders-api
+    name: Orders API
+    kind: service
+    purpose: Accepts and tracks orders.
+interactions:
+  - id: web-app-creates-order
+    sourceId: web-app
+    targetId: orders-api
+    name: Create order
+    protocol: http
+    pattern: request-response

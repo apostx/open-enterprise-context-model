@@ -1,0 +1,2180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apostx.github.io/domain-map/schema/0.9/dataset.schema.json",
+  "title": "DomainMap dataset",
+  "description": "A self-contained description of a software system: its components, where they run, how they interact, the business flows they support, their contract documents and data stores, how well each component is covered and the sources it rests on.",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-": {}
+  },
+  "required": [
+    "specVersion",
+    "dataset"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional reference to this schema for editor support. Tools never fetch it."
+    },
+    "specVersion": {
+      "const": "0.9",
+      "description": "Version of the dataset format (MAJOR.MINOR)."
+    },
+    "dataset": {
+      "$ref": "#/$defs/datasetInfo"
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/glossaryTerm"
+      },
+      "description": "Business terms with their definitions, linked to the objects they concern."
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/domain"
+      },
+      "description": "Business domains that group components; nest them with parentId."
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/environment"
+      },
+      "description": "The environments the system runs in, such as production and staging."
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repository"
+      },
+      "description": "Source repositories; one repository can hold several components."
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/system"
+      },
+      "description": "Groups of components that are built and run together to provide one capability, such as an application made of an API, a worker and their database. A system does not run on its own."
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "description": "Everything that can be addressed in the architecture: clients, services, functions, jobs, data stores, brokers, channels and external systems."
+    },
+    "deploymentResources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/deploymentResource"
+      },
+      "description": "Where things run: accounts, regions, networks, clusters, namespaces, hosts and managed services."
+    },
+    "deployments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/deployment"
+      },
+      "description": "Which component runs on which resource, in which environment."
+    },
+    "logSources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/logSource"
+      },
+      "description": "Where the logs of the components can be read: an index, a data stream, a data view or a log group of a log system, with the components that write to it and where it is in each environment. Metadata only: tools never query a log system."
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interaction"
+      },
+      "description": "Communication between components, one per operation or message used."
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "description": "Relationships that are not communication, such as ownership or replacement."
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flow"
+      },
+      "description": "Business scenarios told as steps over the interactions."
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      },
+      "description": "Contract documents embedded as text: OpenAPI, AsyncAPI, JSON Schema, Avro, GraphQL, protobuf or Markdown."
+    },
+    "dataStores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataStore"
+      },
+      "description": "The tables or collections of data-store components, and their structure as each source knows it."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "description": "Where the facts come from: repositories at a commit, documents and anything else, each with the date it was read."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 100,
+      "description": "Stable identifier: lowercase ASCII letters and digits separated by single hyphens. Unique across the whole dataset (flow step IDs are unique within their flow), never changed and never reused."
+    },
+    "idList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "presentIn": {
+      "$ref": "#/$defs/idList",
+      "description": "The environments it exists in, when it does not exist in all of them, such as a sandbox only in staging. Leave it out when it exists everywhere; not together with exceptEnvironmentIds."
+    },
+    "absentFrom": {
+      "$ref": "#/$defs/idList",
+      "description": "The environments it does not exist in, when it exists in all the others, such as a fraud check switched off in test. Environments mostly match, so this is usually the shorter way to say it; not together with environmentIds."
+    },
+    "formerIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Identifiers this object had before a rename, so links and saved views keep working."
+    },
+    "text": {
+      "type": "string",
+      "description": "Markdown (CommonMark). Rendered without raw HTML; remote images are not loaded."
+    },
+    "dateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2}))?$",
+      "description": "A date (YYYY-MM-DD) or an RFC 3339 date-time with a time zone."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^(https?://|mailto:)",
+      "description": "Absolute http(s) or mailto URL. Opened only when a user clicks it; never fetched."
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "link": {
+      "type": "object",
+      "description": "A labeled link to further information.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the link opens."
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "coverage": {
+      "type": "string",
+      "enum": [
+        "covered",
+        "partial",
+        "uncovered"
+      ],
+      "description": "How well a component is known. covered: its own code or configuration was analyzed. partial: it is described well enough, but from indirect sources such as its callers, its contracts or documents. uncovered: it is known to exist, but nothing specific enough is known yet. Its interactions, data stores and contracts take their coverage from it."
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "documented",
+        "declared",
+        "observed",
+        "inferred",
+        "asserted"
+      ],
+      "description": "How a fact is known. documented: stated in documentation. declared: stated in code or configuration. observed: seen in a running system or an export. inferred: deduced, for example by analysis. asserted: stated by a person without further evidence."
+    },
+    "datasetInfo": {
+      "type": "object",
+      "description": "What the dataset is: its identity, revision and the tool that produced it.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Stable identifier of the dataset; viewers keep saved views per dataset ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name of the system, or of the part of it the dataset describes."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the dataset covers and what it leaves out."
+        },
+        "revision": {
+          "type": "string",
+          "description": "Producer-defined revision label, for example a commit hash or a date."
+        },
+        "generatedAt": {
+          "$ref": "#/$defs/dateTime",
+          "description": "When the dataset was produced."
+        },
+        "generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          },
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of the tool."
+            },
+            "version": {
+              "type": "string",
+              "description": "Version of the tool."
+            }
+          },
+          "description": "The tool that produced the dataset, if any."
+        }
+      }
+    },
+    "glossaryTerm": {
+      "type": "object",
+      "description": "A business term, so that readers understand the words used in names and flows.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "term",
+        "definition"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The term as people use it."
+        },
+        "definition": {
+          "$ref": "#/$defs/text",
+          "description": "What the term means in this business."
+        },
+        "synonyms": {
+          "$ref": "#/$defs/stringList",
+          "description": "Other words for the same thing, found by search."
+        },
+        "relatedIds": {
+          "$ref": "#/$defs/idList",
+          "description": "Objects this term is relevant to, such as components or flows."
+        },
+        "topics": {
+          "$ref": "#/$defs/stringList",
+          "description": "The subject areas the term belongs to, such as \"Payments\" or \"Risk\", in sentence case and spelled the same on every term, so that readers can list the terms of one topic."
+        },
+        "scope": {
+          "enum": [
+            "common",
+            "industry",
+            "company"
+          ],
+          "description": "Who uses the term with this meaning. common: everyone, in everyday language. industry: the trade or profession, the same in any company of it. company: this organisation only, such as its own jargon, product names and abbreviations."
+        },
+        "level": {
+          "enum": [
+            "basic",
+            "intermediate",
+            "advanced",
+            "expert"
+          ],
+          "description": "How much prior knowledge the term takes. basic: general knowledge. intermediate: known to anyone who works in business or IT. advanced: known to people who work in this field. expert: narrow specialist knowledge."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "description": "A business area that groups components, such as payments or customer accounts.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The business capability, as a short noun phrase in sentence case, such as \"Payments\" or \"Customer accounts\"."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the domain is about, in one or two sentences."
+        },
+        "parentId": {
+          "$ref": "#/$defs/id",
+          "description": "The parent domain, for subdomains."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "description": "An environment the system runs in.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name, such as Production."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "production",
+            "staging",
+            "test",
+            "development",
+            "other"
+          ],
+          "description": "What the environment is for."
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "description": "A source code repository.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name people know it by, for example its path."
+        },
+        "url": {
+          "$ref": "#/$defs/url",
+          "description": "Where people can open the repository."
+        },
+        "defaultBranch": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The branch facts are read from unless a source says otherwise."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the repository contains."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "technology": {
+      "type": "object",
+      "description": "What a component is built with or runs on. Viewers show the product, or the language with its runtime and framework.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Programming language, for example Kotlin or Python."
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Runtime, for example JVM 21 or Node.js 22."
+        },
+        "framework": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Main framework, for example Spring Boot or FastAPI."
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A product or managed service, for example a database engine or a broker."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Version of the product, or of the runtime when there is no product."
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "description": "A group of components that work together to provide one capability and are usually built and released together, such as an application made of an API, a worker and its database. A system does not run on its own: its components do, and their interactions are recorded on them. Viewers draw it as a frame around its components and count their interactions with the rest as its own.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name people use for it, in sentence case, without technical prefixes or suffixes, such as \"Order management\" or \"Ledger\"."
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence about what the system is for, starting with a verb in the third person and ending with a full stop, such as \"Takes orders and hands them to fulfilment.\""
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "More than the purpose, such as how its components share the work."
+        },
+        "domainId": {
+          "$ref": "#/$defs/id",
+          "description": "The domain the system serves. Its components serve the same domain and name it too."
+        },
+        "repositoryIds": {
+          "$ref": "#/$defs/idList",
+          "description": "Repositories that hold the code of the system as a whole."
+        },
+        "aliases": {
+          "$ref": "#/$defs/stringList",
+          "description": "Other names people use for it, such as a project name, found by search."
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/idList",
+          "description": "The sources the system's description rests on."
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "description": "Links to further documentation, opened only when clicked."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "description": "Anything that runs or keeps data on its own and can be addressed in the architecture: a client, a service, a function, a job, a data store, a broker, a channel or an external system. Modules inside one process are not components of their own.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name people use for it, in sentence case, without technical prefixes or suffixes, environment or version, such as \"Transfer service\" or \"Order database\". The primary label everywhere."
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the component is. Known values: web-client and mobile-client (what users run), service (a long-running backend), function (serverless code run per event), job (runs on a schedule or by hand), gateway (routes calls from clients to services), data-store (a database or file store that keeps data), cache (keeps copies to answer faster), broker (a message broker itself), channel (a topic or queue in a broker), external-system (run by someone else), library (shared code not deployed on its own), unknown (known to exist, kind not identified). Other values are allowed and shown as given; prefer a known one.",
+          "examples": [
+            "service",
+            "function",
+            "data-store",
+            "channel",
+            "external-system"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence about what the component is for, starting with a verb in the third person and ending with a full stop, such as \"Keeps each customer's wallets and balances.\" Shown next to its name."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "More than the purpose: what the component does, how and why."
+        },
+        "responsibilities": {
+          "$ref": "#/$defs/stringList",
+          "description": "What the component is responsible for, one short item each."
+        },
+        "technology": {
+          "$ref": "#/$defs/technology",
+          "description": "What the component is built with or runs on."
+        },
+        "domainId": {
+          "$ref": "#/$defs/id",
+          "description": "The domain whose business capability the component serves. Leave it out only for a broker or channel that several domains share, an external system, or a dependency not identified yet."
+        },
+        "systemId": {
+          "$ref": "#/$defs/id",
+          "description": "The system the component is part of, when it is one of several components built and run together, such as the API and the worker of one application."
+        },
+        "parentId": {
+          "$ref": "#/$defs/id",
+          "description": "The component this one lives in, such as the broker a channel belongs to. Parts of an application that run on their own belong to a system instead (systemId)."
+        },
+        "repositoryIds": {
+          "$ref": "#/$defs/idList",
+          "description": "Repositories that hold its code or configuration."
+        },
+        "aliases": {
+          "$ref": "#/$defs/stringList",
+          "description": "Other names people use for it, found by search."
+        },
+        "codenames": {
+          "$ref": "#/$defs/stringList",
+          "description": "Internal code names, found by search."
+        },
+        "infrastructureIds": {
+          "$ref": "#/$defs/stringList",
+          "description": "Identifiers used by infrastructure, such as resource or service account names."
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "coverageNote": {
+          "$ref": "#/$defs/text",
+          "description": "What the coverage rests on or what is missing, for example the host name a dependency was seen under, or two sources that disagree."
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": [
+            "active",
+            "deprecated",
+            "retired"
+          ],
+          "description": "Whether the component is in use. active, the default: it runs as part of the system. deprecated: it still runs but is being replaced or phased out. retired: it no longer runs and stays in the dataset for its history, such as a legacy project mapped after it was shut down. Viewers leave retired components off the map of the system unless asked."
+        },
+        "peripheral": {
+          "type": "boolean",
+          "description": "True for a component that supports the system without being part of its architecture, such as a web analytics or a reporting tool. Viewers leave it off the map of the system unless asked, and show it wherever it takes part, such as in a flow. Default false."
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/idList",
+          "description": "The sources the component's description rests on."
+        },
+        "documentation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/docTarget"
+          },
+          "description": "Contract documents, or parts of them, that describe what the component offers."
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "description": "Links to further documentation, opened only when clicked."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "deploymentResource": {
+      "type": "object",
+      "description": "Something components run on or in: an account, a region, a network, a cluster, a namespace, a host or a managed service.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name."
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Known values: cloud-account, region, network, datacenter, cluster, namespace, workload, function, vm, host, managed-database, managed-queue, bucket, other."
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who operates the resource, for example aws, azure, gcp or on-premise."
+        },
+        "parentId": {
+          "$ref": "#/$defs/id",
+          "description": "The resource this one is nested in, for example the cluster of a namespace."
+        },
+        "environmentId": {
+          "$ref": "#/$defs/id",
+          "description": "The environment the resource belongs to, when it serves only one."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the resource is."
+        },
+        "infrastructureIds": {
+          "$ref": "#/$defs/stringList",
+          "description": "Identifiers used by infrastructure, such as account numbers or resource names."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "description": "A component running on a resource, in one environment or in all of them.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "componentId",
+        "resourceId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id",
+          "description": "The component that runs."
+        },
+        "resourceId": {
+          "$ref": "#/$defs/id",
+          "description": "The resource it runs on, as deep as known: a namespace rather than its cluster."
+        },
+        "environmentId": {
+          "$ref": "#/$defs/id",
+          "description": "The environment of this deployment; missing means every environment."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The version that runs there, as the deployment names it, such as an image tag or the app version of a chart. Viewers compare it with the version the description was read at."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Details such as the number of instances or how it is started."
+        }
+      }
+    },
+    "logSource": {
+      "type": "object",
+      "description": "A place in a log system where components write their logs, such as an Elasticsearch data stream that several services share, told apart by a field.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "system",
+        "kind",
+        "writers",
+        "names"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The log system. Known values: elasticsearch, opensearch, loki, cloudwatch, splunk, other."
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What it is in that system. Known values: index, index-pattern, data-stream, data-view, log-group, stream, other."
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The field that tells the writers apart when they share the place, such as service.name; each writer gives its value. Leave it out when every writer has a place of its own."
+        },
+        "writers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/logWriter"
+          },
+          "description": "The components that write to it."
+        },
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/logName"
+          },
+          "description": "What it is called in each environment: one name without environments when it is called the same everywhere."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What it holds, such as which logs and for how long."
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "description": "Further documentation, such as a runbook; opened only when clicked."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "logWriter": {
+      "type": "object",
+      "description": "A component that writes to a log source, and how its lines are found there.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "componentId"
+      ],
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/id",
+          "description": "The component that writes."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the log source's field says for this component, such as wallet-service for service.name."
+        }
+      }
+    },
+    "logName": {
+      "type": "object",
+      "description": "The name of a log source in the environments it applies to: every environment when none is given.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What to pick or type in the log system, such as an index pattern, a data stream or a log group name."
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "url": {
+          "$ref": "#/$defs/url",
+          "description": "Where to read it, such as a Kibana Discover view; opened only when a user clicks it."
+        }
+      }
+    },
+    "docTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "documentId"
+      ],
+      "description": "Points at a document, or at one operation, message or fragment inside it. Use at most one of: operationId, method with path, channel (optionally with message), pointer.",
+      "properties": {
+        "documentId": {
+          "$ref": "#/$defs/id",
+          "description": "The document."
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "OpenAPI operationId, or AsyncAPI operation ID (3.x key, 2.x operationId)."
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "get",
+            "put",
+            "post",
+            "delete",
+            "options",
+            "head",
+            "patch",
+            "trace",
+            "query"
+          ],
+          "description": "OpenAPI HTTP method, together with path."
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "OpenAPI path template, together with method."
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "AsyncAPI channel (3.x channel key, 2.x channel name)."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "AsyncAPI message key within the channel; requires channel."
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "JSON Pointer into the document, for example /components/schemas/Order."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A name for the target, shown to readers. In formats without the locators above, such as protobuf or Markdown, it names the place, for example a gRPC method."
+        }
+      },
+      "dependentRequired": {
+        "method": [
+          "path"
+        ],
+        "path": [
+          "method"
+        ],
+        "message": [
+          "channel"
+        ]
+      }
+    },
+    "dataAccess": {
+      "type": "object",
+      "description": "One table or collection that an interaction reads or writes.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "entityId",
+        "mode"
+      ],
+      "properties": {
+        "entityId": {
+          "$ref": "#/$defs/id",
+          "description": "A table, collection or other data entity of a data store."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write",
+            "read-write"
+          ],
+          "description": "Whether the interaction reads, writes, or both."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What is read or written, when the names do not say."
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "sourceId",
+        "targetId",
+        "protocol",
+        "pattern"
+      ],
+      "description": "One known use of one operation or message between two components. The arrow points the way the request or message travels: from the caller to the callee, from a producer to a channel, and from a channel to a consumer.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id",
+          "description": "The component that sends the request or message."
+        },
+        "targetId": {
+          "$ref": "#/$defs/id",
+          "description": "The component that receives it."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A short label in sentence case: for a request, what it asks for as a verb phrase (\"Reserve stock\"); for a message, the event it carries (\"Order placed\"), the same on both sides of the channel. Not the operation ID, which belongs in targets."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the interaction is for, when the name does not say."
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Application protocol in lowercase, or unknown. Known values: http, grpc, websocket, amqp, kafka, mqtt, sql, smtp, sftp, file, unknown.",
+          "examples": [
+            "http",
+            "grpc",
+            "amqp",
+            "kafka",
+            "sql",
+            "unknown"
+          ]
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "request-response",
+            "one-way",
+            "publish-subscribe",
+            "point-to-point",
+            "streaming",
+            "batch",
+            "polling",
+            "callback",
+            "unknown"
+          ],
+          "description": "How the communication works: a request with a response, a message without one, a message to a topic or to a queue, a stream, a batch transfer, polling, or a callback."
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "source-to-target",
+            "bidirectional",
+            "unknown"
+          ],
+          "description": "Whether data flows one way or both ways; the arrow always follows the request or message.",
+          "default": "source-to-target"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/docTarget"
+          },
+          "description": "The operations or messages this interaction uses. Give them whenever a document describes them, on every hop: from a client and from a gateway, from a producer and to a consumer. Who calls or receives an operation is read from them."
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "correlatesWith": {
+          "$ref": "#/$defs/id",
+          "description": "The interaction this one answers, for example the request of a callback."
+        },
+        "dataAccess": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataAccess"
+          },
+          "description": "The tables or collections it reads or writes, for interactions with a data store."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "kind",
+        "sourceId",
+        "targetId"
+      ],
+      "description": "A relationship that is not communication, such as ownership.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Known values: owns, depends-on, replaces, related-to."
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id",
+          "description": "The object the relationship starts at, for example the owner."
+        },
+        "targetId": {
+          "$ref": "#/$defs/id",
+          "description": "The object it points to, for example what is owned."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Details of the relationship."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "retryPolicy": {
+      "type": "object",
+      "description": "How a step is tried again after a failure.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many attempts in total, the first one included."
+        },
+        "backoff": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For example \"exponential, starting at 1 second\"."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Anything else about the retries."
+        }
+      }
+    },
+    "failurePath": {
+      "type": "object",
+      "description": "What happens when a step fails for good: steps of their own, often ending in failure.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "When this path is taken."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "description": "The steps of the failure path."
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/interactionStep"
+        },
+        {
+          "$ref": "#/$defs/actionStep"
+        },
+        {
+          "$ref": "#/$defs/choiceStep"
+        },
+        {
+          "$ref": "#/$defs/parallelStep"
+        },
+        {
+          "$ref": "#/$defs/waitStep"
+        },
+        {
+          "$ref": "#/$defs/subflowStep"
+        },
+        {
+          "$ref": "#/$defs/endStep"
+        }
+      ]
+    },
+    "interactionStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "interactionId"
+      ],
+      "description": "A step that uses a recorded interaction.",
+      "properties": {
+        "type": {
+          "const": "interaction"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "interactionId": {
+          "$ref": "#/$defs/id"
+        },
+        "leg": {
+          "type": "string",
+          "enum": [
+            "request",
+            "response"
+          ],
+          "description": "Which leg of a request-response interaction the step shows."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What happens in this step, in one sentence in business terms and the present tense, such as \"The web wallet sends the amount and a card token.\""
+        },
+        "asyncBoundary": {
+          "type": "boolean",
+          "description": "Processing continues asynchronously after this step."
+        },
+        "retry": {
+          "$ref": "#/$defs/retryPolicy",
+          "description": "How the step is tried again."
+        },
+        "onFailure": {
+          "$ref": "#/$defs/failurePath",
+          "description": "What happens when the step fails for good."
+        }
+      }
+    },
+    "actionStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "componentId",
+        "description"
+      ],
+      "description": "Work done inside one component, without communication.",
+      "properties": {
+        "type": {
+          "const": "action"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id",
+          "description": "The component that does the work."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the component does, in one sentence in business terms and the present tense, such as \"Marks the top-up as failed.\""
+        },
+        "asyncBoundary": {
+          "type": "boolean",
+          "description": "Processing continues asynchronously after this step."
+        },
+        "retry": {
+          "$ref": "#/$defs/retryPolicy",
+          "description": "How the step is tried again."
+        },
+        "onFailure": {
+          "$ref": "#/$defs/failurePath",
+          "description": "What happens when the step fails for good."
+        }
+      }
+    },
+    "choiceStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "branches"
+      ],
+      "description": "Exactly one branch runs, depending on its condition.",
+      "properties": {
+        "type": {
+          "const": "choice"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What is decided, as a question or a sentence, such as \"Is the payment approved?\""
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "required": [
+              "condition",
+              "steps"
+            ],
+            "properties": {
+              "condition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "When this branch runs, as a short statement such as \"Approved\" or \"Rejected by risk rules\". A business decision; a technical failure is the onFailure of its step."
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/step"
+                },
+                "description": "The steps of the branch."
+              }
+            }
+          },
+          "description": "The branches, each with its condition."
+        }
+      }
+    },
+    "parallelStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "branches"
+      ],
+      "description": "All branches run at the same time; the flow continues when all are done.",
+      "properties": {
+        "type": {
+          "const": "parallel"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What runs at the same time."
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A name for the branch."
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/step"
+                },
+                "description": "The steps of the branch."
+              }
+            }
+          },
+          "description": "The branches that run at the same time."
+        }
+      }
+    },
+    "waitStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "description"
+      ],
+      "description": "The flow waits for an event, for example a delayed callback.",
+      "properties": {
+        "type": {
+          "const": "wait"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the flow waits for."
+        },
+        "timeout": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For example \"15 minutes\"."
+        },
+        "onFailure": {
+          "$ref": "#/$defs/failurePath",
+          "description": "What happens when the wait times out."
+        }
+      }
+    },
+    "subflowStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "flowId"
+      ],
+      "description": "Runs another flow at this point.",
+      "properties": {
+        "type": {
+          "const": "subflow"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "flowId": {
+          "$ref": "#/$defs/id",
+          "description": "The flow that runs."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Why the subflow runs here."
+        }
+      }
+    },
+    "endStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "outcome"
+      ],
+      "description": "The flow ends here.",
+      "properties": {
+        "type": {
+          "const": "end"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failure",
+            "cancelled"
+          ],
+          "description": "How the flow ends."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the outcome means here."
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name",
+        "steps"
+      ],
+      "description": "A named business scenario. Flows derived from code describe supported scenarios, not observed executions.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What happens, as a phrase in sentence case starting with a verb, such as \"Add money from a card\"."
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What starts the flow, in one sentence."
+        },
+        "environmentIds": {
+          "$ref": "#/$defs/presentIn"
+        },
+        "exceptEnvironmentIds": {
+          "$ref": "#/$defs/absentFrom"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "description": "The steps, in order."
+        },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/phase"
+          },
+          "description": "The main stages of the flow's story, in order, for an outline before the steps. Each starts with a step and lasts until the next one starts; the first starts with the first step. Optional; worth giving a flow of more than about ten steps."
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList",
+          "description": "Free labels for grouping and for other tools; viewers do not use them yet."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name",
+        "startStepId"
+      ],
+      "description": "A main stage of a flow. A step belongs to the last phase that starts at or before it in the order the steps are written, branches and failure paths included; the steps of a subflow belong to the phase of the subflow step.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique within the flow."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A few words in business terms, such as \"Payment initiation\"."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the stage achieves, in one or two sentences."
+        },
+        "startStepId": {
+          "$ref": "#/$defs/id",
+          "description": "The step the phase starts with, at any depth of the flow. Phases start in the order the steps are written."
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "description": "A contract document embedded as text, such as an OpenAPI or AsyncAPI document.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "openapi",
+            "asyncapi",
+            "json-schema",
+            "avro",
+            "graphql",
+            "protobuf",
+            "markdown",
+            "other"
+          ],
+          "description": "The format of the content."
+        },
+        "formatVersion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Version of the format, for example 3.1.0 for OpenAPI."
+        },
+        "documentVersion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Version of the document itself, for example its info.version."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": [
+            "application/json",
+            "application/yaml",
+            "text/markdown",
+            "text/plain"
+          ],
+          "description": "How the content is written."
+        },
+        "content": {
+          "type": "string",
+          "description": "The document, unchanged, in its own format. Only internal references (#/...) are resolved; anything else is reported and never fetched."
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id",
+          "description": "The source the document was taken from."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the document covers."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "description": "A field, column or attribute of a data entity.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name the store uses."
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The type as the store states it, for example uuid or numeric(19,4)."
+        },
+        "nullable": {
+          "type": "boolean",
+          "description": "Whether the field can be empty. Viewers treat a missing value as \"can be empty\"."
+        },
+        "default": {
+          "type": "string",
+          "description": "The default value, as the store states it."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "The business meaning of the field."
+        },
+        "basis": {
+          "$ref": "#/$defs/basis",
+          "description": "How this field is known, when it differs from the rest of its snapshot."
+        }
+      }
+    },
+    "entityReference": {
+      "type": "object",
+      "description": "The fields of another data entity that a key or a relation points to.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "entityId",
+        "fields"
+      ],
+      "properties": {
+        "entityId": {
+          "$ref": "#/$defs/id",
+          "description": "The entity pointed to."
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Its fields, in the order of the pointing fields."
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "description": "A primary, unique or foreign key of a data entity.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "kind",
+        "fields"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the key or constraint in the store."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "unique",
+            "foreign"
+          ],
+          "description": "What kind of key."
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The fields of the key, in order."
+        },
+        "references": {
+          "$ref": "#/$defs/entityReference",
+          "description": "The referenced entity and fields, for foreign keys."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Why the key exists."
+        }
+      }
+    },
+    "index": {
+      "type": "object",
+      "description": "An index of a data entity.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "name",
+        "fields"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the index in the store."
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The indexed fields, in order."
+        },
+        "unique": {
+          "type": "boolean",
+          "description": "Whether the index enforces uniqueness."
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Index method, for example btree, hash or gin."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Why the index exists."
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "fields",
+        "references"
+      ],
+      "description": "A relationship between entities that is not necessarily enforced by a key.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A name for the relation."
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The fields that point."
+        },
+        "references": {
+          "$ref": "#/$defs/entityReference",
+          "description": "The entity and fields pointed to."
+        },
+        "cardinality": {
+          "type": "string",
+          "enum": [
+            "one-to-one",
+            "one-to-many",
+            "many-to-one",
+            "many-to-many"
+          ],
+          "description": "How many rows on each side."
+        },
+        "basis": {
+          "$ref": "#/$defs/basis",
+          "description": "How the relation is known, for example inferred from names."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Details of the relation."
+        }
+      }
+    },
+    "entityStructure": {
+      "type": "object",
+      "description": "The structure of one data entity in one snapshot. Leave out fields when the source does not list them; viewers then show them as unknown, not as missing.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "entityId"
+      ],
+      "properties": {
+        "entityId": {
+          "$ref": "#/$defs/id",
+          "description": "The entity described."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "description": "Its fields, in the order of the store."
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "description": "Its primary, unique and foreign keys."
+        },
+        "indexes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/index"
+          },
+          "description": "Its indexes."
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "description": "Links to other entities that no key enforces."
+        }
+      }
+    },
+    "dataSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "origin",
+        "structures"
+      ],
+      "description": "The structure of a data store as known from one source: the expected state from migrations, the captured state of an environment from an export, documentation, or inference.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "migrations",
+            "export",
+            "documentation",
+            "inferred"
+          ],
+          "description": "Where the structure comes from: migrations (the expected state), an export (the captured state of an environment), documentation, or inference."
+        },
+        "environmentId": {
+          "$ref": "#/$defs/id",
+          "description": "The environment an export was captured from."
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/dateTime",
+          "description": "When an export was captured."
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id",
+          "description": "The source of the snapshot."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "Details such as the migration version."
+        },
+        "structures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entityStructure"
+          },
+          "description": "The structure of each entity the source describes."
+        }
+      }
+    },
+    "dataEntity": {
+      "type": "object",
+      "description": "A table, view, collection or other unit of data in a data store.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name the store uses, without the namespace."
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Known values: table, view, collection, key-space, topic, file."
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Schema, database or keyspace that contains the entity."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "The business meaning of the data."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "dataStore": {
+      "type": "object",
+      "description": "The data of one data-store component: its entities, and their structure as each source knows it.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "componentId",
+        "engine",
+        "entities"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id",
+          "description": "The component (usually of kind data-store) that this metadata describes."
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For example postgresql, mysql, dynamodb or mongodb."
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Version of the engine, for example 16."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the store holds."
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataEntity"
+          },
+          "description": "Its tables, collections or other entities."
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataSnapshot"
+          },
+          "description": "Its structure as each source knows it; viewers show where they differ."
+        },
+        "formerIds": {
+          "$ref": "#/$defs/formerIds"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "description": "Where facts come from, with the date it was read and, for a repository, the commit. URLs are informational and never fetched.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "repository",
+            "document",
+            "other"
+          ],
+          "description": "repository: code or configuration at a commit. document: documentation or a contract. other: anything else, such as a database export or a conversation."
+        },
+        "repositoryId": {
+          "$ref": "#/$defs/id",
+          "description": "The repository, for code and configuration."
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The commit the facts were read at, so that an update can tell what changed."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The version of what was read, as its project names it: the release tag at the commit or the version in its build file, such as 2.4.0; for a document, its own version."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A file or folder within the repository."
+        },
+        "documentId": {
+          "$ref": "#/$defs/id",
+          "description": "The embedded document, for a document source."
+        },
+        "url": {
+          "$ref": "#/$defs/url",
+          "description": "Where people can see the source."
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/dateTime",
+          "description": "When the source was read."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "What the source is."
+        }
+      }
+    }
+  }
+}

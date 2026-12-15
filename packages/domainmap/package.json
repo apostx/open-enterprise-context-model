@@ -1,0 +1,22 @@
+{
+  "name": "@oecm/domainmap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Converts DomainMap 0.9 datasets to OECM models and back, as a proof of coverage.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "domainmap-to-oecm": "./src/main.ts"
+  },
+  "dependencies": {
+    "@oecm/core": "^0.1.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@oecm/export": "^0.1.0",
+    "ajv": "^8.20.0"
+  }
+}

@@ -1,0 +1,347 @@
+# A synthetic DomainMap 0.9 dataset that uses every member the DomainMap schema defines.
+$schema: https://apostx.github.io/domain-map/schema/0.9/dataset.schema.json
+specVersion: '0.9'
+dataset:
+  id: every-member
+  name: Every member
+  description: A dataset that uses **every** member.
+  revision: r42
+  generatedAt: '2026-10-05T10:00Z'
+  generator: { name: example-scanner, version: 1.2.0 }
+  x-example-team: platform
+glossary:
+  - id: order-term
+    term: Order
+    definition: A request to buy goods.
+    synonyms: [Purchase]
+    relatedIds: [orders-api, checkout]
+    topics: [Sales, Order handling]
+    scope: company
+    level: basic
+    formerIds: [purchase-term]
+  - id: cart-term
+    term: Cart
+    definition: Goods chosen but not yet ordered.
+    topics: [Sales]
+domains:
+  - id: sales
+    name: Sales
+    description: Selling goods.
+    tags: [core]
+    formerIds: [commerce]
+  - id: checkout-domain
+    name: Checkout
+    parentId: sales
+environments:
+  - id: production
+    name: Production
+    kind: production
+    description: Where customers are.
+    formerIds: [prod]
+  - id: staging
+    name: Staging
+    kind: staging
+repositories:
+  - id: shop-repo
+    name: shop
+    url: https://git.example.com/shop
+    defaultBranch: main
+    description: The shop code.
+    tags: [monorepo]
+    formerIds: [shop-code]
+systems:
+  - id: shop
+    name: Shop
+    purpose: Sells goods online.
+    description: The online shop.
+    domainId: sales
+    repositoryIds: [shop-repo]
+    aliases: [Webshop]
+    sourceIds: [shop-head]
+    links: [{ label: Runbook, url: 'https://wiki.example.com/shop' }]
+    tags: [tier-1]
+    formerIds: [store]
+components:
+  - id: orders-api
+    name: Orders API
+    kind: service
+    purpose: Takes orders.
+    description: Takes and tracks orders.
+    responsibilities: [Take orders, Track orders]
+    technology:
+      language: Kotlin
+      runtime: JVM 21
+      framework: Spring Boot
+      version: '21'
+    domainId: checkout-domain
+    systemId: shop
+    repositoryIds: [shop-repo]
+    aliases: [Orders]
+    codenames: [Falcon]
+    infrastructureIds: [orders-api-deployment]
+    coverage: covered
+    coverageNote: Its code was read.
+    lifecycle: active
+    exceptEnvironmentIds: [staging]
+    sourceIds: [shop-head]
+    documentation:
+      - { documentId: orders-openapi, operationId: placeOrder, label: Place an order }
+      - { documentId: orders-openapi, method: get, path: '/orders/{id}' }
+      - { documentId: orders-asyncapi, channel: orders, message: orderPlaced }
+      - { documentId: orders-openapi, pointer: /components/schemas/Order }
+    links: [{ label: Dashboard, url: 'https://grafana.example.com/orders' }]
+    tags: [java]
+    formerIds: [order-service]
+  - id: orders-core
+    name: Orders core
+    kind: library
+    systemId: shop
+    parentId: orders-api
+    peripheral: true
+    coverage: partial
+    environmentIds: [production]
+  - id: checkout
+    name: Checkout
+    kind: web-client
+    systemId: shop
+    coverageNote: Seen in the access log only.
+  - id: orders-db
+    name: Orders database
+    kind: data-store
+    systemId: shop
+    technology: { product: PostgreSQL, version: '16' }
+  - id: broker
+    name: Broker
+    kind: broker
+    lifecycle: deprecated
+deploymentResources:
+  - id: cluster
+    name: Production cluster
+    kind: cluster
+    provider: aws
+    environmentId: production
+    description: The production Kubernetes cluster.
+    infrastructureIds: [eks-production]
+    tags: [eks]
+    formerIds: [k8s]
+  - id: orders-namespace
+    name: orders
+    kind: namespace
+    parentId: cluster
+deployments:
+  - id: orders-api-production
+    componentId: orders-api
+    resourceId: orders-namespace
+    environmentId: production
+    version: 3.4.1
+    description: Three replicas.
+logSources:
+  - id: orders-logs
+    system: elasticsearch
+    kind: application
+    field: service.name
+    writers: [{ componentId: orders-api, value: orders-api }, { componentId: orders-core, value: orders-core }]
+    names:
+      - name: logs-orders-production
+        environmentIds: [production]
+        url: 'https://kibana.example.com/app/discover#/orders'
+      - { name: logs-orders, exceptEnvironmentIds: [production] }
+    description: The logs of the orders API.
+    links: [{ label: Saved search, url: 'https://kibana.example.com/app/discover' }]
+    formerIds: [order-logs]
+interactions:
+  - id: checkout-places-order
+    sourceId: checkout
+    targetId: orders-api
+    name: Place order
+    description: The checkout places an order.
+    protocol: http
+    pattern: request-response
+    direction: source-to-target
+    targets: [{ documentId: orders-openapi, operationId: placeOrder }]
+    environmentIds: [production]
+    tags: [public]
+    formerIds: [order-call]
+  - id: orders-api-writes-orders
+    sourceId: orders-api
+    targetId: orders-db
+    protocol: sql
+    pattern: request-response
+    direction: bidirectional
+    dataAccess:
+      - { entityId: orders, mode: read-write, description: Keeps orders. }
+      - { entityId: order-lines, mode: write }
+  - id: orders-api-publishes
+    sourceId: orders-api
+    targetId: broker
+    protocol: kafka
+    pattern: publish-subscribe
+    exceptEnvironmentIds: [staging]
+  - id: broker-delivers
+    sourceId: broker
+    targetId: checkout
+    protocol: unknown
+    pattern: unknown
+    direction: unknown
+    correlatesWith: orders-api-publishes
+relationships:
+  - id: checkout-depends-on-orders
+    kind: depends-on
+    sourceId: checkout
+    targetId: orders-api
+    description: Cannot sell without it.
+    formerIds: [checkout-needs-orders]
+flows:
+  - id: place-order
+    name: Place an order
+    description: From cart to order.
+    trigger: A customer presses Buy.
+    exceptEnvironmentIds: [staging]
+    steps:
+      - id: send
+        type: interaction
+        interactionId: checkout-places-order
+        leg: request
+        description: The checkout sends the order.
+        asyncBoundary: false
+        retry: { maxAttempts: 3, backoff: exponential, description: On timeouts. }
+        onFailure:
+          description: The order is not taken.
+          steps: [{ id: give-up, type: end, outcome: failure }]
+      - id: check
+        type: action
+        componentId: orders-api
+        description: Checks the order.
+        environmentIds: [production]
+        asyncBoundary: true
+        retry: { maxAttempts: 2 }
+        onFailure: { steps: [{ id: reject, type: end, outcome: cancelled }] }
+      - id: decide
+        type: choice
+        description: Is it in stock?
+        branches:
+          - condition: in stock
+            steps: [{ id: store, type: action, componentId: orders-api, description: Stores it. }]
+          - condition: out of stock
+            steps: [{ id: wait-stock, type: wait, description: Waits for stock. }]
+      - id: notify
+        type: parallel
+        description: Tells everyone.
+        branches:
+          - name: publish
+            steps: [{ id: publish, type: interaction, interactionId: orders-api-publishes }]
+          - name: deliver
+            steps:
+              - id: deliver
+                type: interaction
+                interactionId: broker-delivers
+                leg: response
+      - id: wait-payment
+        type: wait
+        description: Waits for the payment.
+        timeout: PT15M
+        onFailure: { steps: [{ id: expire, type: end, outcome: cancelled }] }
+      - id: pay
+        type: subflow
+        flowId: pay-order
+        description: Takes the payment.
+      - id: done
+        type: end
+        outcome: success
+        description: The order is placed.
+    phases:
+      - { id: ordering, name: Ordering, description: The customer orders., startStepId: send }
+      - { id: paying, name: Paying, startStepId: wait-payment }
+    tags: [revenue]
+    formerIds: [order-flow]
+  - id: pay-order
+    name: Pay an order
+    steps: [{ id: charge, type: action, componentId: orders-api, description: Charges the card. }]
+documents:
+  - id: orders-openapi
+    name: Orders API
+    format: openapi
+    formatVersion: 3.1.0
+    documentVersion: 3.4.1
+    mediaType: application/yaml
+    content: |
+      openapi: 3.1.0
+      info: { title: Orders, version: 3.4.1 }
+      paths: {}
+    sourceId: shop-head
+    description: The REST contract.
+    formerIds: [orders-contract]
+  - id: orders-asyncapi
+    name: Orders events
+    format: asyncapi
+    content: '{}'
+dataStores:
+  - id: orders-store
+    componentId: orders-db
+    engine: PostgreSQL
+    engineVersion: '16.4'
+    description: The orders database.
+    formerIds: [orders-pg]
+    entities:
+      - id: orders
+        name: orders
+        kind: table
+        namespace: public
+        description: One row per order.
+        formerIds: [purchases]
+      - { id: order-lines, name: order_lines, kind: table }
+      - { id: open-orders, name: open_orders, kind: view }
+    snapshots:
+      - id: orders-migrations
+        origin: migrations
+        sourceId: shop-head
+        description: As the migrations leave it.
+        structures:
+          - entityId: orders
+            fields:
+              - { name: id, type: bigint, nullable: false, basis: declared }
+              - { name: number, type: varchar(20), description: Shown to customers. }
+              - { name: status, type: varchar(10), default: "'new'" }
+              - { name: note, type: text, nullable: true, default: '' }
+              - { name: created_at, type: timestamptz, default: now(), basis: inferred }
+            keys:
+              - { kind: primary, name: orders_pkey, fields: [id] }
+              - { kind: unique, name: orders_number_key, fields: [number], description: One number each. }
+            indexes:
+              - { name: orders_status_idx, fields: [status, created_at], unique: false, method: btree, description: For the open orders. }
+          - entityId: order-lines
+            fields:
+              - { name: order_id, type: bigint }
+              - { name: position, type: int }
+              - { name: parent_order, type: bigint }
+            keys:
+              - { kind: foreign, name: order_lines_order_fk, fields: [order_id], references: { entityId: orders, fields: [id] }, description: Lines belong to an order. }
+              - { kind: primary, fields: [order_id, position] }
+            relations:
+              - name: replaces
+                fields: [parent_order]
+                references: { entityId: orders, fields: [id] }
+                cardinality: many-to-one
+                basis: inferred
+                description: A line can replace an order.
+      - id: orders-production
+        origin: export
+        environmentId: production
+        capturedAt: '2026-10-05T02:00:00Z'
+        structures: [{ entityId: open-orders }]
+      - { id: orders-docs, origin: documentation, structures: [{ entityId: orders }] }
+      - { id: orders-guess, origin: inferred, structures: [{ entityId: orders }] }
+sources:
+  - id: shop-head
+    kind: repository
+    repositoryId: shop-repo
+    commit: 3f2a9c1
+    path: services/orders
+    capturedAt: 2026-10-05
+    description: The main branch.
+  - id: orders-spec
+    kind: document
+    documentId: orders-openapi
+    version: 3.4.1
+    url: https://docs.example.com/orders
+  - { id: interview, kind: other, description: A talk with the team. }
