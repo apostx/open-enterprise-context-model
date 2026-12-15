@@ -73,10 +73,10 @@ A citation without a source says how a claim is known when the source is not rec
 
 How well an entity is known, as the tool that assembled the model judges it:
 
-| Member  | Type     | Description                                                                                                                                                                                                     |
-| ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `level` | string   | REQUIRED. `covered`: its own code or configuration was analysed; `partial`: it is known from indirect sources, such as its callers, contracts or documents; `uncovered`: it is known to exist, and little else. |
-| `note`  | Markdown | What the coverage rests on, or what is missing, such as the host name a dependency was seen under.                                                                                                              |
+| Member  | Type     | Description                                                                                                                                                                                           |
+| ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `level` | string   | `covered`: its own code or configuration was analysed; `partial`: it is known from indirect sources, such as its callers, contracts or documents; `uncovered`: it is known to exist, and little else. |
+| `note`  | Markdown | What the coverage rests on, or what is missing, such as the host name a dependency was seen under.                                                                                                    |
 
 ### Alternatives
 

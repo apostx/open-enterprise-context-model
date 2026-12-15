@@ -165,7 +165,6 @@
     "coverage": {
       "description": "How well the entity is known.",
       "type": "object",
-      "required": ["level"],
       "properties": {
         "level": {
           "description": "covered: its own code or configuration was analysed; partial: it is known from indirect sources, such as its callers, contracts or documents; uncovered: it is known to exist, and little else.",

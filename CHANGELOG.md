@@ -17,7 +17,8 @@ All notable changes to the specification, the schemas and the reference tooling.
   and its `parent`.
 - Repositories need no `url`.
 - Tables have `uniqueKeys`; relations say whether the database `enforced` them, which DBML writes as
-  inactive references; data stores give their `engineVersion`.
+  inactive references; relations can be `one-to-many`; data stores give their `engineVersion`.
+- `dataFlow` of an interaction is left out when it is not known, rather than meaning `to-target`.
 - Citations can give a basis without a source; entities can say how well they are known, in
   `coverage`; sources give the `version` of what was read and the `document` they are.
 

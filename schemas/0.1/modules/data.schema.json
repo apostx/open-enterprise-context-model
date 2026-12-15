@@ -625,8 +625,8 @@
           "$ref": "#/$defs/columnNames"
         },
         "cardinality": {
-          "description": "How many rows of each table relate: many-to-one (the default), one-to-one or many-to-many.",
-          "enum": ["many-to-one", "one-to-one", "many-to-many"]
+          "description": "How many rows of each table relate: many-to-one (the default), one-to-many, one-to-one or many-to-many.",
+          "enum": ["many-to-one", "one-to-many", "one-to-one", "many-to-many"]
         },
         "optional": {
           "description": "Which end may have no row: target (a row of this table may have no row of the other table), source (a row of the other table may have no rows of this table), or both.",

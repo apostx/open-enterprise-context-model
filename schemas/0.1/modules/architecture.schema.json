@@ -233,7 +233,7 @@
           ]
         },
         "dataFlow": {
-          "description": "Which way data flows: to-target (the default), to-source, such as a read, or both.",
+          "description": "Which way data flows: to-target, to-source, such as a read, or both; left out when it is not known.",
           "enum": ["to-target", "to-source", "both"]
         },
         "uses": {
