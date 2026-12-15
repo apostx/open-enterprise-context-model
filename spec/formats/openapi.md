@@ -140,7 +140,9 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 | `securitySchemes`                                                         | The security schemes that the document's requirements use, by key: the local identifier, or the namespace and the local identifier, such as `admin.key`, where two have the same local identifier. |
 | `responses`, `parameters`                                                 | The parameters, and the responses with content or headers, that two or more operations of the document have alike: see [Shared parameters and responses](#shared-parameters-and-responses).        |
 | `examples`, `requestBodies`, `headers`, `links`, `callbacks`, `pathItems` | Written in place, where the model has them; `add` of the block, at `/components`, for more.                                                                                                        |
-| Reference Object (`$ref`, `summary`, `description`)                       | Of shared parameters and responses, and of the types in `components/schemas`. `summary` and `description` are not written: a shared object is the same for each operation that refers to it.       |
+| Reference Object `$ref`                                                   | Of shared parameters and responses, and of the types in `components/schemas`.                                                                                                                      |
+| Reference Object `description`                                            | The description of a shared parameter or response where it differs from the shared one: see [Shared parameters and responses](#shared-parameters-and-responses).                                   |
+| Reference Object `summary`                                                | Another way of writing: it overrides the summary of an example or a path item, which the exporter writes in place with its own summary.                                                            |
 
 ### Security Scheme and Security Requirement
 
@@ -228,10 +230,14 @@ first response that carries its error, or that carries the output when it has no
 
 A parameter that two or more operations of the document have alike, and a response with content or
 headers that they have alike, are written once, in `components/parameters` and
-`components/responses`, and the operations refer to them. A shared parameter has the key of its
-name on the wire, such as `page`, or of its name and location, such as `id.path`, where another
-shared parameter has that name; a response, the names of its outcomes, such as `not-found`, or
-else its status. Keys are numbered where they would be the same, in the order of the paths, then
+`components/responses`, and the operations refer to them. Their descriptions may differ: the
+shared object has the description that most of them have, or none when one of them has none, and a
+reference whose object has another description gives it beside `$ref`, as OpenAPI lets a Reference
+Object override the description of what it refers to. A shared parameter has the key of its name
+on the wire, such as `page`, or of its name and location, such as `id.path`, where another shared
+parameter has that name; a response, the names of its outcomes, such as `not-found`, or else its
+status. A response shared by objects of other outcomes or statuses has the key of its schema, such
+as `Order`, when all its content has that one. Keys are numbered where they would be the same, in the order of the paths, then
 the webhooks, each operation before its callbacks.
 
 ### Diagnostics
