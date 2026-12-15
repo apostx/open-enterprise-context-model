@@ -5,7 +5,7 @@ they show, their layout and the order they reveal it in, and styles of what they
 ([ADR 0010](../../docs/adr/0010-optional-presentation.md)). A model without views and styles is as
 complete as one with them: exporters generate the views and styles a format needs when the model
 has none. It covers the views and styles of [Structurizr](https://docs.structurizr.com/dsl/language)
-and the colours of DBML.
+and the header colours of DBML tables.
 
 Presentation never carries knowledge. A fact shown only in a view, such as a red that means
 "deprecated", belongs in the model as a member, a tag or a lifecycle.

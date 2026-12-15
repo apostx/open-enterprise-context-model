@@ -81,7 +81,8 @@ has a place in the model; architecture files (`diagram_type: arch`) do not yet.
 
 ## Format block
 
-DBML needs no format block: every construct above has a shared concept or is presentation.
+DBML needs no format block: every construct above has a shared concept, or is presentation that
+the [views module](../modules/views.md) does not hold.
 
 ## Export
 

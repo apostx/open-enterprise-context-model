@@ -28,7 +28,7 @@ Each format gets a page with:
 
 1. the versions it covers and the official validator or parser used by the tests;
 2. the **coverage matrix**: one row per construct of the format, naming the shared concept or the
-   format block member that holds it, or marking it as presentation;
+   format block member that holds it, or marking it as presentation that the model does not hold;
 3. the schema of its **format block**, if the format needs one;
 4. how the exporter maps the model, including what it generates (such as default views) and what it
    reports when required data is missing.

@@ -188,7 +188,9 @@ language, an AI integration or a viewer.
 - **Superset and export only.** "Full coverage" and "lossless export" were made precise: the model
   can express every construct of a supported format, and export writes everything the target can
   express. Round trips through a format are not a goal.
-- **Presentation left the model.** Views, styles and layouts are derived by exporters and viewers.
+- **Presentation is optional.** The first draft left views, styles and layouts to exporters and
+  viewers; the model may now hold them ([ADR 0010](adr/0010-optional-presentation.md)), and
+  exporters generate their own only when it has none.
 - **Added:** identifier namespaces, the rule that each entity is defined in exactly one place,
   validation of the resolved model and of fragments on their own, and coverage matrices as the
   condition of official format support.

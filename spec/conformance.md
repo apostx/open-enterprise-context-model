@@ -32,7 +32,7 @@ A model conforms to this specification when, after its includes are resolved:
 A format is officially supported, for a version of it, when:
 
 1. its page has a **coverage matrix**: every construct of the format, mapped to the shared concept
-   or format block that holds it, or marked as presentation;
+   or format block that holds it, or marked as presentation that the model does not hold;
 2. its **format block**, if any, has a schema;
 3. **export tests** exercise every row of the matrix, compare the output with expected files, and
    check it with the format's official validator or parser where one exists;

@@ -260,8 +260,8 @@ format identifiers to format blocks: data that only that export format needs, su
 annotations of a catalog. Each [format](formats/README.md) defines its identifier and the schema
 of its block. Keys that are not identifiers of a format of this version are errors. The blocks of
 aggregated models are merged into those of the logical model
-([Aggregated models](composition.md#aggregated-models)). Presentation data (views, styles,
-layouts, colours) is not part of the model and has no format block.
+([Aggregated models](composition.md#aggregated-models)). Presentation (views, styles, layouts,
+colours) has no format block: the optional [views module](modules/views.md) holds it.
 
 ## Extensions
 
