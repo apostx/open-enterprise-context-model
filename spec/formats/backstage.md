@@ -1,7 +1,7 @@
 # Backstage Software Catalog
 
-Identifier: `backstage`. Status: **partial**. Every construct has a place in the model, except API
-entities, which come with the contracts module, and AI resources, which are outside version 0.1.
+Identifier: `backstage`. Status: **partial**. Every construct has a place in the model, except AI
+resources, which are outside version 0.1.
 
 - **Version:** `backstage.io/v1alpha1` entities, as `@backstage/catalog-model` 1.10 defines them.
 - **Validator:** the export tests check every entity with the entity policies of
@@ -38,7 +38,7 @@ entities, which come with the contracts module, and AI resources, which are outs
 | `Resource`     | `resources`                                                                               |
 | `Group`        | `groups`                                                                                  |
 | `User`         | `people`                                                                                  |
-| `API`          | Interfaces with their contracts: the contracts module (planned).                          |
+| `API`          | `interfaces`, with the definitions that the contract exporters write.                     |
 | `Location`     | Not model data: it tells a catalog where to read catalog files, such as the exported one. |
 | `AiResource`   | Skills, rules and plugins of AI coding tools: outside version 0.1.                        |
 
@@ -60,16 +60,17 @@ entities, which come with the contracts module, and AI resources, which are outs
 
 ### Component
 
-| Backstage                           | Model                                                                                                                                                             |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `spec.type`                         | `kind`                                                                                                                                                            |
-| `spec.lifecycle`                    | `lifecycle`; `active`, also when left out, becomes `production`. Other values are written as they are.                                                            |
-| `spec.owner`                        | `owner`, else the owner of the nearest parent component or of the system.                                                                                         |
-| `spec.system`                       | `system`, else the system of the nearest parent component.                                                                                                        |
-| `spec.subcomponentOf`               | `parent`                                                                                                                                                          |
-| `spec.providesApis`, `consumesApis` | Interfaces with their contracts: the contracts module (planned).                                                                                                  |
-| `spec.dependsOn`                    | The targets of the component's interactions (the provider of a target interface; never actors), the resources of its deployments, and `depends-on` relationships. |
-| `spec.dependencyOf`                 | The same links, seen from their target; Backstage adds the inverse relation itself.                                                                               |
+| Backstage             | Model                                                                                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spec.type`           | `kind`                                                                                                                                                                  |
+| `spec.lifecycle`      | `lifecycle`; `active`, also when left out, becomes `production`. Other values are written as they are.                                                                  |
+| `spec.owner`          | `owner`, else the owner of the nearest parent component or of the system.                                                                                               |
+| `spec.system`         | `system`, else the system of the nearest parent component.                                                                                                              |
+| `spec.subcomponentOf` | `parent`                                                                                                                                                                |
+| `spec.providesApis`   | The interfaces that the component provides.                                                                                                                             |
+| `spec.consumesApis`   | The interfaces that the component's interactions target, and those whose operations the interactions use, or whose operations carry the messages and channels they use. |
+| `spec.dependsOn`      | The targets of the component's interactions (the provider of a target interface; never actors), the resources of its deployments, and `depends-on` relationships.       |
+| `spec.dependencyOf`   | The same links, seen from their target; Backstage adds the inverse relation itself.                                                                                     |
 
 ### Resource
 
@@ -80,6 +81,24 @@ entities, which come with the contracts module, and AI resources, which are outs
 | `spec.system`       | `system`                                                                 |
 | `spec.dependsOn`    | `parent`, the resource it runs in, and `depends-on` relationships.       |
 | `spec.dependencyOf` | The same links, seen from their target.                                  |
+
+### API
+
+| Backstage         | Model                                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `spec.type`       | `openapi`, `asyncapi`, `graphql` or `grpc`: the format of the definition.                                         |
+| `spec.lifecycle`  | `lifecycle`, as for components.                                                                                   |
+| `spec.owner`      | `owner`, else the owner of the provider.                                                                          |
+| `spec.system`     | The system of the provider: the provider itself, or the system of a provider component.                           |
+| `spec.definition` | The definition, as text: what the contract exporters write for the interface, else a document of `documentation`. |
+
+The definition of an interface is the document that the [OpenAPI](openapi.md), the
+[AsyncAPI](asyncapi.md) or the [GraphQL](graphql.md) exporter writes for it, or the file that the
+[Protocol Buffers](protobuf.md) exporter writes its service in, in that order; `apiType` of the
+interface's block chooses one when there are several. An interface for which they write nothing
+takes the content of the first [document](../modules/documents.md) in its `documentation` whose
+`format` is openapi, asyncapi, graphql, protobuf or grpc. Check a definition with its own format:
+the Backstage export does not repeat the diagnostics of the other exporters.
 
 ### Group
 
@@ -103,10 +122,11 @@ entities, which come with the contracts module, and AI resources, which are outs
 Schema: [`formats/backstage.schema.json`](../../schemas/0.1/formats/backstage.schema.json). An
 entity's block:
 
-| Member        | Type | Description                                                                                                                                                             |
-| ------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `labels`      | map  | Labels of the catalog entity. Keys are names of at most 63 letters, digits, `-`, `_` and `.`, optionally after a DNS subdomain and `/`; values are such names or empty. |
-| `annotations` | map  | Annotations of the catalog entity, such as `backstage.io/techdocs-ref`, with keys like labels. They are added to the ones the exporter writes, and win over them.       |
+| Member        | Type   | Description                                                                                                                                                             |
+| ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `labels`      | map    | Labels of the catalog entity. Keys are names of at most 63 letters, digits, `-`, `_` and `.`, optionally after a DNS subdomain and `/`; values are such names or empty. |
+| `annotations` | map    | Annotations of the catalog entity, such as `backstage.io/techdocs-ref`, with keys like labels. They are added to the ones the exporter writes, and win over them.       |
+| `apiType`     | string | Interfaces: the definition the API holds, when there are several: `openapi`, `asyncapi`, `graphql` or `grpc`.                                                           |
 
 A link's block has one member, `icon`: the key of the icon that Backstage shows with the link,
 such as `dashboard`.
@@ -140,14 +160,18 @@ The exporter reports:
 - `export-invalid-name` when two namespaces become the same Backstage namespace, or a namespace
   becomes `default`;
 - `export-left-out` for a tag without characters that Backstage allows, and a label or annotation
-  whose key or value Backstage does not allow, such as one longer than it allows.
+  whose key or value Backstage does not allow, such as one longer than it allows; for an interface
+  without a definition, which is left out; and for the definitions of an interface other than the
+  one written, when `apiType` does not choose;
+- `export-ignored-member` for an `apiType` that the interface has no definition of.
 
 ### Not in the catalog
 
-Backstage has no place for the following, so the exporter leaves them out: actors, interfaces, the
-style, protocol and technologies of interactions, environments, the versions, instances, endpoints
-and health checks of deployments, log sources, data snapshots, glossaries, topics, terms, documents,
+Backstage has no place for the following, so the exporter leaves them out: actors, the style,
+protocol and technologies of interactions, environments, the versions, instances, endpoints and
+health checks of deployments, log sources, data snapshots, glossaries, topics, terms, documents,
 repositories other than as the source location of components, `aliases`, `properties`,
 `technologies` and `external`. The exporter does not write data stores and tables yet, nor the
-`reads` and `writes` relationships of the data module, nor the entities of the
-[contracts module](../modules/contracts.md).
+`reads` and `writes` relationships of the data module. The entities of the
+[contracts module](../modules/contracts.md) are in the definitions of APIs, and the `protocol` and
+`version` of interfaces where the definitions have them.

@@ -5,6 +5,10 @@
   "description": "Data of an entity that only the Backstage catalog needs.",
   "type": "object",
   "properties": {
+    "apiType": {
+      "description": "Interfaces: the definition the API entity holds, when the contract exporters write several for the interface.",
+      "enum": ["openapi", "asyncapi", "graphql", "grpc"]
+    },
     "annotations": {
       "description": "Annotations of the catalog entity, such as backstage.io/techdocs-ref. They are added to the ones the exporter writes, and win over them.",
       "type": "object",

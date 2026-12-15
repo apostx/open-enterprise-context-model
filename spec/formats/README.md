@@ -5,7 +5,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 
 | Format                            | Identifier    | Knowledge exported                                           | Status                                            |
 | --------------------------------- | ------------- | ------------------------------------------------------------ | ------------------------------------------------- |
-| [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no APIs before the contracts module      |
+| [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources                          |
 | [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no flows before the flows module         |
 | [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no dynamic views before the flows module |
 | [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files                    |
