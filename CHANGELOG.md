@@ -16,7 +16,8 @@ The first draft of the specification, with its schemas and reference tooling.
 - [Composition](spec/composition.md): `$include` and `$includeText` on any node, aggregated models
   with one owner for each entity, pinned remote content with a lock file, safe resolution
   (allowed directories, same-origin redirects, size and time limits) and the normalized form, which
-  keeps what nested models say about themselves.
+  keeps what nested models say about themselves; the index of a model, through which tools read
+  some entities without resolving the whole model.
 - [Conformance](spec/conformance.md): conforming models and tools, format support and the
   diagnostic codes.
 - [Modules](spec/modules/README.md): business, architecture, deployment, operations, source, data
@@ -34,7 +35,7 @@ The first draft of the specification, with its schemas and reference tooling.
   with its [coverage matrix](spec/formats/README.md). AsyncAPI writes the payloads of Avro messages
   as Avro schemas, and OpenAPI writes the parameters and responses that operations share once, in
   components.
-- `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export` and
-  `reliability`.
+- `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
+  `reliability`, `index` and `get`.
 
 [0.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v0.1.0

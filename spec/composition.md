@@ -147,6 +147,44 @@ Besides the limits of [Safe resolution](#safe-resolution), the number of nodes o
 model is counted with repetitions: including the same content many times otherwise lets a small
 set of documents expand without bound.
 
+## Index
+
+A large model can be read in part through its **index**: a JSON document, `oecm.index.json` next
+to the root document by default, that says where each entity is written. A tool that needs a few
+entities, and perhaps those they refer to, reads only the documents that hold them, and gets them
+as the [normalized form](#normalized-form) has them. Schema:
+[`index.schema.json`](../schemas/0.1/index.schema.json).
+
+| Member         | Type                 | Description                                                                          |
+| -------------- | -------------------- | ------------------------------------------------------------------------------------ |
+| `indexVersion` | integer              | REQUIRED. `1`.                                                                       |
+| `model`        | URI reference        | REQUIRED. The root document.                                                         |
+| `documents`    | map of URI reference | REQUIRED. The SHA-256 integrity of every document of the model, as in the lock file. |
+| `entities`     | map of index entries | REQUIRED. The entities, by qualified identifier, in document order.                  |
+
+URI references are relative to the index for local documents. An index entry:
+
+| Member       | Type                | Description                                                                                                                                        |
+| ------------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`       | string              | REQUIRED. The entity type, such as `component`.                                                                                                    |
+| `collection` | string              | REQUIRED. The collection, such as `components`.                                                                                                    |
+| `at`         | URI reference       | REQUIRED. The node of the entity, with a JSON Pointer as its fragment, such as `orders/oecm.yaml#/components/orders-api`.                          |
+| `references` | map of JSON Pointer | The references of the entity in qualified form, by JSON Pointer from the entity, such as `/owner`.                                                 |
+| `set`        | map of member       | Members that the normalized form gives otherwise than the document, by the pointer of the member: the inherited `language`, qualified `formerIds`. |
+
+To read an entity, a tool resolves `at` as an [include](#includes) of that URI, with the same
+[safe resolution](#safe-resolution), writes its references in qualified form and sets the members
+of `set`. A tool reading through an index:
+
+- MUST report an identifier that the index does not have (`index-unknown-entity`);
+- MUST report a document that it reads whose integrity differs from the index's, or that the index
+  does not list (`index-stale`): the model changed since the index was made;
+- MUST refuse an index that is not one of this version (`index-invalid`).
+
+The CLI writes the index with `oecm index`, and reads entities with
+`oecm get oecm.index.json <id>... [--depth <n>]`, which writes them by collection, as in the
+normalized form, with those they refer to up to `n` steps away.
+
 ## Normalized form
 
 The normalized form is the layout-independent JSON form of a resolved model:
