@@ -21,8 +21,8 @@ verified.
 
 Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
 alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former identifiers,
-the identifier, revision and generator of the model and the
-[snapshots](../modules/data.md#snapshots) of data stores are in no format.
+and the identifier, revision and generator of the model are in no format. The
+[snapshots](../modules/data.md#snapshots) of data stores are in [DBML](dbml.md), a file each.
 
 ## Page of a format
 

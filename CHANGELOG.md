@@ -23,6 +23,9 @@ All notable changes to the specification, the schemas and the reference tooling.
   `coverage`; sources give the `version` of what was read and the `document` they are.
 - Local identifiers can have up to 100 characters; Backstage reports those longer than its names.
 - Dates and times can be a date alone, or leave out the seconds.
+- DBML writes a file for each data snapshot, with the structure it gives.
+- Structurizr writes a component outside any system as a software system, with the components
+  inside it as its containers.
 
 ## [0.1.0] - 2026-12-15
 
