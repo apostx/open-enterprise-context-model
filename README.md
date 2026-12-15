@@ -75,11 +75,13 @@ npm run oecm -- export path/to/oecm.yaml --format skos               # print glo
 npm run oecm -- reliability path/to/oecm.yaml # how far entities can be relied on, and contradictions
 npm run oecm -- index path/to/oecm.yaml -o path/to/oecm.index.json # where each entity is written
 npm run oecm -- get path/to/oecm.index.json orders/orders-api --depth 1 # read some entities alone
+npm run oecm -- get path/to/oecm.index.json orders/orders-api --select /description # a part of one
 ```
 
 `oecm validate --partial` checks a team's model on its own, reporting references to entities that
 other models define as warnings. Includes read local files only inside the model's directory, or
-the directories that `--root` names, and remote content only when it is pinned. An export writes
+the directories that `--root` names, and remote content only when it is pinned, and only from the
+hosts that `--allow-host` names when it is given. An export writes
 what the format can hold, and warns about what it writes another way or leaves out; with
 `--strict`, as in CI, it then writes nothing.
 [`examples/platform`](examples/platform/README.md) shows a model split over several documents.

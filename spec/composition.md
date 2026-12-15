@@ -60,6 +60,10 @@ Models come from many hands, so resolving one MUST NOT read or fetch more than t
   links are followed. A local file elsewhere is an error (`include-not-allowed`).
 - **Remote content stays remote.** A document read from an `https:` URI MUST NOT include local
   files (`include-not-allowed`); it may include other pinned remote content.
+- **Allowed hosts.** A tool lets the user name the hosts that remote content may come from, such as
+  `schemas.example.com`, or `*.example.com` for its subdomains (`oecm --allow-host`). Content from
+  another host is then an error (`include-not-allowed`), even when the lock file pins it. Without
+  such a list, any host whose content is pinned is allowed.
 - **Redirects.** A tool follows a redirect only to an `https:` URI of the same origin (scheme, host
   and port), and at most a few times, five by default; another redirect is an error
   (`include-not-allowed`). The lock file pins the URI that was asked for.
@@ -174,16 +178,29 @@ URI references are relative to the index for local documents. An index entry:
 
 To read an entity, a tool resolves `at` as an [include](#includes) of that URI, with the same
 [safe resolution](#safe-resolution), writes its references in qualified form and sets the members
-of `set`. A tool reading through an index:
+of `set`. To read a **part** of an entity, such as its `description`, a tool resolves `at` with the
+JSON Pointer of the part appended to its fragment: it reads only the documents on the way to the
+part and those the part includes. The part's references are written in qualified form, and a part
+under a member of `set` comes from `set`. A part that an entity does not have is left out.
 
+An index is untrusted input, like a model. A tool reading through an index:
+
+- MUST refuse an index that is not one of this version or does not follow its schema, whose `model`,
+  `documents` or `at` are absolute paths or URIs other than `https:`, or whose `at` has no JSON
+  Pointer as its fragment (`index-invalid`);
+- MUST read only inside the allowed directories, by default the directory of the index, and refuse
+  an index whose `model` is outside them (`index-invalid`); a document outside them is refused as
+  for includes (`include-not-allowed`);
+- MUST write the qualified references of an entry only into members that the entity has;
 - MUST report an identifier that the index does not have (`index-unknown-entity`);
 - MUST report a document that it reads whose integrity differs from the index's, or that the index
-  does not list (`index-stale`): the model changed since the index was made;
-- MUST refuse an index that is not one of this version (`index-invalid`).
+  does not list (`index-stale`): the model changed since the index was made.
 
 The CLI writes the index with `oecm index`, and reads entities with
-`oecm get oecm.index.json <id>... [--depth <n>]`, which writes them by collection, as in the
-normalized form, with those they refer to up to `n` steps away.
+`oecm get oecm.index.json <id>... [--depth <n>] [--select <pointer>]...`. It writes them by
+collection, as in the normalized form, with those they refer to up to `n` steps away. With
+`--select`, it writes only the selected parts of each entity, by JSON Pointer, and follows only the
+references in them.
 
 ## Normalized form
 

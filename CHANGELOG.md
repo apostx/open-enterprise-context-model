@@ -15,9 +15,10 @@ The first draft of the specification, with its schemas and reference tooling.
   inherited language; presence in environments; format blocks and extensions.
 - [Composition](spec/composition.md): `$include` and `$includeText` on any node, aggregated models
   with one owner for each entity, pinned remote content with a lock file, safe resolution
-  (allowed directories, same-origin redirects, size and time limits) and the normalized form, which
-  keeps what nested models say about themselves; the index of a model, through which tools read
-  some entities without resolving the whole model.
+  (allowed directories and hosts, same-origin redirects, size and time limits) and the normalized
+  form, which keeps what nested models say about themselves; the index of a model, through which
+  tools read some entities, or parts of them, without resolving the whole model, and which is
+  checked against its schema and kept to its own directory.
 - [Conformance](spec/conformance.md): conforming models and tools, format support and the
   diagnostic codes.
 - [Modules](spec/modules/README.md): business, architecture, deployment, operations, source, data
@@ -37,6 +38,6 @@ The first draft of the specification, with its schemas and reference tooling.
   components. A test checks that the expected files have every row of the matrices that the
   exporters write.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
-  `reliability`, `index` and `get`.
+  `reliability`, `index` and `get` (with `--select` for parts of entities).
 
 [0.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v0.1.0

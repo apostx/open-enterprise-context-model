@@ -60,7 +60,7 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `include-not-allowed`        | error    | The reference reaches a local file outside the allowed directories, a local file from remote content, or a redirect to another origin.              |
 | `include-too-large`          | error    | A document is larger than the tool's size limit.                                                                                                    |
 | `model-too-large`            | error    | The documents of the model together, or the resolved model, exceed the tool's size limit.                                                           |
-| `index-invalid`              | error    | An index is not JSON, or not an index of this version.                                                                                              |
+| `index-invalid`              | error    | An index is not JSON, not an index of this version, breaks its schema, or points outside the allowed directories.                                   |
 | `index-unknown-entity`       | error    | An entity is asked for that the index does not have.                                                                                                |
 | `index-stale`                | error    | A document read through an index differs from the one the index was made of, or is not in it.                                                       |
 | `missing-version`            | error    | The root model has no `oecm` member.                                                                                                                |
