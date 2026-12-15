@@ -115,3 +115,40 @@ interaction does not answer itself (`invalid-value`).
 
 The [relationship types](data.md#reading-and-writing-data) `reads` and `writes` say the same of a
 system or component as a whole; data accesses say it of one interaction.
+
+## Example
+
+```yaml
+oecm: '0.1'
+actors:
+  customer: { name: Customer, kind: person, external: true }
+systems:
+  shop: { name: Example shop, summary: Where customers buy., domain: commerce, owner: web-team }
+  payment-provider: { name: Payment provider, external: true }
+components:
+  storefront: { name: Storefront, kind: website, system: shop, technologies: [React] }
+  orders-api:
+    name: Orders API
+    kind: service
+    system: shop
+    responsibilities: [Takes orders, Tracks their state]
+    technologies: [TypeScript, Node.js]
+  order-validation: { name: Order validation, kind: module, parent: orders-api }
+interfaces:
+  orders-http: { name: Orders HTTP API, provider: orders-api, protocol: https, version: v1 }
+interactions:
+  customer-uses-storefront: { summary: Browses and orders, source: customer, target: storefront }
+  storefront-places-orders:
+    summary: Places orders
+    source: storefront
+    target: orders-http
+    style: synchronous
+    protocol: https
+    pattern: request-response
+  orders-charge-payments:
+    summary: Charges payments
+    source: orders-api
+    target: payment-provider
+    style: synchronous
+    protocol: https
+```

@@ -25,3 +25,20 @@ A code location is an object that names a place in a repository; components use 
 | `repository` | reference | REQUIRED. The repository. (`repository`)                                         |
 | `path`       | string    | The directory or file within the repository; the whole repository when left out. |
 | `revision`   | string    | A branch, tag or commit; the default branch when left out.                       |
+
+## Example
+
+```yaml
+oecm: '0.1'
+repositories:
+  orders-repo:
+    name: orders
+    url: https://git.example.com/shop/orders
+    kind: git
+    defaultBranch: main
+components:
+  orders-api:
+    name: Orders API
+    kind: service
+    source: { repository: orders-repo, path: services/api, revision: main }
+```

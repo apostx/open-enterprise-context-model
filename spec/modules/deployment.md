@@ -75,3 +75,29 @@ the value used when no other is chosen, `enum`, the values it may take, and a `d
 | `url`      | URI     | REQUIRED. The URL that is checked.      |
 | `interval` | integer | Seconds between checks.                 |
 | `timeout`  | integer | Milliseconds after which a check fails. |
+
+## Example
+
+```yaml
+oecm: '0.1'
+environments:
+  production: { name: Production, kind: production }
+resources:
+  prod-cluster:
+    name: Production cluster
+    kind: kubernetes-cluster
+    environment: production
+    technologies: [Kubernetes]
+  orders-namespace: { name: orders, kind: namespace, parent: prod-cluster }
+deployments:
+  orders-api-production:
+    component: orders-api
+    environment: production
+    resources: [orders-namespace]
+    version: 1.4.2
+    instances: 3
+    endpoints:
+      - { url: https://api.example.com/orders, interface: orders-http }
+    healthChecks:
+      - { name: Liveness, url: https://api.example.com/orders/health, interval: 60, timeout: 1000 }
+```
