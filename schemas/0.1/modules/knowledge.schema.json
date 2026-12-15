@@ -36,7 +36,12 @@
           "$ref": "../core.schema.json#/$defs/reference",
           "x-oecm-ref": { "types": ["group", "person"] }
         },
-        "capturedAt": { "$ref": "../core.schema.json#/$defs/dateTime" }
+        "capturedAt": { "$ref": "../core.schema.json#/$defs/dateTime" },
+        "derivedFrom": {
+          "description": "The source that this one was taken from, such as a wiki page copied from a design document. Citations of both count as one source.",
+          "$ref": "../core.schema.json#/$defs/reference",
+          "x-oecm-ref": { "types": ["source"], "containment": true }
+        }
       },
       "unevaluatedProperties": false
     },

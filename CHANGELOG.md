@@ -20,7 +20,7 @@ The first draft of the specification, with its schemas and reference tooling.
   diagnostic codes.
 - [Modules](spec/modules/README.md): business, architecture, deployment, operations, source, data
   (with snapshots of data stores), contracts, knowledge (sources, citations, alternatives and
-  reliability), glossary, documents, flows and views.
+  a reliability that counts each underlying source once), glossary, documents, flows and views.
 - Normative JSON Schemas (draft 2020-12) in [`schemas/0.1`](schemas/0.1/).
 - [Decision records](docs/adr/README.md) 0001 to 0010, and the [requirements](docs/requirements.md).
 

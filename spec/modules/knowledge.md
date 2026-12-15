@@ -18,15 +18,19 @@ Collection `sources`, entity type `source`.
 
 Members: the [common members](../core.md#every-entity), and:
 
-| Member       | Type      | Description                                                                                                                   |
-| ------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `kind`       | string    | What kind of source it is. Known values: `repository`, `document`, `person`, `tool`, `observation`. Other values are allowed. |
-| `url`        | URI       | Where the source is read.                                                                                                     |
-| `repository` | reference | The repository the source is in. (`repository`)                                                                               |
-| `path`       | string    | The file or directory of the source within its repository or URL.                                                             |
-| `revision`   | string    | The commit, version or edition of the source that was read.                                                                   |
-| `author`     | reference | Who wrote or gave the source, such as a person who was asked. (`group`, `person`)                                             |
-| `capturedAt` | date-time | When the source was read, as in RFC 3339, such as `2026-05-04T10:00:00Z`.                                                     |
+| Member        | Type      | Description                                                                                                                   |
+| ------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `kind`        | string    | What kind of source it is. Known values: `repository`, `document`, `person`, `tool`, `observation`. Other values are allowed. |
+| `url`         | URI       | Where the source is read.                                                                                                     |
+| `repository`  | reference | The repository the source is in. (`repository`)                                                                               |
+| `path`        | string    | The file or directory of the source within its repository or URL.                                                             |
+| `revision`    | string    | The commit, version or edition of the source that was read.                                                                   |
+| `author`      | reference | Who wrote or gave the source, such as a person who was asked. (`group`, `person`)                                             |
+| `capturedAt`  | date-time | When the source was read, as in RFC 3339, such as `2026-05-04T10:00:00Z`.                                                     |
+| `derivedFrom` | reference | The source that this one was taken from, such as a wiki page copied from a design document. (`source`)                        |
+
+The **underlying source** of a source is the end of its `derivedFrom` chain, which MUST NOT form a
+cycle; a source without `derivedFrom` is its own.
 
 ## Knowledge about entities
 
@@ -84,8 +88,11 @@ contradictions:
    for every half-life of age, from the citation's `capturedAt`, or else its source's, to the time
    of the assessment: the model's `generatedAt`, or else the current time, unless the tool is
    given one.
-2. The citations combine as independent evidence: the reliability is `1 − ∏(1 − weight)`.
-3. Each contradiction multiplies it by the contradiction factor.
+2. The citations of one underlying source count once, with the strongest weight among them: a
+   source cited for several members, or a copy cited with its original, is still one source.
+3. The underlying sources combine as independent evidence: the reliability is
+   `1 − ∏(1 − weight)`, over the strongest weight of each.
+4. Each contradiction multiplies it by the contradiction factor.
 
 An entity without citations and without a `reliability` has none: nothing says how far it can be
 relied on. The default weights are `observed` 0.9, `declared` 0.8, `documented` 0.7, `asserted`
@@ -102,7 +109,8 @@ hold for the whole logical model:
 | `contradiction` | number                | The factor of each contradiction, from 0 to 1.                              |
 
 `oecm reliability` reports the reliability of each entity with citations, alternatives or a
-`reliability`, and the members that sources disagree on; `--at` sets the time of the assessment.
+`reliability`, the number of its citations and underlying sources, and the members that sources
+disagree on; `--at` sets the time of the assessment.
 
 ## Example
 
@@ -115,6 +123,9 @@ sources:
   prod-scan:
     kind: tool
     capturedAt: '2026-06-01T02:00:00Z'
+  onboarding-guide:
+    kind: document
+    derivedFrom: billing-wiki
 tables:
   invoice:
     store: billing-db
@@ -126,6 +137,7 @@ tables:
     citations:
       - { source: prod-scan, basis: observed }
       - { source: billing-wiki, basis: documented, about: [/columns/0] }
+      - { source: onboarding-guide, basis: documented }
     alternatives:
       - member: /columns/0/type
         value: integer
@@ -133,4 +145,6 @@ tables:
 ```
 
 The wiki says that the amount is an integer, the scan of production that it is a decimal: the
-model takes the scan's value, and the contradiction stays visible until someone deprecates it.
+model takes the scan's value, and the contradiction stays visible until someone deprecates it. The
+onboarding guide copies the wiki, so the two count as one source: the reliability of the table is
+`(1 − 0.1 × 0.3) × 0.5 = 0.485`.
