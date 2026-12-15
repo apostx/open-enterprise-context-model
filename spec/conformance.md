@@ -54,7 +54,9 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `include-unsupported-scheme` | error    | The reference uses a scheme other than `file:` or `https:`.                                                                                         |
 | `include-unpinned`           | error    | Remote content has no entry in the lock file.                                                                                                       |
 | `include-integrity-mismatch` | error    | Remote content differs from its lock entry.                                                                                                         |
-| `model-too-large`            | error    | The resolved model exceeds the tool's size limit.                                                                                                   |
+| `include-not-allowed`        | error    | The reference reaches a local file outside the allowed directories, a local file from remote content, or a redirect to another origin.              |
+| `include-too-large`          | error    | A document is larger than the tool's size limit.                                                                                                    |
+| `model-too-large`            | error    | The documents of the model together, or the resolved model, exceed the tool's size limit.                                                           |
 | `missing-version`            | error    | The root model has no `oecm` member.                                                                                                                |
 | `unsupported-version`        | error    | The tool does not support the model's version.                                                                                                      |
 | `version-mismatch`           | error    | A nested model states another version than the root model.                                                                                          |

@@ -16,7 +16,7 @@ A small model split over several documents, to show [composition](../../spec/com
 
 ```sh
 npm run oecm -- validate examples/platform/oecm.yaml
-npm run oecm -- validate --partial examples/platform/orders/oecm.yaml
+npm run oecm -- validate --partial --root examples/platform examples/platform/orders/oecm.yaml
 npm run oecm -- resolve examples/platform/oecm.yaml
 ```
 

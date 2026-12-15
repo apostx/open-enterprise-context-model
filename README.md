@@ -76,8 +76,10 @@ npm run oecm -- reliability path/to/oecm.yaml # how far entities can be relied o
 ```
 
 `oecm validate --partial` checks a team's model on its own, reporting references to entities that
-other models define as warnings. An export writes what the format can hold, and warns about what
-it writes another way or leaves out; with `--strict`, as in CI, it then writes nothing.
+other models define as warnings. Includes read local files only inside the model's directory, or
+the directories that `--root` names, and remote content only when it is pinned. An export writes
+what the format can hold, and warns about what it writes another way or leaves out; with
+`--strict`, as in CI, it then writes nothing.
 [`examples/platform`](examples/platform/README.md) shows a model split over several documents.
 The [formats](spec/formats/README.md) page lists the export formats.
 

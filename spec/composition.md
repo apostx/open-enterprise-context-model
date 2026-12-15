@@ -45,10 +45,30 @@ Rules:
 
 ### Supported references
 
-- **Local files:** relative references and `file:` URIs. Tools MAY restrict them to a directory
-  tree.
+- **Local files:** relative references and `file:` URIs, inside the
+  [allowed directories](#safe-resolution).
 - **Remote content:** `https:` URIs, pinned in the [lock file](#remote-content-and-the-lock-file).
 - Other schemes, including `http:`, are errors.
+
+### Safe resolution
+
+Models come from many hands, so resolving one MUST NOT read or fetch more than the user allows:
+
+- **Allowed directories.** Local documents MUST be inside the allowed directories: by default the
+  directory of a local root document, or the directories the user names (`oecm --root`). The check
+  applies to the reference after `.` and `..` segments are removed, and again after symbolic
+  links are followed. A local file elsewhere is an error (`include-not-allowed`).
+- **Remote content stays remote.** A document read from an `https:` URI MUST NOT include local
+  files (`include-not-allowed`); it may include other pinned remote content.
+- **Redirects.** A tool follows a redirect only to an `https:` URI of the same origin (scheme, host
+  and port), and at most a few times, five by default; another redirect is an error
+  (`include-not-allowed`). The lock file pins the URI that was asked for.
+- **Limits.** A tool limits the size of each document (`include-too-large`; 16 MiB by default),
+  the size of all documents together and the number of nodes of the resolved model
+  (`model-too-large`; 256 MiB and 1,000,000 nodes by default), and the time it waits for remote
+  content (30 seconds by default). The user can change the limits.
+- Tools never execute content, never fetch the `$schema` of a document, and treat everything they
+  read as data.
 
 ### Content types
 
@@ -123,9 +143,9 @@ document unless a tool is told otherwise:
 
 ## Limits
 
-A tool MAY refuse a model whose resolved form exceeds a size limit, such as a number of nodes
-counted with repetitions; including the same content many times otherwise lets a small set of
-documents expand without bound.
+Besides the limits of [Safe resolution](#safe-resolution), the number of nodes of the resolved
+model is counted with repetitions: including the same content many times otherwise lets a small
+set of documents expand without bound.
 
 ## Normalized form
 
