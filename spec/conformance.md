@@ -38,6 +38,9 @@ A format is officially supported, for a version of it, when:
    check it with the format's official validator or parser where one exists;
 4. exporting the same model twice gives byte-identical output.
 
+A format whose matrix has constructs that the model does not cover yet is **partial**: its page and
+the [list of formats](formats/README.md) say which.
+
 ## Diagnostics
 
 The reference tooling reports problems with the following codes. Other tools MAY use them.

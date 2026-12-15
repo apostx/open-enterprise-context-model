@@ -1,7 +1,8 @@
 # Structurizr DSL
 
-Identifier: `structurizr`. Status: **supported**. Every construct of a workspace's model has a
-place in the model, and each [flow](../modules/flows.md) becomes a dynamic view.
+Identifier: `structurizr`. Status: **partial**. Every construct of a workspace's model has a
+place in the model, except custom elements and deployment groups, which are outside version 0.1.
+Each [flow](../modules/flows.md) becomes a dynamic view.
 
 - **Version:** the Structurizr DSL, as `structurizr-dsl` 6.2 parses it.
 - **Parser:** the export tests compare the output with expected files. With the official parser at

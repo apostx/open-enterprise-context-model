@@ -56,7 +56,7 @@ examples are in English, as every text of a model
 | `skos:historyNote`, `skos:changeNote`                      | `history`; the exporter writes `skos:historyNote`.                            |
 | `skos:editorialNote`                                       | `editorialNote`.                                                              |
 | `skos:example`                                             | `examples`.                                                                   |
-| `skos:note`                                                | `description`; the exporter writes the more specific `dct:description`.       |
+| `skos:note`                                                | Not written: `description` becomes the more specific `dct:description`.       |
 | `skos:broader`, `skos:narrower`                            | `broader`; the exporter writes `skos:narrower` on the broader term too.       |
 | `skos:broaderTransitive`, `skos:narrowerTransitive`        | Follow from `broader`; not written.                                           |
 | `skos:related`                                             | `related`.                                                                    |

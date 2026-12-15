@@ -70,7 +70,7 @@ resources, which are outside version 0.1.
 | `spec.providesApis`   | The interfaces that the component provides.                                                                                                                             |
 | `spec.consumesApis`   | The interfaces that the component's interactions target, and those whose operations the interactions use, or whose operations carry the messages and channels they use. |
 | `spec.dependsOn`      | The targets of the component's interactions (the provider of a target interface; never actors), the resources of its deployments, and `depends-on` relationships.       |
-| `spec.dependencyOf`   | The same links, seen from their target; Backstage adds the inverse relation itself.                                                                                     |
+| `spec.dependencyOf`   | Not written: Backstage adds it from `spec.dependsOn` of the other end.                                                                                                  |
 
 ### Resource
 
@@ -80,7 +80,7 @@ resources, which are outside version 0.1.
 | `spec.owner`        | `owner`, else the owner of the nearest parent resource or of the system. |
 | `spec.system`       | `system`                                                                 |
 | `spec.dependsOn`    | `parent`, the resource it runs in, and `depends-on` relationships.       |
-| `spec.dependencyOf` | The same links, seen from their target.                                  |
+| `spec.dependencyOf` | Not written: Backstage adds it from `spec.dependsOn`.                    |
 
 ### API
 
