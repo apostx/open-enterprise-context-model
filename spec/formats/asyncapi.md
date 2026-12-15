@@ -125,7 +125,7 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 
 | AsyncAPI                                                                                                                                                                                                                                             | Model                                                                                                                                                                                              |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schemas`                                                                                                                                                                                                                                            | The named types that the document's messages refer to, directly or through other types, by [key](#documents).                                                                                      |
+| `schemas`                                                                                                                                                                                                                                            | The named types that the document's messages refer to, and those that `types` of the interface's block adds, directly or through other types, by [key](#documents).                                |
 | `messages`                                                                                                                                                                                                                                           | The messages of the document's channels, by key.                                                                                                                                                   |
 | `securitySchemes`                                                                                                                                                                                                                                    | The security schemes that the document's requirements use, by key: the local identifier, or the namespace and the local identifier, such as `admin.key`, where two have the same local identifier. |
 | `tags`                                                                                                                                                                                                                                               | `tagDefinitions` of the interface, by name.                                                                                                                                                        |
@@ -168,13 +168,14 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 
 ## Format block
 
-Schema: [`formats/asyncapi.schema.json`](../../schemas/0.1/formats/asyncapi.schema.json).
-Interfaces have `id`, `defaultContentType` and `add`; channels, operations and messages have
+Schema: [`formats/asyncapi.schema.json`](../../schemas/0.1/formats/asyncapi.schema.json). Interfaces
+have `id`, `defaultContentType`, `types` and `add`; channels, operations and messages have
 `bindings`.
 
 | Member               | Type                          | Description                                                                                                                                                                                       |
 | -------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`                 | URI                           | Of an interface: the `id` of its document.                                                                                                                                                        |
+| `types`              | list of references            | Of an interface: types that its document has besides those that its messages refer to.                                                                                                            |
 | `defaultContentType` | string                        | Of an interface: the `defaultContentType` of its document.                                                                                                                                        |
 | `add`                | map of JSON Pointer to object | Of an interface: members to add to objects of its document, by the JSON Pointer of the object, such as `/servers/shop-production` for a server. A member that the object has already is left out. |
 | `bindings`           | map of protocol to object     | Of a channel, an operation or a message: its bindings, by protocol, such as `kafka`, as the [AsyncAPI bindings](https://github.com/asyncapi/bindings) define them. They are written as they are.  |
@@ -298,5 +299,5 @@ of channels, operations and messages, `owner`, `lifecycle`, `aliases` and `prope
 `name` of channels; the links after the first; the reason that a `deprecated` string gives; the
 `name` of security schemes and the extensions of security requirements; the names of deployments,
 and the endpoints of other interfaces. Requests, which have no channel, are written by the other
-exporters, such as OpenAPI; so are the types that no message of a document refers to, which the
-JSON Schema exporter writes.
+exporters, such as OpenAPI; so are the types that no message of a document refers to and `types`
+does not add, which the JSON Schema exporter writes.

@@ -136,7 +136,7 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 
 | OpenAPI                                                                   | Model                                                                                                                                                                                              |
 | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schemas`                                                                 | The named types that the document refers to, directly or through other types, by [key](#documents).                                                                                                |
+| `schemas`                                                                 | The named types that the document refers to, and those that `types` of the interface's block adds, directly or through other types, by [key](#documents).                                          |
 | `securitySchemes`                                                         | The security schemes that the document's requirements use, by key: the local identifier, or the namespace and the local identifier, such as `admin.key`, where two have the same local identifier. |
 | `responses`, `parameters`                                                 | The parameters, and the responses with content or headers, that two or more operations of the document have alike: see [Shared parameters and responses](#shared-parameters-and-responses).        |
 | `examples`, `requestBodies`, `headers`, `links`, `callbacks`, `pathItems` | Written in place, where the model has them; `add` of the block, at `/components`, for more.                                                                                                        |
@@ -179,10 +179,11 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 ## Format block
 
 Schema: [`formats/openapi.schema.json`](../../schemas/0.1/formats/openapi.schema.json). Interfaces
-have `jsonSchemaDialect` and `add`; types, expressions, fields and variants have `xml`.
+have `jsonSchemaDialect`, `types` and `add`; types, expressions, fields and variants have `xml`.
 
 | Member              | Type                          | Description                                                                                                                                                                                                                                                                                                       |
 | ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `types`             | list of references            | Of an interface: types that its document has besides those that it refers to.                                                                                                                                                                                                                                     |
 | `jsonSchemaDialect` | URI                           | Of an interface: the `jsonSchemaDialect` of its document.                                                                                                                                                                                                                                                         |
 | `add`               | map of JSON Pointer to object | Of an interface: members to add to objects of its document, by the JSON Pointer of the object, such as `/paths/~1items~1{id}` for a path item. A member that the object has already is left out, but for components of a kind that the document has, such as `parameters`, which get those that they do not have. |
 | `xml`               | object                        | The XML Object of the schema: `name`, `namespace` (URI), `prefix`, `attribute`, `wrapped` and extensions.                                                                                                                                                                                                         |
@@ -268,12 +269,11 @@ OpenAPI has no place for these, so the exporter leaves them out: of interfaces, 
 `owner`, `aliases` and `properties`, and the `title` of one with a `summary`; the links after the
 first; the reason that a `deprecated` string gives; the `name` of security schemes and the
 extensions of security requirements; the `name` of errors, whose responses have their status; the
-names of variants without a discriminator; the names of fields that a binding names otherwise,
-such as a header; the names of deployments, and the endpoints of other
-interfaces. Of an input or an outcome that parameters, headers or a `body` field split, the object
-itself (its title, description, default, examples and extensions) is not written: its fields are.
-Errors that no response carries are not written, as the
-[contracts module](../modules/contracts.md#http) says, nor the outputs of their examples.
-Requests without an HTTP binding, message exchanges, messages and channels are written by the
-other exporters, such as AsyncAPI; so are the types that no request of a document refers to, which
-the JSON Schema exporter writes.
+names of variants without a discriminator; the names of fields that a binding names otherwise, such
+as a header; the names of deployments, and the endpoints of other interfaces. Of an input or an
+outcome that parameters, headers or a `body` field split, the object itself (its title, description,
+default, examples and extensions) is not written: its fields are. Errors that no response carries
+are not written, as the [contracts module](../modules/contracts.md#http) says, nor the outputs of
+their examples. Requests without an HTTP binding, message exchanges, messages and channels are
+written by the other exporters, such as AsyncAPI; so are the types that no request of a document
+refers to and `types` does not add, which the JSON Schema exporter writes.

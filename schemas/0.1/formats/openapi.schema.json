@@ -2,9 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/formats/openapi.schema.json",
   "title": "OECM format block: OpenAPI",
-  "description": "Data that only OpenAPI needs. Interfaces: jsonSchemaDialect and add. Types: xml. The block of an inner type expression is #/$defs/expression.",
+  "description": "Data that only OpenAPI needs. Interfaces: jsonSchemaDialect, types and add. Types: xml. The block of an inner type expression is #/$defs/expression.",
   "type": "object",
   "properties": {
+    "types": {
+      "description": "Interfaces: types that the document has in components.schemas besides those that it refers to.",
+      "type": "array",
+      "items": {
+        "$ref": "../core.schema.json#/$defs/reference",
+        "x-oecm-ref": { "types": ["type"] }
+      },
+      "uniqueItems": true
+    },
     "jsonSchemaDialect": {
       "description": "Interfaces: the jsonSchemaDialect of the document.",
       "type": "string",

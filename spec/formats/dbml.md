@@ -1,7 +1,8 @@
 # DBML
 
 Identifier: `dbml`. Status: **partial**. Every construct of a DBML file that describes a database
-has a place in the model; architecture files (`diagram_type: arch`) do not yet.
+has a place in the model, except inactive references, the colours of references, groups and
+dependencies, sticky notes and diagram views; architecture files (`diagram_type: arch`) do not yet.
 
 - **Version:** DBML, as `@dbml/core` 13 parses it.
 - **Parser:** the export tests compare the output with expected files, parse every file with
@@ -68,7 +69,8 @@ has a place in the model; architecture files (`diagram_type: arch`) do not yet.
 | `delete`, `update`: `cascade`, `restrict`, `set null`, `set default`, `no action` | `onDelete`, `onUpdate`: `cascade`, `restrict`, `set-null`, `set-default`, `no-action`.                                              |
 | `note` of a `Ref`                                                                 | `description`.                                                                                                                      |
 | Custom properties of a `Ref`                                                      | `properties` and extensions of the relation.                                                                                        |
-| `color`, `inactive`                                                               | Presentation.                                                                                                                       |
+| `color`                                                                           | Presentation.                                                                                                                       |
+| `inactive` of a `Ref`                                                             | Not covered yet: relations that are documented but not in force come in a later version.                                            |
 | `TableGroup` and its tables                                                       | The `domain` of the tables: the group has the domain's `name`, else its local identifier.                                           |
 | `note` of a `TableGroup`                                                          | The domain's `description`, else its `summary`.                                                                                     |
 | Custom properties of a `TableGroup`                                               | Members of the domain that DBML has no setting for, such as `kind`, `owner` and `parent`, and its `properties`.                     |

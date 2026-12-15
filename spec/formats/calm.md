@@ -1,7 +1,8 @@
 # FINOS CALM
 
 Identifier: `calm`. Status: **partial**. Every construct of architecture documents has a place in
-the model, flows included; the exporter does not write data stores, tables and contracts yet.
+the model, flows included, except the options of patterns; decorators, timelines, evidence and
+patterns have none yet, and the exporter does not write data stores, tables and contracts.
 
 - **Version:** CALM 1.3 architecture documents.
 - **Validator:** the export tests check every architecture with the schema of `@finos/calm-schema`

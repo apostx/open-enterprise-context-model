@@ -33,7 +33,7 @@ The block is the `graphql` [format block](#format-block).
 | Directives            | `directives` of the interface's block, at `SCHEMA`.                                                                                                                                                                    |
 | Directive definitions | `directiveDefinitions` of the model's block: every schema defines them. See [Directives](#directives).                                                                                                                 |
 | Type extensions       | Another way of writing: a schema is written whole, and `extend` writes a definition in parts.                                                                                                                          |
-| Types of no request   | Outside the document: the types of the model belong to no one schema, and a schema has the types that its requests reach. See [Files](#files).                                                                         |
+| Types of no request   | `types` of the interface's block: types that the schema has besides those that its requests reach. See [Files](#files).                                                                                                |
 
 ### Fields of requests
 
@@ -117,15 +117,15 @@ The block is the `graphql` [format block](#format-block).
 | Locations                               | `locations` of the entry: those of the type system and those of queries, `QUERY`, `MUTATION`, `SUBSCRIPTION`, `FIELD`, `FRAGMENT_DEFINITION`, `FRAGMENT_SPREAD`, `INLINE_FRAGMENT` and `VARIABLE_DEFINITION`. |
 | Uses                                    | `directives` of a block: each use has `name` and `arguments`, the values by argument name, as JSON values of the model. See [Values](#values).                                                                |
 | `@deprecated`, `@specifiedBy`, `@oneOf` | `deprecated` of the model; `specifiedBy` of a block; a union where values are input.                                                                                                                          |
-| `@include`, `@skip`                     | Not model data: directives of queries.                                                                                                                                                                        |
+| `@include`, `@skip`                     | Outside the document: directives of queries, which every schema has without defining them.                                                                                                                    |
 
 ## Format block
 
 Schema: [`formats/graphql.schema.json`](../../schemas/0.1/formats/graphql.schema.json). The model
-has `directiveDefinitions` and `scalars`; types have `kind`, `type`, `inputName`, `specifiedBy`
-and `directives`; interfaces have `query`, `mutation`, `subscription` and `directives`;
-operations have `directives`. Fields and variants have `type` and `directives`; other
-expressions, such as the items of a list, `type`; enum values `directives`.
+has `directiveDefinitions` and `scalars`; types have `kind`, `type`, `inputName`, `specifiedBy` and
+`directives`; interfaces have `query`, `mutation`, `subscription`, `directives` and `types`;
+operations have `directives`. Fields and variants have `type` and `directives`; other expressions,
+such as the items of a list, `type`; enum values `directives`.
 
 | Member                              | Type                       | Description                                                                                                                                                                                                     |
 | ----------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,6 +135,7 @@ expressions, such as the items of a list, `type`; enum values `directives`.
 | `type`                              | name                       | The scalar that the value is written as, such as `ID`. Of a type: references to the type are written as this scalar, and the type itself is not written.                                                        |
 | `inputName`                         | name                       | Of a type written as an object type or a union: the name of its input object type.                                                                                                                              |
 | `specifiedBy`                       | URL                        | Of a type written as a custom scalar: the URL of the specification of the scalar.                                                                                                                               |
+| `types`                             | list of references         | Of an interface: types that its schema has besides those that its requests reach.                                                                                                                               |
 | `query`, `mutation`, `subscription` | name                       | Of an interface: the names of its root types.                                                                                                                                                                   |
 | `directives`                        | list of uses               | The directives used where the block is, in order, each `{ name, arguments }`.                                                                                                                                   |
 
@@ -143,11 +144,12 @@ expressions, such as the items of a list, `type`; enum values `directives`.
 ### Files
 
 Each interface with GraphQL requests has a file, at its namespace and its local identifier:
-`storefront.graphql`, `admin/admin.graphql`. A schema has the types that its requests reach:
-through their arguments and outputs, the fields of the types they reach, the interfaces that
-object types implement, and the object types of the model that implement its interfaces; and the
-types of the arguments of the model's directives. A request with a `parent` is a field of the
-parent's object type, once a request reaches it.
+`storefront.graphql`, `admin/admin.graphql`. A schema has the types that its requests reach: through
+their arguments and outputs, the fields of the types they reach, the interfaces that object types
+implement, and the object types of the model that implement its interfaces; and the types of the
+arguments of the model's directives; and the types that `types` of the interface's block adds, and
+what they reach. A request with a `parent` is a field of the parent's object type, once a request
+reaches it.
 
 A file has the schema definition, when it needs one; the directive definitions, by name; the root
 types, query, mutation and subscription; then the other definitions, by name. Fields, arguments

@@ -1,7 +1,8 @@
 # Structurizr DSL
 
 Identifier: `structurizr`. Status: **partial**. Every construct of a workspace's model has a
-place in the model, except custom elements and deployment groups, which are outside version 0.1.
+place in the model, except custom elements and deployment groups; custom and image views, some
+settings of styles, and the settings of workspaces, tools and themes have none yet.
 Each [flow](../modules/flows.md) becomes a dynamic view.
 
 - **Version:** the Structurizr DSL, as `structurizr-dsl` 6.2 parses it.

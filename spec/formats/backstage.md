@@ -1,7 +1,7 @@
 # Backstage Software Catalog
 
 Identifier: `backstage`. Status: **partial**. Every construct has a place in the model, except AI
-resources, which are outside version 0.1.
+resources, the remote endpoints of MCP servers and locations; the matrix names each gap.
 
 - **Version:** `backstage.io/v1alpha1` entities, as `@backstage/catalog-model` 1.10 defines them.
 - **Validator:** the export tests check every entity with the entity policies of

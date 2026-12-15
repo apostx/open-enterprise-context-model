@@ -1,7 +1,8 @@
 # SKOS
 
 Identifier: `skos`. Status: **partial**. Every construct of the SKOS core vocabulary has a place in
-the model, except ordered collections; SKOS-XL labels and labels in further languages do not.
+the model, except ordered collections and notes of no particular kind; SKOS-XL labels and labels
+in further languages do not.
 
 - **Version:** [SKOS](https://www.w3.org/TR/skos-reference/), W3C Recommendation of 2009, in
   [RDF 1.1 Turtle](https://www.w3.org/TR/turtle/).
@@ -44,27 +45,27 @@ examples are in English, as every text of a model
 
 ### Concepts
 
-| SKOS                                                       | Model                                                                                    |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `skos:Concept`                                             | A [term](../modules/glossary.md#terms).                                                  |
-| `skos:prefLabel`                                           | `name`, else the local identifier; `title` in English.                                   |
-| `skos:altLabel`                                            | `aliases`, and `abbreviation`, which is also `oecm:abbreviation`.                        |
-| `skos:hiddenLabel`                                         | `hiddenLabels`.                                                                          |
-| `skos:notation`                                            | `notation`, without a datatype.                                                          |
-| `skos:definition`                                          | `definition`.                                                                            |
-| `skos:scopeNote`                                           | `usage`.                                                                                 |
-| `skos:historyNote`, `skos:changeNote`                      | `history`; the exporter writes `skos:historyNote`.                                       |
-| `skos:editorialNote`                                       | `editorialNote`.                                                                         |
-| `skos:example`                                             | `examples`.                                                                              |
-| `skos:note`                                                | Another way of writing: `description` is written as the more specific `dct:description`. |
-| `skos:broader`, `skos:narrower`                            | `broader`; the exporter writes `skos:narrower` on the broader term too.                  |
-| `skos:broaderTransitive`, `skos:narrowerTransitive`        | Derived by SKOS from `broader`.                                                          |
-| `skos:semanticRelation`, `skos:mappingRelation`            | Derived by SKOS: the properties that the relations and the matches written are kinds of. |
-| `skos:related`                                             | `related`.                                                                               |
-| `skos:exactMatch`, `skos:closeMatch`                       | `matches` of `kind` `exact` (the default) and `close`.                                   |
-| `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch` | `matches` of `kind` `broader`, `narrower` and `related`.                                 |
-| Labels in further languages                                | Not covered yet: a model has names in one language and English titles.                   |
-| SKOS-XL labels (`skosxl:Label`)                            | Not covered yet: labels are literals.                                                    |
+| SKOS                                                       | Model                                                                                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `skos:Concept`                                             | A [term](../modules/glossary.md#terms).                                                                                                |
+| `skos:prefLabel`                                           | `name`, else the local identifier; `title` in English.                                                                                 |
+| `skos:altLabel`                                            | `aliases`, and `abbreviation`, which is also `oecm:abbreviation`.                                                                      |
+| `skos:hiddenLabel`                                         | `hiddenLabels`.                                                                                                                        |
+| `skos:notation`                                            | `notation`, without a datatype.                                                                                                        |
+| `skos:definition`                                          | `definition`.                                                                                                                          |
+| `skos:scopeNote`                                           | `usage`.                                                                                                                               |
+| `skos:historyNote`, `skos:changeNote`                      | `history`; the exporter writes `skos:historyNote`.                                                                                     |
+| `skos:editorialNote`                                       | `editorialNote`.                                                                                                                       |
+| `skos:example`                                             | `examples`.                                                                                                                            |
+| `skos:note`                                                | Not covered yet: the model has no note of no particular kind; `description` is written as `dct:description`, which is not a SKOS note. |
+| `skos:broader`, `skos:narrower`                            | `broader`; the exporter writes `skos:narrower` on the broader term too.                                                                |
+| `skos:broaderTransitive`, `skos:narrowerTransitive`        | Derived by SKOS from `broader`.                                                                                                        |
+| `skos:semanticRelation`, `skos:mappingRelation`            | Derived by SKOS: the properties that the relations and the matches written are kinds of.                                               |
+| `skos:related`                                             | `related`.                                                                                                                             |
+| `skos:exactMatch`, `skos:closeMatch`                       | `matches` of `kind` `exact` (the default) and `close`.                                                                                 |
+| `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch` | `matches` of `kind` `broader`, `narrower` and `related`.                                                                               |
+| Labels in further languages                                | Not covered yet: a model has names in one language and English titles.                                                                 |
+| SKOS-XL labels (`skosxl:Label`)                            | Not covered yet: labels are literals.                                                                                                  |
 
 ### Other vocabularies
 
