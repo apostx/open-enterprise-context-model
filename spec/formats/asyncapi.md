@@ -15,6 +15,8 @@ operation or a message.
   operation, message, security scheme, tag and schema has what the model gives it. Documents with
   Avro payloads are parsed with the Avro schema parser of AsyncAPI (`@asyncapi/avro-schema-parser`)
   too, and each payload is the schema that the [Avro](avro.md) export writes for the message.
+  Documents with Protocol Buffers payloads are parsed with the Protocol Buffers schema parser of
+  AsyncAPI (`@asyncapi/protobuf-schema-parser`) too.
 - **Output:** one document for each [interface](../modules/architecture.md) that has message
   exchanges, `<namespace>/<local identifier>.asyncapi.yaml`, or `<local identifier>.asyncapi.yaml`
   in the root namespace.
@@ -155,13 +157,13 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 
 ### Schema
 
-| AsyncAPI                                              | Model                                                                                                                                                                |
-| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Schema Object                                         | A type expression, as for [JSON Schema](json-schema.md), with the `json-schema` block, in draft-07: see [Schemas](#schemas).                                         |
-| `deprecated`                                          | As for JSON Schema.                                                                                                                                                  |
-| `externalDocs`                                        | The first of the `links` of a type or an expression.                                                                                                                 |
-| `discriminator`                                       | `add` of the block, at the schema of the type that others extend, such as `/components/schemas/Item`.                                                                |
-| Multi Format Schema Object (`schemaFormat`, `schema`) | The payload of an Avro message: see [Avro payloads](#avro-payloads). Other schema formats describe the same type expressions, which are written as AsyncAPI schemas. |
+| AsyncAPI                                              | Model                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schema Object                                         | A type expression, as for [JSON Schema](json-schema.md), with the `json-schema` block, in draft-07: see [Schemas](#schemas).                                                                                                                                                                               |
+| `deprecated`                                          | As for JSON Schema.                                                                                                                                                                                                                                                                                        |
+| `externalDocs`                                        | The first of the `links` of a type or an expression.                                                                                                                                                                                                                                                       |
+| `discriminator`                                       | `add` of the block, at the schema of the type that others extend, such as `/components/schemas/Item`.                                                                                                                                                                                                      |
+| Multi Format Schema Object (`schemaFormat`, `schema`) | The payload of an Avro or Protocol Buffers message: see [Avro payloads](#avro-payloads) and [Protocol Buffers payloads](#protocol-buffers-payloads). Other schema formats, such as JSON Schema or RAML types, are another way of writing the same type expressions, which are written as AsyncAPI schemas. |
 
 ## Format block
 
@@ -238,6 +240,27 @@ export writes for the payload, with the definitions it needs in place. The expor
 what the Avro export reports about the message and the types it refers to. The headers stay
 AsyncAPI schemas, as AsyncAPI needs, and so does the key in the Kafka binding, which takes no other
 schema format. Types that only Avro payloads refer to are not in `components`.
+
+### Protocol Buffers payloads
+
+A message is a Protocol Buffers message when its `contentType`, or else the `defaultContentType` of
+the interface's block, is `application/protobuf`, `application/x-protobuf` or
+`application/vnd.google.protobuf`, with any parameters. Its payload is a Multi Format Schema
+Object: `schemaFormat` `application/vnd.google.protobuf;version=3`, and as `schema` a Protocol
+Buffers file with the message that the [Protocol Buffers](protobuf.md) export writes for the
+payload, written as that export writes it, and the definitions it uses. The parser of AsyncAPI reads
+one file without imports but those of well-known types, and takes as the payload the message that
+no other message uses, so:
+
+- the file has only the payload's message, marked `// @RootNode`, and the definitions that it uses,
+  directly or through others, with the package and the options of the file that the export writes,
+  but no services, extensions or custom options;
+- when the message is nested, or uses definitions of another package, types that are not
+  well-known, or custom options, the payload is written as an AsyncAPI schema instead, with a
+  warning (`export-changed`).
+
+The exporter also reports what the Protocol Buffers export reports about the message and the types
+it refers to. Types that only Protocol Buffers payloads refer to are not in `components`.
 
 ### Diagnostics
 

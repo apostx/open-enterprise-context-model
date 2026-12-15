@@ -34,9 +34,10 @@ The first draft of the specification, with its schemas and reference tooling.
 - `@oecm/export`: exporters to the Backstage catalog, FINOS CALM 1.3, the Structurizr DSL, DBML,
   JSON Schema, OpenAPI 3.1, AsyncAPI 3.0, Protocol Buffers, GraphQL SDL, Apache Avro and SKOS, each
   with its [coverage matrix](spec/formats/README.md). AsyncAPI writes the payloads of Avro messages
-  as Avro schemas, and OpenAPI writes the parameters and responses that operations share once, in
-  components, with references that give their own descriptions. A test checks that the expected files have every row of the matrices that the
-  exporters write.
+  as Avro schemas, and those of Protocol Buffers messages as Protocol Buffers sources. OpenAPI
+  writes the parameters and responses that operations share once, in components, with references
+  that give their own descriptions. A test checks that the expected files have every row of the
+  matrices that the exporters write.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
   `reliability`, `index` and `get` (with `--select` for parts of entities).
 
