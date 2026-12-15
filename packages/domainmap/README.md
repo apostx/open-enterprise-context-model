@@ -52,8 +52,5 @@ primary, unique, foreign; neither changes what the dataset says.
 
 ## What the exporters report
 
-Every exporter takes the converted examples. Some report what their format cannot show:
-
-- Backstage needs an owner, which DomainMap does not record.
-- Structurizr has no place for components outside a system, which DomainMap allows.
-- DBML writes the columns of tables, and DomainMap gives columns only in data store snapshots.
+Every exporter takes the converted examples. Backstage reports that it needs an owner, which
+DomainMap does not record. DBML writes the structures of the data store snapshots, a file each.
