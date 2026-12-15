@@ -11,7 +11,7 @@ members, and the rules beyond the schema. A model may use any combination of mod
 | [Deployment](deployment.md)      | `environments`, `resources`, `deployments`                       | draft   |
 | [Operations](operations.md)      | `logSources`                                                     | draft   |
 | [Source](source.md)              | `repositories`                                                   | draft   |
-| [Data](data.md)                  | `dataStores`, `tables`                                           | draft   |
+| [Data](data.md)                  | `dataStores`, `tables`, `dataSnapshots`                          | draft   |
 | [Contracts](contracts.md)        | `types`, `operations`, `messages`, `channels`, `securitySchemes` | draft   |
 | [Knowledge](knowledge.md)        | `sources`                                                        | draft   |
 | Flows                            | business flows                                                   | planned |

@@ -6,10 +6,11 @@ defines the relationship types that say which systems and components read and wr
 
 Schema: [`modules/data.schema.json`](../../schemas/0.1/modules/data.schema.json).
 
-| Collection   | Entity type  | Description                                                                    |
-| ------------ | ------------ | ------------------------------------------------------------------------------ |
-| `dataStores` | `data-store` | Databases and other stores of data, such as a PostgreSQL database or a bucket. |
-| `tables`     | `table`      | Tables, views and collections of a data store.                                 |
+| Collection      | Entity type     | Description                                                                    |
+| --------------- | --------------- | ------------------------------------------------------------------------------ |
+| `dataStores`    | `data-store`    | Databases and other stores of data, such as a PostgreSQL database or a bucket. |
+| `tables`        | `table`         | Tables, views and collections of a data store.                                 |
+| `dataSnapshots` | `data-snapshot` | The structure of a data store as one source knows it at one time.              |
 
 Names of tables, columns, enums, constraints and indexes are their names in the database, as the
 database spells them. The model does not change their case or quote them; exporters do what their
@@ -155,6 +156,37 @@ Each of `columns` is computed from each of `sourceColumns`.
 
 A row that does not give a column leaves it to the database, as an insert that does not name it.
 
+## Snapshots
+
+Collection `dataSnapshots`, entity type `data-snapshot`. The structure of a data store as one
+source knows it at one time: the state that migrations expect, the state captured from the database
+of an environment, what documentation says, or what was inferred from code.
+
+The tables of the model give the structure as the model holds it, merged from what is known, with
+[presence in environments](../core.md#presence-in-environments) where environments differ.
+Snapshots keep what each source says on its own, so that tools can show where sources and
+environments differ from each other and from the model. [Citations](knowledge.md) say where a
+snapshot comes from.
+
+Members: the [common members](../core.md#every-entity), and:
+
+| Member        | Type                     | Description                                                                                                                                                          |
+| ------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `store`       | reference                | REQUIRED. The data store described. (`data-store`)                                                                                                                   |
+| `origin`      | string                   | REQUIRED. Where the structure comes from: `expected` (what migrations or schema code expect), `captured` (read from a running database), `documented` or `inferred`. |
+| `environment` | reference                | The environment whose database the structure was captured from. (`environment`)                                                                                      |
+| `capturedAt`  | date-time                | When the structure was captured or read.                                                                                                                             |
+| `revision`    | string                   | The revision of the structure, such as the last migration applied.                                                                                                   |
+| `enums`       | list of [enums](#enums)  | The enums of the store, as the source knows them.                                                                                                                    |
+| `tables`      | list of table structures | The structure of each table the source describes.                                                                                                                    |
+
+A table structure describes one table. It names the table of the model in `table`, or gives the
+`name` (and `schema`) of a table the model does not have; it gives `name` beside `table` when the
+database names the table otherwise than the model. Its other members are those of
+[tables](#tables): `kind`, `columns`, `primaryKey`, `indexes`, `checks` and `relations`. A
+structure without `columns` does not list them: they are unknown, not missing. Relations point to
+tables of the model.
+
 ## Reading and writing data
 
 The module adds two [relationship](../core.md#relationships) types:
@@ -174,7 +206,11 @@ Tools check these rules after the schema; each break is an error.
   by schema and name; the enums of a data store, by schema and name; the values of an enum.
 - Column names that must name a column (`unknown-name`): those of the primary key, of indexes,
   of relations, of lineage and of records name columns of the table; `targetColumns` and
-  `sourceColumns` name columns of the other table.
+  `sourceColumns` name columns of the other table. A table without `columns` does not list them,
+  so its column names are not checked.
+- A snapshot describes tables of its own data store (`invalid-value`), each once, by schema and
+  name (`duplicate-name`). Its table structures follow the rules of tables; a relation is checked
+  against the structure the snapshot gives for the other table, else against the table.
 - A relation pairs up its columns with those of the other table: `columns` and `targetColumns`
   have the same number of columns (`invalid-value`). Without `targetColumns`, the other table has
   a primary key (`missing-member`) with as many columns.
@@ -220,6 +256,19 @@ tables:
     primaryKey: { columns: [order_id, line] }
     relations:
       - { columns: [order_id], table: orders, onDelete: cascade }
+dataSnapshots:
+  orders-db-migrations:
+    store: orders-db
+    origin: expected
+    revision: V42__add_order_note
+    tables:
+      - table: orders
+        columns:
+          - { name: id, type: bigint, autoIncrement: true }
+          - { name: status, type: order_status, nullable: false, default: pending }
+          - { name: created_at, type: timestamptz, defaultExpression: now() }
+          - { name: note, type: text }
+        primaryKey: { columns: [id] }
 relationships:
   orders-api-writes-orders:
     type: writes

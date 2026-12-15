@@ -17,8 +17,9 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [Apache Avro](avro.md)            | `avro`        | Data types and protocols                                     | supported                                         |
 
 Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
-alternatives and reliabilities ([Knowledge](../modules/knowledge.md)), former identifiers, and the
-revision of the model are in no format.
+alternatives and reliabilities ([Knowledge](../modules/knowledge.md)), former identifiers, the
+revision of the model and the [snapshots](../modules/data.md#snapshots) of data stores are in no
+format.
 
 ## Page of a format
 

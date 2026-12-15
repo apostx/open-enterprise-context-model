@@ -109,6 +109,9 @@
         "tables": {
           "$ref": "modules/data.schema.json#/$defs/tables"
         },
+        "dataSnapshots": {
+          "$ref": "modules/data.schema.json#/$defs/dataSnapshots"
+        },
         "types": {
           "$ref": "modules/contracts.schema.json#/$defs/types"
         },

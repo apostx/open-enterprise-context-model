@@ -49,10 +49,18 @@
       "type": "object",
       "required": ["name", "values"],
       "properties": {
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "description": "The name in the database.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -71,10 +79,18 @@
             "type": "object",
             "required": ["name"],
             "properties": {
-              "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-              "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-              "title": { "$ref": "../core.schema.json#/$defs/title" },
-              "language": { "$ref": "../core.schema.json#/$defs/language" },
+              "environments": {
+                "$ref": "../core.schema.json#/$defs/environmentList"
+              },
+              "exceptEnvironments": {
+                "$ref": "../core.schema.json#/$defs/environmentList"
+              },
+              "title": {
+                "$ref": "../core.schema.json#/$defs/title"
+              },
+              "language": {
+                "$ref": "../core.schema.json#/$defs/language"
+              },
               "name": {
                 "$ref": "../core.schema.json#/$defs/nonEmptyString"
               },
@@ -176,6 +192,129 @@
         "$ref": "#/$defs/table"
       }
     },
+    "dataSnapshot": {
+      "description": "The structure of a data store as one source knows it at one time: the state that migrations expect, the state captured from the database of an environment, what documentation says, or what was inferred.",
+      "type": "object",
+      "$ref": "../core.schema.json#/$defs/entity",
+      "required": ["store", "origin"],
+      "properties": {
+        "store": {
+          "description": "The data store described.",
+          "$ref": "../core.schema.json#/$defs/reference",
+          "x-oecm-ref": {
+            "types": ["data-store"]
+          }
+        },
+        "origin": {
+          "description": "Where the structure comes from: expected (the state that migrations or schema code expect), captured (read from a running database), documented, or inferred.",
+          "enum": ["expected", "captured", "documented", "inferred"]
+        },
+        "environment": {
+          "description": "The environment whose database the structure was captured from.",
+          "$ref": "../core.schema.json#/$defs/reference",
+          "x-oecm-ref": {
+            "types": ["environment"]
+          }
+        },
+        "capturedAt": {
+          "description": "When the structure was captured or read.",
+          "$ref": "../core.schema.json#/$defs/dateTime"
+        },
+        "revision": {
+          "description": "The revision of the structure, such as the last migration applied.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "enums": {
+          "description": "The enums of the store, as the source knows them.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enum"
+          }
+        },
+        "tables": {
+          "description": "The structure of each table the source describes.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tableStructure"
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "dataSnapshots": {
+      "type": "object",
+      "x-oecm-collection": "data-snapshot",
+      "propertyNames": {
+        "$ref": "../core.schema.json#/$defs/localId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/dataSnapshot"
+      }
+    },
+    "tableStructure": {
+      "description": "The structure of one table in a snapshot. Without columns, the source does not list them: they are unknown, not missing.",
+      "type": "object",
+      "anyOf": [
+        {
+          "required": ["table"]
+        },
+        {
+          "required": ["name"]
+        }
+      ],
+      "properties": {
+        "table": {
+          "description": "The table of the model described.",
+          "$ref": "../core.schema.json#/$defs/reference",
+          "x-oecm-ref": {
+            "types": ["table"]
+          }
+        },
+        "name": {
+          "description": "The name in the database, for a table the model does not have, or when it differs.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "schema": {
+          "description": "The schema of the database that holds the table.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "description": "What kind of table it is, such as table, view or collection.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "primaryKey": {
+          "$ref": "#/$defs/primaryKey"
+        },
+        "indexes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/index"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
     "primaryKey": {
       "description": "The primary key: the columns that identify a row.",
       "type": "object",
@@ -185,10 +324,18 @@
           "description": "The columns of the key, in their order.",
           "$ref": "#/$defs/columnNames"
         },
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "description": "The name of the constraint in the database, such as orders_pkey.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -220,10 +367,18 @@
       "type": "object",
       "required": ["name", "type"],
       "properties": {
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "description": "The name in the database.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -279,10 +434,18 @@
       "type": "object",
       "required": ["expression"],
       "properties": {
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
@@ -301,10 +464,18 @@
       "type": "object",
       "required": ["columns"],
       "properties": {
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
@@ -367,10 +538,18 @@
       "type": "object",
       "required": ["columns", "table"],
       "properties": {
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "description": "The name in the database, such as the name of the foreign key constraint.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -425,10 +604,18 @@
       "type": "object",
       "required": ["from"],
       "properties": {
-        "environments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "exceptEnvironments": { "$ref": "../core.schema.json#/$defs/environmentList" },
-        "title": { "$ref": "../core.schema.json#/$defs/title" },
-        "language": { "$ref": "../core.schema.json#/$defs/language" },
+        "environments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "exceptEnvironments": {
+          "$ref": "../core.schema.json#/$defs/environmentList"
+        },
+        "title": {
+          "$ref": "../core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "../core.schema.json#/$defs/language"
+        },
         "name": {
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
