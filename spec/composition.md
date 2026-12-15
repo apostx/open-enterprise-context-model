@@ -151,12 +151,16 @@ set of documents expand without bound.
 
 The normalized form is the layout-independent JSON form of a resolved model:
 
-- the members of the root model except `$schema`, `namespace`, `models`, `formats` and
-  `language`; the other members of nested models (such as their `name`, `description` and
-  extensions) describe the layout and are not part of it, though resolving and bundling keep them;
+- the members of the root model except `$schema`, `namespace`, `models` and `formats`, and except
+  `language` when the root model has no `name`;
+- `nestedModels`, what the nested models say about themselves, when any of them does: for each
+  nested model with a `name`, `title`, `description`, `links`, `revision`, `generatedAt`,
+  `generator` or extensions, an object with these members, its `namespace` unless it is the root
+  namespace, and, with a `name`, the `language` of the name, stated or inherited; in the order of
+  their canonical forms;
 - `formats`, the format blocks of all models merged, when any model has them;
-- the `language` of the models, not as a member of the root but given to each entity without its
-  own, the language it inherits from its model;
+- the `language` of the models given to each entity without its own, the language it inherits from
+  its model;
 - one member per collection that has entities in any model, holding the entities of all models,
   keyed by **qualified identifier**;
 - every reference written in qualified form: `namespace/local-id`, or `local-id` for an entity of

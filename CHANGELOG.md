@@ -15,7 +15,8 @@ The first draft of the specification, with its schemas and reference tooling.
   inherited language; presence in environments; format blocks and extensions.
 - [Composition](spec/composition.md): `$include` and `$includeText` on any node, aggregated models
   with one owner for each entity, pinned remote content with a lock file, safe resolution
-  (allowed directories, same-origin redirects, size and time limits) and the normalized form.
+  (allowed directories, same-origin redirects, size and time limits) and the normalized form, which
+  keeps what nested models say about themselves.
 - [Conformance](spec/conformance.md): conforming models and tools, format support and the
   diagnostic codes.
 - [Modules](spec/modules/README.md): business, architecture, deployment, operations, source, data
