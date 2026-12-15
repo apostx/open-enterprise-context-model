@@ -12,7 +12,9 @@ operation or a message.
   applies its rules; check every Schema Object against the JSON Schema draft-07 meta-schema and
   compile it with Ajv 8 (strict about keywords other than those AsyncAPI adds); validate sample
   values that the model accepts and rejects; and read every document back: every server, channel,
-  operation, message, security scheme, tag and schema has what the model gives it.
+  operation, message, security scheme, tag and schema has what the model gives it. Documents with
+  Avro payloads are parsed with the Avro schema parser of AsyncAPI (`@asyncapi/avro-schema-parser`)
+  too, and each payload is the schema that the [Avro](avro.md) export writes for the message.
 - **Output:** one document for each [interface](../modules/architecture.md) that has message
   exchanges, `<namespace>/<local identifier>.asyncapi.yaml`, or `<local identifier>.asyncapi.yaml`
   in the root namespace.
@@ -105,7 +107,7 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 | AsyncAPI                                            | Model                                                                                                                                                                     |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The key of a message                                | Its contract name; where two messages of the document have the same name, their packages and names, such as `admin.ItemCreated`: see [Documents](#documents).             |
-| `headers`, `payload`                                | `headers` and `payload` of the message: see [Schemas](#schemas).                                                                                                          |
+| `headers`, `payload`                                | `headers` and `payload` of the message: see [Schemas](#schemas); the payload of an Avro message is an Avro schema: see [Avro payloads](#avro-payloads).                   |
 | `correlationId`: `description`, `location`          | `correlationId` of the message.                                                                                                                                           |
 | `contentType`                                       | `contentType` of the message.                                                                                                                                             |
 | `name`                                              | The contract name of the message.                                                                                                                                         |
@@ -153,13 +155,13 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 
 ### Schema
 
-| AsyncAPI                                              | Model                                                                                                                        |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Schema Object                                         | A type expression, as for [JSON Schema](json-schema.md), with the `json-schema` block, in draft-07: see [Schemas](#schemas). |
-| `deprecated`                                          | As for JSON Schema.                                                                                                          |
-| `externalDocs`                                        | The first of the `links` of a type or an expression.                                                                         |
-| `discriminator`                                       | `add` of the block, at the schema of the type that others extend, such as `/components/schemas/Item`.                        |
-| Multi Format Schema Object (`schemaFormat`, `schema`) | Not written: schemas are AsyncAPI schemas.                                                                                   |
+| AsyncAPI                                              | Model                                                                                                                                                                |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schema Object                                         | A type expression, as for [JSON Schema](json-schema.md), with the `json-schema` block, in draft-07: see [Schemas](#schemas).                                         |
+| `deprecated`                                          | As for JSON Schema.                                                                                                                                                  |
+| `externalDocs`                                        | The first of the `links` of a type or an expression.                                                                                                                 |
+| `discriminator`                                       | `add` of the block, at the schema of the type that others extend, such as `/components/schemas/Item`.                                                                |
+| Multi Format Schema Object (`schemaFormat`, `schema`) | The payload of an Avro message: see [Avro payloads](#avro-payloads). Other schema formats describe the same type expressions, which are written as AsyncAPI schemas. |
 
 ## Format block
 
@@ -225,6 +227,17 @@ expressions are written as for [JSON Schema](json-schema.md), with these differe
 - a union with a `discriminator` is a `oneOf` whose variants have their values of that field, as in
   JSON Schema. The `discriminator` of AsyncAPI, which names a field of a type that others extend,
   is not written.
+
+### Avro payloads
+
+A message is an Avro message when its `contentType`, or else the `defaultContentType` of the
+interface's block, is `avro/binary`, `application/avro`, or `application/vnd.apache.avro` with any
+suffix or parameters. Its payload is a Multi Format Schema Object: `schemaFormat`
+`application/vnd.apache.avro;version=1.9.0`, and as `schema` the file that the [Avro](avro.md)
+export writes for the payload, with the definitions it needs in place. The exporter also reports
+what the Avro export reports about the message and the types it refers to. The headers stay
+AsyncAPI schemas, as AsyncAPI needs, and so does the key in the Kafka binding, which takes no other
+schema format. Types that only Avro payloads refer to are not in `components`.
 
 ### Diagnostics
 

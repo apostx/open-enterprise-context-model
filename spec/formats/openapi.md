@@ -64,7 +64,7 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | A path                                                                | `path` of the request's HTTP binding, with the names of its parameters on the wire in braces. |
 | `get`, `put`, `post`, `delete`, `options`, `head`, `patch`, `trace`   | The request whose binding has that `method`.                                                  |
-| `summary`, `description`, `servers`, `parameters`, `$ref`, extensions | `add` of the block. Each operation has its own parameters.                                    |
+| `summary`, `description`, `servers`, `parameters`, `$ref`, extensions | `add` of the block. Each operation has its own parameters, or refers to shared ones.          |
 
 ### Operation
 
@@ -134,12 +134,13 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 
 ### Components
 
-| OpenAPI                                                                                              | Model                                                                                                                                                                                              |
-| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schemas`                                                                                            | The named types that the document refers to, directly or through other types, by [key](#documents).                                                                                                |
-| `securitySchemes`                                                                                    | The security schemes that the document's requirements use, by key: the local identifier, or the namespace and the local identifier, such as `admin.key`, where two have the same local identifier. |
-| `responses`, `parameters`, `examples`, `requestBodies`, `headers`, `links`, `callbacks`, `pathItems` | Written in place, where the model has them; `add` of the block, at `/components`, for more.                                                                                                        |
-| Reference Object (`$ref`, `summary`, `description`)                                                  | Not written: the objects are in place. A `$ref` of a Schema Object refers to `components/schemas`.                                                                                                 |
+| OpenAPI                                                                   | Model                                                                                                                                                                                              |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemas`                                                                 | The named types that the document refers to, directly or through other types, by [key](#documents).                                                                                                |
+| `securitySchemes`                                                         | The security schemes that the document's requirements use, by key: the local identifier, or the namespace and the local identifier, such as `admin.key`, where two have the same local identifier. |
+| `responses`, `parameters`                                                 | The parameters, and the responses with content or headers, that two or more operations of the document have alike: see [Shared parameters and responses](#shared-parameters-and-responses).        |
+| `examples`, `requestBodies`, `headers`, `links`, `callbacks`, `pathItems` | Written in place, where the model has them; `add` of the block, at `/components`, for more.                                                                                                        |
+| Reference Object (`$ref`, `summary`, `description`)                       | Of shared parameters and responses, and of the types in `components/schemas`. `summary` and `description` are not written: a shared object is the same for each operation that refers to it.       |
 
 ### Security Scheme and Security Requirement
 
@@ -178,11 +179,11 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 Schema: [`formats/openapi.schema.json`](../../schemas/0.1/formats/openapi.schema.json). Interfaces
 have `jsonSchemaDialect` and `add`; types, expressions, fields and variants have `xml`.
 
-| Member              | Type                          | Description                                                                                                                                                                                      |
-| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `jsonSchemaDialect` | URI                           | Of an interface: the `jsonSchemaDialect` of its document.                                                                                                                                        |
-| `add`               | map of JSON Pointer to object | Of an interface: members to add to objects of its document, by the JSON Pointer of the object, such as `/paths/~1items~1{id}` for a path item. A member that the object has already is left out. |
-| `xml`               | object                        | The XML Object of the schema: `name`, `namespace` (URI), `prefix`, `attribute`, `wrapped` and extensions.                                                                                        |
+| Member              | Type                          | Description                                                                                                                                                                                                                                                                                                       |
+| ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `jsonSchemaDialect` | URI                           | Of an interface: the `jsonSchemaDialect` of its document.                                                                                                                                                                                                                                                         |
+| `add`               | map of JSON Pointer to object | Of an interface: members to add to objects of its document, by the JSON Pointer of the object, such as `/paths/~1items~1{id}` for a path item. A member that the object has already is left out, but for components of a kind that the document has, such as `parameters`, which get those that they do not have. |
+| `xml`               | object                        | The XML Object of the schema: `name`, `namespace` (URI), `prefix`, `attribute`, `wrapped` and extensions.                                                                                                                                                                                                         |
 
 ## Export
 
@@ -222,6 +223,16 @@ or the output. Its body is the `body` field of each outcome, or, when the respon
 an object of the fields that are not headers, with the outcome's `additionalFields`, or the whole
 outcome; with several outcomes, the body is a `oneOf` of them. An operation example goes to the
 first response that carries its error, or that carries the output when it has none.
+
+### Shared parameters and responses
+
+A parameter that two or more operations of the document have alike, and a response with content or
+headers that they have alike, are written once, in `components/parameters` and
+`components/responses`, and the operations refer to them. A shared parameter has the key of its
+name on the wire, such as `page`, or of its name and location, such as `id.path`, where another
+shared parameter has that name; a response, the names of its outcomes, such as `not-found`, or
+else its status. Keys are numbered where they would be the same, in the order of the paths, then
+the webhooks, each operation before its callbacks.
 
 ### Diagnostics
 

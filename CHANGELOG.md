@@ -31,7 +31,9 @@ The first draft of the specification, with its schemas and reference tooling.
   the computation of reliabilities.
 - `@oecm/export`: exporters to the Backstage catalog, FINOS CALM 1.3, the Structurizr DSL, DBML,
   JSON Schema, OpenAPI 3.1, AsyncAPI 3.0, Protocol Buffers, GraphQL SDL, Apache Avro and SKOS, each
-  with its [coverage matrix](spec/formats/README.md).
+  with its [coverage matrix](spec/formats/README.md). AsyncAPI writes the payloads of Avro messages
+  as Avro schemas, and OpenAPI writes the parameters and responses that operations share once, in
+  components.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export` and
   `reliability`.
 
