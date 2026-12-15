@@ -5,13 +5,13 @@
   "description": "Definitions shared by all modules: identifiers, references, common entity members and the generic relationships collection.",
   "$defs": {
     "localId": {
-      "description": "Local identifier: lowercase ASCII letters and digits in groups separated by a single '-', '_' or '.', at most 63 characters.",
+      "description": "Local identifier: lowercase ASCII letters and digits in groups separated by a single '-', '_' or '.', at most 100 characters.",
       "type": "string",
       "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
-      "maxLength": 63
+      "maxLength": 100
     },
     "namespace": {
-      "description": "Namespace of the entities a model defines; same syntax as a local identifier.",
+      "description": "Namespace of the entities a model defines; same syntax as a local identifier, at most 63 characters.",
       "type": "string",
       "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
       "maxLength": 63
@@ -20,7 +20,7 @@
       "description": "Reference to an entity: 'local-id' (the referring model's namespace, then the root namespace), 'namespace/local-id', or '/local-id' (root namespace).",
       "type": "string",
       "pattern": "^(/?[a-z0-9]+([._-][a-z0-9]+)*|[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*)$",
-      "maxLength": 128
+      "maxLength": 164
     },
     "markdown": {
       "description": "Markdown text (CommonMark).",
@@ -41,9 +41,9 @@
       "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
     },
     "dateTime": {
-      "description": "A date and time with its offset, as in RFC 3339, such as 2026-05-04T10:00:00Z.",
+      "description": "A date, such as 2026-05-04, or a date and time with its offset, as in RFC 3339, such as 2026-05-04T10:00:00Z; the seconds may be left out.",
       "type": "string",
-      "format": "date-time"
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2}))?$"
     },
     "memberPointer": {
       "description": "A JSON Pointer to a member of an entity, from the entity, such as /columns/0/type.",

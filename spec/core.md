@@ -34,7 +34,7 @@ A model is an object with these members:
 | `links`            | list of links   | OPTIONAL. Where to read more about the model ([Links](#links)), such as its decision records.                    |
 | `formats`          | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)).        |
 | `revision`         | string          | OPTIONAL. The revision of the model, such as a version number or a commit; it changes with every change.         |
-| `generatedAt`      | date-time       | OPTIONAL. When the model was produced, as in RFC 3339.                                                           |
+| `generatedAt`      | date-time       | OPTIONAL. When the model was produced ([Text](#text)).                                                           |
 | `generator`        | object          | OPTIONAL. The tool that produced the model: its `name` (REQUIRED) and `version`.                                 |
 | `reliabilityRules` | object          | OPTIONAL, in the root model only. How tools compute reliability ([Knowledge](modules/knowledge.md#reliability)). |
 | `namespace`        | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).                          |
@@ -80,7 +80,7 @@ domains:
 ### Local identifiers
 
 A local identifier is a string of lowercase ASCII letters and digits, in groups separated by a
-single `-`, `_` or `.`, at most 63 characters long: it matches `^[a-z0-9]+([._-][a-z0-9]+)*$`.
+single `-`, `_` or `.`, at most 100 characters long: it matches `^[a-z0-9]+([._-][a-z0-9]+)*$`.
 Identifiers SHOULD NOT change; an entity that is renamed keeps its identifier. When an identifier
 changes nonetheless, the entity lists the identifiers it had in `formerIds`, written as references
 in its model's namespace, such as `old-name` or `billing/old-name`:
@@ -91,7 +91,7 @@ in its model's namespace, such as `old-name` or `billing/old-name`:
 
 ### Namespaces
 
-A namespace has the same syntax as a local identifier.
+A namespace has the same syntax as a local identifier, at most 63 characters long.
 
 - A model with a `namespace` member defines its entities in that namespace.
 - A nested model without `namespace` uses the namespace of the model it is nested in.
@@ -247,6 +247,9 @@ names the place one way at most: by `operationId`, by `method` with `path`, by `
 - Members documented as **Markdown text** hold CommonMark. Consumers SHOULD NOT render raw HTML in
   it and SHOULD NOT load remote resources it refers to without a user's action.
 - Other strings are plain text.
+- Members documented as **date-time** hold a date, such as `2026-05-04`, or a date and time with
+  its offset as in RFC 3339, such as `2026-05-04T10:00:00Z`; the seconds may be left out, as in
+  `2026-05-04T10:00Z`. A date alone stands for its start in UTC where a time is needed.
 
 ## Relationships
 

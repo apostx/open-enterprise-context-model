@@ -28,7 +28,7 @@ Members: the [common members](../core.md#every-entity), and:
 | `version`     | string    | The version of what was read, as its project names it, such as the release at the commit or the version in its build file.    |
 | `document`    | reference | The document of the model that the source is, or that was taken from it. (`document`)                                         |
 | `author`      | reference | Who wrote or gave the source, such as a person who was asked. (`group`, `person`)                                             |
-| `capturedAt`  | date-time | When the source was read, as in RFC 3339, such as `2026-05-04T10:00:00Z`.                                                     |
+| `capturedAt`  | date-time | When the source was read, such as `2026-05-04T10:00:00Z` ([Text](../core.md#text)).                                           |
 | `derivedFrom` | reference | The source that this one was taken from, such as a wiki page copied from a design document. (`source`)                        |
 
 The **underlying source** of a source is the end of its `derivedFrom` chain, which MUST NOT form a
