@@ -40,6 +40,12 @@ The first draft of the specification, with its schemas and reference tooling.
   their description. Tests check that the expected files have every row of the matrices that the
   exporters write, that a row not written gives one of a fixed set of reasons, and that every text
   of the test models is written, reported or named on its format's page as having no place.
+  Further tests check the matrix of each format against the format's official definition, read
+  every output back and compare its values with the model, and check that a model split over files
+  and its bundle give the same files. A format whose matrix has presentation or constructs that are
+  not model data is partial; the [coverage report](docs/coverage-report.md) sums up every format.
+  OpenAPI, AsyncAPI and GraphQL documents can hold types that nothing in them refers to, listed in
+  `types` of the interface's format block.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
   `reliability`, `index` and `get` (with `--select` for parts of entities).
 

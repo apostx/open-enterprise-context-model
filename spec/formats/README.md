@@ -1,7 +1,9 @@
 # Formats
 
 Export targets of the model. A format is officially supported, for a version of it, only when the
-requirements of [Conformance](../conformance.md#format-support) are met.
+requirements of [Conformance](../conformance.md#format-support) are met. The
+[coverage report](../../docs/coverage-report.md) sums up the coverage of every format and how it is
+verified.
 
 | Format                            | Identifier    | Knowledge exported                                           | Status                                                                     |
 | --------------------------------- | ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- |

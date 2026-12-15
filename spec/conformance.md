@@ -31,8 +31,9 @@ A model conforms to this specification when, after its includes are resolved:
 
 A format is officially supported, for a version of it, when:
 
-1. its page has a **coverage matrix**: every construct of the format, mapped to the shared concept
-   or format block that holds it, or marked as presentation that the model does not hold;
+1. its page has a **coverage matrix**: every construct of the format, as its official definition
+   names it, mapped to the shared concept or format block that holds it, or to a reason why the
+   model need not hold it, such as being derived from other constructs or outside the document;
 2. its **format block**, if any, has a schema;
 3. **export tests** exercise every row of the matrix, compare the output with expected files, and
    check it with the format's official validator or parser where one exists;
@@ -40,10 +41,13 @@ A format is officially supported, for a version of it, when:
    [list of formats](formats/README.md#page-of-a-format) fixes, and each text of the test models,
    such as a name or a description, is in the output, in a diagnostic, or among what the format's
    page says it has no place for;
-5. exporting the same model twice gives byte-identical output.
+5. exporting the same model twice gives byte-identical output, and a model split over files gives
+   the same output as its bundle.
 
-A format whose matrix has constructs that the model does not cover yet is **partial**: its page and
-the [list of formats](formats/README.md) say which.
+A format whose matrix has constructs that the model does not cover yet, or does not hold because
+they are presentation or not model data, is **partial**: its page and the
+[list of formats](formats/README.md) say which. The [coverage report](../docs/coverage-report.md)
+sums up every format.
 
 ## Diagnostics
 
