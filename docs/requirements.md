@@ -31,8 +31,9 @@ as DomainMap are consumers of the model, not its owners or dependencies.
 - **Facts first, knowledge about them optional.** The model describes the systems; where a fact
   came from, how far it can be relied on and which sources disagree are optional knowledge about
   it, in one shared form ([ADR 0009](adr/0009-knowledge-about-the-model.md)).
-- **Not a presentation format.** Views, styles, layouts and colours are not part of the model.
-  Exporters and viewers derive presentation from it.
+- **Presentation is optional.** The model may hold views, styles and layouts
+  ([ADR 0010](adr/0010-optional-presentation.md)); without them, exporters and viewers derive
+  presentation from the facts.
 - **Not a context-selection engine.** Selecting context for a task, ranking and AI-specific
   optimisation are done by separate tools on top of the model.
 

@@ -15,8 +15,10 @@ supported format and viewer is then produced from that one model.
   model. Formats are generated from the model; the model is not restored from them.
   ([ADR 0001](docs/adr/0001-superset-model-export-only.md))
 - **Shared concepts, format blocks.** What several formats can say is modelled once; what only one
-  format needs lives in that format's block. Presentation (views, styles) is not part of the model.
+  format needs lives in that format's block.
   ([ADR 0002](docs/adr/0002-shared-concepts-and-format-blocks.md))
+- **Presentation is optional.** A model may hold views and styles; without them, exporters generate
+  their own. ([ADR 0010](docs/adr/0010-optional-presentation.md))
 - **One contract model.** Types, operations, messages and channels are described independently of
   protocols; OpenAPI, AsyncAPI, protobuf, GraphQL, JSON Schema and Avro are generated from them.
   ([ADR 0003](docs/adr/0003-one-contract-model.md))
@@ -24,8 +26,9 @@ supported format and viewer is then produced from that one model.
   namespaced. A model can be one file or split down to single values with `$include`, and teams
   can own their parts. ([ADR 0004](docs/adr/0004-identifiers-and-relationships.md),
   [ADR 0005](docs/adr/0005-structural-composition.md))
-- **Facts only.** How well something is known, and where a fact came from, is left to the tools
-  that assemble the model. ([ADR 0006](docs/adr/0006-knowledge-quality-outside-the-model.md))
+- **Facts first.** The model describes the systems; where a fact came from, how far it can be
+  relied on and which sources disagree are optional knowledge about it.
+  ([ADR 0009](docs/adr/0009-knowledge-about-the-model.md))
 
 ## A first model
 

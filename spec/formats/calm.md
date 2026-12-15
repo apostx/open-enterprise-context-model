@@ -1,7 +1,7 @@
 # FINOS CALM
 
 Identifier: `calm`. Status: **partial**. Every construct of architecture documents has a place in
-the model, except flows, which come with the flows module.
+the model, flows included; the exporter does not write data stores, tables and contracts yet.
 
 - **Version:** CALM 1.3 architecture documents.
 - **Validator:** the export tests check every architecture with the schema of `@finos/calm-schema`
@@ -152,9 +152,9 @@ The exporter reports:
 ### Not in the architecture
 
 CALM has no place for domains, groups, people, repositories, log sources, data snapshots,
-glossaries, topics, terms and documents, so the exporter leaves them out; their identifiers can
-appear in the metadata, such as `owner` or `source`. It also leaves out relationships of other types
-than `depends-on`, and relationships between entities that are not nodes or interfaces. The exporter
-does not write data stores and tables yet, nor the entities of the
+glossaries, topics, terms, documents, views and styles, so the exporter leaves them out; their
+identifiers can appear in the metadata, such as `owner` or `source`. It also leaves out
+relationships of other types than `depends-on`, and relationships between entities that are not
+nodes or interfaces. The exporter does not write data stores and tables yet, nor the entities of the
 [contracts module](../modules/contracts.md) (types, operations, messages, channels and security
 schemes); the members that module adds to interfaces stay in their metadata.

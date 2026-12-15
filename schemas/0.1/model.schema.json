@@ -136,6 +136,12 @@
         "documents": {
           "$ref": "modules/documents.schema.json#/$defs/documents"
         },
+        "views": {
+          "$ref": "modules/views.schema.json#/$defs/views"
+        },
+        "styles": {
+          "$ref": "modules/views.schema.json#/$defs/styles"
+        },
         "glossaries": {
           "$ref": "modules/glossary.schema.json#/$defs/glossaries"
         },

@@ -26,3 +26,17 @@ systems:
     owner: platform
 environments: { $include: ./deployment.yaml#/environments }
 resources: { $include: ./deployment.yaml#/resources }
+# Optional presentation: without views, exporters generate their own.
+views:
+  shop-inside:
+    kind: container
+    name: Inside the shop
+    description: The parts of the shop and who uses them.
+    scope: shop
+    layout: { direction: left-right }
+  order-placing:
+    kind: dynamic
+    name: Placing an order
+    flow: orders/ordering-flow
+styles:
+  databases: { target: element, tag: database, shape: cylinder, background: '#438dd5' }

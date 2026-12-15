@@ -28,31 +28,31 @@ has a place in the model; architecture files (`diagram_type: arch`) do not yet.
 
 ### Tables and columns
 
-| DBML                                                              | Model                                                                                                                |
-| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `Table` name                                                      | A [table](../modules/data.md#tables) of the store: its `schema` and `name`, else its local identifier.               |
-| `note` and `Note` of a table                                      | `description`, else `summary`.                                                                                       |
-| Custom properties of a table                                      | Members that DBML has no setting for, such as `kind`, `owner`, `lifecycle`, `tags` and extensions, and `properties`. |
-| Column name and type                                              | `columns`: `name` and `type`.                                                                                        |
-| `pk`, `primary key`                                               | `primaryKey` with one column and no other member.                                                                    |
-| `null`, `not null`                                                | `nullable`.                                                                                                          |
-| `unique`                                                          | `unique`.                                                                                                            |
-| `increment`                                                       | `autoIncrement`.                                                                                                     |
-| `default`: a string, number, `true`, `false`, `null`              | `default`.                                                                                                           |
-| `default`: an expression in backticks                             | `defaultExpression`.                                                                                                 |
-| `check`                                                           | `checks` of the column without `name`.                                                                               |
-| `note` of a column                                                | `description`.                                                                                                       |
-| Custom properties of a column                                     | `properties` and extensions of the column.                                                                           |
-| Inline `ref`                                                      | `relations` of the table; the exporter writes `Ref` statements.                                                      |
-| `indexes`: columns, expressions, `asc`, `desc`                    | `indexes`: `columns`, as column names, or `column` or `expression` with `order`.                                     |
-| `indexes`: `pk`                                                   | `primaryKey`, with `name`, `type` and `description`.                                                                 |
-| `indexes`: `unique`, `name`, `type`, `note`                       | `unique`, `name`, `type`, `description`.                                                                             |
-| `checks`: expression and `name`                                   | `checks` of the table, and the named `checks` of its columns.                                                        |
-| `records`, in a table or outside it                               | `records`: `rows`, by column name.                                                                                   |
-| `records` values: strings, numbers, booleans, `null`, expressions | Values of rows; an expression is an object with `expression`.                                                        |
-| `records` `[example]`                                             | `example`.                                                                                                           |
-| `headercolor`                                                     | Presentation.                                                                                                        |
-| `as` aliases, `TablePartial` and `~partial`                       | Ways of writing a file: not model data. The exporter writes every table and column in full.                          |
+| DBML                                                              | Model                                                                                                                                 |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `Table` name                                                      | A [table](../modules/data.md#tables) of the store: its `schema` and `name`, else its local identifier.                                |
+| `note` and `Note` of a table                                      | `description`, else `summary`.                                                                                                        |
+| Custom properties of a table                                      | Members that DBML has no setting for, such as `kind`, `owner`, `lifecycle`, `tags` and extensions, and `properties`.                  |
+| Column name and type                                              | `columns`: `name` and `type`.                                                                                                         |
+| `pk`, `primary key`                                               | `primaryKey` with one column and no other member.                                                                                     |
+| `null`, `not null`                                                | `nullable`.                                                                                                                           |
+| `unique`                                                          | `unique`.                                                                                                                             |
+| `increment`                                                       | `autoIncrement`.                                                                                                                      |
+| `default`: a string, number, `true`, `false`, `null`              | `default`.                                                                                                                            |
+| `default`: an expression in backticks                             | `defaultExpression`.                                                                                                                  |
+| `check`                                                           | `checks` of the column without `name`.                                                                                                |
+| `note` of a column                                                | `description`.                                                                                                                        |
+| Custom properties of a column                                     | `properties` and extensions of the column.                                                                                            |
+| Inline `ref`                                                      | `relations` of the table; the exporter writes `Ref` statements.                                                                       |
+| `indexes`: columns, expressions, `asc`, `desc`                    | `indexes`: `columns`, as column names, or `column` or `expression` with `order`.                                                      |
+| `indexes`: `pk`                                                   | `primaryKey`, with `name`, `type` and `description`.                                                                                  |
+| `indexes`: `unique`, `name`, `type`, `note`                       | `unique`, `name`, `type`, `description`.                                                                                              |
+| `checks`: expression and `name`                                   | `checks` of the table, and the named `checks` of its columns.                                                                         |
+| `records`, in a table or outside it                               | `records`: `rows`, by column name.                                                                                                    |
+| `records` values: strings, numbers, booleans, `null`, expressions | Values of rows; an expression is an object with `expression`.                                                                         |
+| `records` `[example]`                                             | `example`.                                                                                                                            |
+| `headercolor`                                                     | The `background` of the last element [style](../modules/views.md#styles), by identifier, whose tag is a tag or the kind of the table. |
+| `as` aliases, `TablePartial` and `~partial`                       | Ways of writing a file: not model data. The exporter writes every table and column in full.                                           |
 
 ### Between tables
 
@@ -125,8 +125,9 @@ The exporter reports:
 
 DBML has no place for groups, people, systems, components, actors, interfaces, interactions,
 environments, resources, deployments, log sources, data snapshots, glossaries, topics, terms,
-documents, flows, repositories, relationships, including `reads` and `writes`, and the entities of
-the [contracts module](../modules/contracts.md), so the exporter leaves them out; their identifiers
-can appear in front matter and custom properties, such as `provider` and `owner`. It also leaves out
-the `description` of enums, and extensions of enums, enum values, keys, indexes, checks and records,
+documents, flows, views, styles other than the header colours of tables, repositories,
+relationships, including `reads` and `writes`, and the entities of the [contracts
+module](../modules/contracts.md), so the exporter leaves them out; their identifiers can appear in
+front matter and custom properties, such as `provider` and `owner`. It also leaves out the
+`description` of enums, and extensions of enums, enum values, keys, indexes, checks and records,
 which DBML has no custom properties for.

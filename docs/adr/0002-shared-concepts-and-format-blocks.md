@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; presentation superseded by 0010
 date: 2026-12-10
 ---
 
@@ -26,7 +26,8 @@ Several formats also carry presentation: Structurizr views and styles, DBML head
   their own format.
 - **Presentation data is not part of the model**: views, styles, layouts, colours and icons.
   Exporters generate the presentation a format needs (for example the default views of a
-  Structurizr workspace), and viewers draw their own.
+  Structurizr workspace), and viewers draw their own. Superseded by
+  [ADR 0010](0010-optional-presentation.md): the model may hold presentation, optionally.
 
 ## Consequences
 
