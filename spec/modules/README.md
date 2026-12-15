@@ -14,6 +14,7 @@ members, and the rules beyond the schema. A model may use any combination of mod
 | [Data](data.md)                  | `dataStores`, `tables`, `dataSnapshots`                          | draft   |
 | [Contracts](contracts.md)        | `types`, `operations`, `messages`, `channels`, `securitySchemes` | draft   |
 | [Knowledge](knowledge.md)        | `sources`                                                        | draft   |
+| [Glossary](glossary.md)          | `glossaries`, `topics`, `terms`                                  | draft   |
 | Flows                            | business flows                                                   | planned |
 
 Every module starts from the coverage matrices of the [formats](../formats/README.md) that export

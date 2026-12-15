@@ -129,6 +129,15 @@
         },
         "sources": {
           "$ref": "modules/knowledge.schema.json#/$defs/sources"
+        },
+        "glossaries": {
+          "$ref": "modules/glossary.schema.json#/$defs/glossaries"
+        },
+        "topics": {
+          "$ref": "modules/glossary.schema.json#/$defs/topics"
+        },
+        "terms": {
+          "$ref": "modules/glossary.schema.json#/$defs/terms"
         }
       },
       "patternProperties": {
