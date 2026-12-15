@@ -27,18 +27,25 @@ Collection `components`, entity type `component`. A part of a system: a deployab
 
 Members: the [common members](../core.md#every-entity), the [members of owned entities](../core.md#owned-entities), and:
 
-| Member         | Type                                      | Description                                                                                                           |
-| -------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `kind`         | string                                    | What kind of component it is, such as service, website, library, database, queue or module. Other values are allowed. |
-| `system`       | reference                                 | The system the component is part of. Inner modules name their parent instead. (`system`) Containment.                 |
-| `parent`       | reference                                 | The component this inner module is part of. (`component`) Containment.                                                |
-| `technologies` | list of strings                           | Technologies the element is built with or runs on, such as languages, frameworks and products.                        |
-| `source`       | [code location](source.md#code-locations) | Where the component's code lives.                                                                                     |
+| Member                | Type                                      | Description                                                                                                           |
+| --------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `kind`                | string                                    | What kind of component it is, such as service, website, library, database, queue or module. Other values are allowed. |
+| `system`              | reference                                 | The system the component is part of. Inner modules name their parent instead. (`system`) Containment.                 |
+| `parent`              | reference                                 | The component this inner module is part of. (`component`) Containment.                                                |
+| `technologies`        | list of strings                           | Technologies the element is built with or runs on, such as languages, frameworks and products.                        |
+| `source`              | [code location](source.md#code-locations) | Where the component's code lives.                                                                                     |
+| `responsibilities`    | list of strings                           | What the component is responsible for, one short item each.                                                           |
+| `infrastructureNames` | list of strings                           | Names that infrastructure uses for the component, such as workload, resource or service account names.                |
+| `peripheral`          | boolean                                   | Whether the component supports the system without being part of its architecture, such as a web analytics tool.       |
 
 A component names its `system`, or, as an inner module, its `parent` component, but not both: an
 inner module belongs to the system of its parent. Components that are deployed or run on their own
 (the containers of C4) name their system; their inner modules (the components of C4) name their
 parent and MAY nest further.
+
+`infrastructureNames` link a component to what infrastructure calls it, where deployments do not
+say: the names that logs, metrics, cloud resources and access policies show. Viewers MAY leave
+peripheral components off the map of a system unless asked, and show them where they take part.
 
 ## Actors
 
@@ -74,14 +81,37 @@ Collection `interactions`, entity type `interaction`. One element using another:
 
 Members: the [common members](../core.md#every-entity), and:
 
-| Member         | Type                            | Description                                                                                    |
-| -------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `source`       | reference                       | REQUIRED. The element that initiates the interaction. (`actor`, `system`, `component`)         |
-| `target`       | reference                       | REQUIRED. The element it interacts with. (`actor`, `system`, `component`, `interface`)         |
-| `style`        | `synchronous` or `asynchronous` | Whether the source waits for the target.                                                       |
-| `protocol`     | string                          | The protocol used, such as https or amqp. Other values are allowed.                            |
-| `technologies` | list of strings                 | Technologies the element is built with or runs on, such as languages, frameworks and products. |
+| Member           | Type                            | Description                                                                                                                                                                                        |
+| ---------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source`         | reference                       | REQUIRED. The element that initiates the interaction. (`actor`, `system`, `component`)                                                                                                             |
+| `target`         | reference                       | REQUIRED. The element it interacts with. (`actor`, `system`, `component`, `interface`)                                                                                                             |
+| `style`          | `synchronous` or `asynchronous` | Whether the source waits for the target.                                                                                                                                                           |
+| `protocol`       | string                          | The protocol used, such as https or amqp. Other values are allowed.                                                                                                                                |
+| `technologies`   | list of strings                 | Technologies the element is built with or runs on, such as languages, frameworks and products.                                                                                                     |
+| `pattern`        | string                          | How the communication works: `request-response`, `one-way` (a message without a response), `publish-subscribe`, `point-to-point` (through a queue), `streaming`, `batch`, `polling` or `callback`. |
+| `dataFlow`       | string                          | Which way data flows: `to-target` (the default), `to-source`, such as a read, or `both`.                                                                                                           |
+| `uses`           | list of references              | The operations, messages or channels of the [contracts](contracts.md) that the interaction uses. (`operation`, `message`, `channel`)                                                               |
+| `correlatesWith` | reference                       | The interaction this one answers, such as the request of a callback. (`interaction`)                                                                                                               |
+| `dataAccess`     | list of data accesses           | The tables that the interaction reads or writes, for an interaction with a data store.                                                                                                             |
 
 An interaction that targets an interface interacts with the interface's provider through it.
 Interactions MAY form cycles. The `summary` of an interaction says what the source does, read as
 "source summary target", such as "Places orders".
+
+An interaction points the way the request or message travels: from the caller to the callee, from
+a producer to a channel, from a channel to a consumer. `dataFlow` says which way the data goes,
+which differs for a read. `uses` names the operations and messages of the model's contracts;
+`documentation` names places in [documents](documents.md) that describe them otherwise. An
+interaction does not answer itself (`invalid-value`).
+
+### Data accesses
+
+| Member        | Type            | Description                                                                                               |
+| ------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| `table`       | reference       | REQUIRED. The table. (`table`)                                                                            |
+| `mode`        | string          | REQUIRED. Whether the interaction reads, writes, or both: `read`, `write`, `read-write`.                  |
+| `columns`     | list of strings | The columns read or written; without it, the whole table. They are columns of the table (`unknown-name`). |
+| `description` | Markdown        | What is read or written, when the names do not say.                                                       |
+
+The [relationship types](data.md#reading-and-writing-data) `reads` and `writes` say the same of a
+system or component as a whole; data accesses say it of one interaction.

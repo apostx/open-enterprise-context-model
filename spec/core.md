@@ -121,25 +121,26 @@ also has an entity with that local identifier, validators report a warning; writ
 
 ### Every entity
 
-| Member               | Type                            | Description                                                                                     |
-| -------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `name`               | string                          | The name people use for the entity. Tools fall back to the local identifier.                    |
-| `title`              | string                          | A human-friendly name in English ([Names and languages](#names-and-languages)).                 |
-| `language`           | language tag                    | The language of the entity's names ([Names and languages](#names-and-languages)).               |
-| `summary`            | string                          | One sentence, plain text, saying what the entity is or does. Used for overviews.                |
-| `description`        | Markdown text                   | Everything else worth reading about the entity.                                                 |
-| `aliases`            | list of strings                 | Other names the entity is known by, such as abbreviations and former names.                     |
-| `tags`               | list of strings                 | Free labels for grouping and selection.                                                         |
-| `properties`         | map of string → scalar          | Further facts as key-value pairs; values are strings, numbers or booleans.                      |
-| `links`              | list of [links](#links)         | Where to read more about the entity.                                                            |
-| `formats`            | [format blocks](#format-blocks) | Data that only one export format needs.                                                         |
-| `citations`          | list of citations               | Where the entity's claims come from ([Knowledge](modules/knowledge.md)).                        |
-| `alternatives`       | list of alternatives            | Other values that sources give its members ([Knowledge](modules/knowledge.md)).                 |
-| `reliability`        | number                          | How far the entity can be relied on, from 0 to 1 ([Knowledge](modules/knowledge.md)).           |
-| `formerIds`          | list of strings                 | Identifiers that the entity had before ([Local identifiers](#local-identifiers)).               |
-| `environments`       | list of references              | The only environments the entity is in ([Presence in environments](#presence-in-environments)). |
-| `exceptEnvironments` | list of references              | The environments the entity is not in ([Presence in environments](#presence-in-environments)).  |
-| `x-*`                | any                             | [Extensions](#extensions).                                                                      |
+| Member               | Type                                            | Description                                                                                     |
+| -------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `name`               | string                                          | The name people use for the entity. Tools fall back to the local identifier.                    |
+| `title`              | string                                          | A human-friendly name in English ([Names and languages](#names-and-languages)).                 |
+| `language`           | language tag                                    | The language of the entity's names ([Names and languages](#names-and-languages)).               |
+| `summary`            | string                                          | One sentence, plain text, saying what the entity is or does. Used for overviews.                |
+| `description`        | Markdown text                                   | Everything else worth reading about the entity.                                                 |
+| `aliases`            | list of strings                                 | Other names the entity is known by, such as abbreviations and former names.                     |
+| `tags`               | list of strings                                 | Free labels for grouping and selection.                                                         |
+| `properties`         | map of string → scalar                          | Further facts as key-value pairs; values are strings, numbers or booleans.                      |
+| `links`              | list of [links](#links)                         | Where to read more about the entity.                                                            |
+| `documentation`      | list of [document locators](#document-locators) | Documents of the model, or places in them, that describe the entity.                            |
+| `formats`            | [format blocks](#format-blocks)                 | Data that only one export format needs.                                                         |
+| `citations`          | list of citations                               | Where the entity's claims come from ([Knowledge](modules/knowledge.md)).                        |
+| `alternatives`       | list of alternatives                            | Other values that sources give its members ([Knowledge](modules/knowledge.md)).                 |
+| `reliability`        | number                                          | How far the entity can be relied on, from 0 to 1 ([Knowledge](modules/knowledge.md)).           |
+| `formerIds`          | list of strings                                 | Identifiers that the entity had before ([Local identifiers](#local-identifiers)).               |
+| `environments`       | list of references                              | The only environments the entity is in ([Presence in environments](#presence-in-environments)). |
+| `exceptEnvironments` | list of references                              | The environments the entity is not in ([Presence in environments](#presence-in-environments)).  |
+| `x-*`                | any                                             | [Extensions](#extensions).                                                                      |
 
 All of them are OPTIONAL. Lists MUST NOT contain the same item twice.
 
@@ -204,6 +205,23 @@ Known lifecycle values:
 | `title`   | string        | What the link opens.                                                                                                     |
 | `type`    | string        | What kind of resource it is, such as `documentation`, `runbook`, `dashboard`; `adr` for an architecture decision record. |
 | `formats` | format blocks | Data of the link that only one export format needs ([Format blocks](#format-blocks)).                                    |
+
+### Document locators
+
+A document locator names a [document](modules/documents.md) of the model, or a place in it. It
+names the place one way at most: by `operationId`, by `method` with `path`, by `channel` (with
+`message`), or by `pointer` (`invalid-value`).
+
+| Member        | Type         | Description                                                                      |
+| ------------- | ------------ | -------------------------------------------------------------------------------- |
+| `document`    | reference    | REQUIRED. The document. (`document`)                                             |
+| `operationId` | string       | The operation, by its operationId in an OpenAPI or AsyncAPI document.            |
+| `method`      | string       | The HTTP method of an OpenAPI operation, in lowercase; needs `path`.             |
+| `path`        | string       | The path template of an OpenAPI operation, such as /orders/{id}; needs `method`. |
+| `channel`     | string       | The channel of an AsyncAPI document.                                             |
+| `message`     | string       | A message of the channel; needs `channel`.                                       |
+| `pointer`     | JSON Pointer | A place in the document, such as /components/schemas/Order.                      |
+| `label`       | string       | What the place is called, for readers, such as a gRPC method of a protobuf file. |
 
 ### Text
 

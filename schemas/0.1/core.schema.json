@@ -77,6 +77,50 @@
       "patternProperties": { "^x-": true },
       "additionalProperties": false
     },
+    "documentLocator": {
+      "description": "A document, or a place in it: an operation, a channel and message, or a JSON Pointer. Give at most one of operationId, method with path, channel, and pointer.",
+      "type": "object",
+      "required": ["document"],
+      "properties": {
+        "document": {
+          "description": "The document.",
+          "$ref": "#/$defs/reference",
+          "x-oecm-ref": { "types": ["document"] }
+        },
+        "operationId": {
+          "description": "The operation, by its operationId in an OpenAPI or AsyncAPI document.",
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "method": {
+          "description": "The HTTP method of an OpenAPI operation, with path.",
+          "enum": ["get", "put", "post", "delete", "options", "head", "patch", "trace", "query"]
+        },
+        "path": {
+          "description": "The path template of an OpenAPI operation, with method.",
+          "type": "string",
+          "pattern": "^/"
+        },
+        "channel": {
+          "description": "The channel of an AsyncAPI document.",
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "message": {
+          "description": "A message of the channel; needs channel.",
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "pointer": {
+          "description": "A JSON Pointer into the document, such as /components/schemas/Order.",
+          "$ref": "#/$defs/memberPointer"
+        },
+        "label": {
+          "description": "What the place is called, for readers, such as a gRPC method in a protobuf file.",
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "dependentRequired": { "method": ["path"], "path": ["method"], "message": ["channel"] },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
     "citations": {
       "type": "array",
       "items": { "$ref": "#/$defs/citation" },
@@ -186,6 +230,12 @@
         "links": {
           "type": "array",
           "items": { "$ref": "#/$defs/link" },
+          "uniqueItems": true
+        },
+        "documentation": {
+          "description": "Documents, or places in them, that describe the entity.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/documentLocator" },
           "uniqueItems": true
         },
         "formats": { "$ref": "#/$defs/formats" },
