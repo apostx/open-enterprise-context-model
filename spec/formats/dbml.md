@@ -7,9 +7,10 @@ and diagram views; architecture files (`diagram_type: arch`) do not yet.
 - **Version:** DBML, as `@dbml/core` 13 parses it.
 - **Parser:** the export tests compare the output with expected files, parse every file with
   `@dbml/core` 13.1 and read it back: the store, its enums, and every table, column, key, index,
-  check, row, relation, table group and lineage edge that the exporter does not report as left out.
-- **Output:** one file for each data store, `<namespace>/<local identifier>.dbml`, or
-  `<local identifier>.dbml` in the root namespace.
+  check, row, relation, table group and lineage edge that the exporter does not report as left out,
+  and the structures of snapshots.
+- **Output:** one file for each data store and one for each data snapshot,
+  `<namespace>/<local identifier>.dbml`, or `<local identifier>.dbml` in the root namespace.
 
 ## Coverage matrix
 
@@ -54,6 +55,19 @@ and diagram views; architecture files (`diagram_type: arch`) do not yet.
 | `records` `[example]`                                             | `example`.                                                                                                                            |
 | `headercolor`                                                     | The `background` of the last element [style](../modules/views.md#styles), by identifier, whose tag is a tag or the kind of the table. |
 | `as` aliases, `TablePartial` and `~partial`                       | Another way of writing a file: the exporter writes every table and column in full.                                                    |
+
+### Snapshots
+
+A [data snapshot](../modules/data.md#snapshots) becomes a file of its own, so that a viewer shows
+the structure that one source gives, such as the database of one environment.
+
+| DBML                       | Model                                                                                                                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A file of a snapshot       | A data snapshot: the structure that one source gives of a data store.                                                                                                                        |
+| Front matter of a snapshot | The members of the snapshot that DBML has no field for: `store`, `origin`, `environment`, `capturedAt`, `revision` and the others.                                                           |
+| `Project` of a snapshot    | The snapshot's `name`, else its local identifier; the `engine` of its store as `database_type`; its `description`, else `summary`, as `Note`.                                                |
+| `enum` of a snapshot       | `enums` of the snapshot.                                                                                                                                                                     |
+| `Table` of a snapshot      | A table structure with `columns`, written as a table is: its own members, with the `name`, `schema`, `description`, `summary`, `domain` and `kind` of the model's table where it gives none. |
 
 ### Between tables
 
@@ -110,7 +124,9 @@ written in backticks. A column type is written as it is when DBML reads it uncha
   compute both the whole table and some of its columns becomes two `Dep` blocks with the same name,
   as DBML needs one level of downstream in a block.
 - **Order:** front matter, project, enums, tables by identifier, relations, table groups by domain
-  identifier, lineage.
+  identifier, lineage. The tables of a snapshot file are in the order of the snapshot.
+- **Snapshots:** a relation of a structure points to the structure that the snapshot gives for the
+  other table; a relation to a table that the snapshot does not give is left out.
 
 The exporter reports:
 
@@ -119,18 +135,17 @@ The exporter reports:
 - `export-left-out` for two domains of a file with the same name, whose tables are left ungrouped; a
   custom property whose key DBML reads as a setting, such as `note`, or as the key of another one; a
   front matter key with `:`, a line break or spaces at its ends, a key that starts with `---`, the
-  key `diagram_type`, or a value with a line break; an expression with a backtick; a table without
-  columns, which DBML cannot hold; a relation or lineage source with a table of another store, or
-  with a table left out; a relation between the same columns as one written before; and lineage
-  edges that an earlier step has.
+  key `diagram_type`, or a value with a line break; an expression with a backtick; a table or table
+  structure without columns, which DBML cannot hold; a relation or lineage source with a table of
+  another store, with a table left out, or with a table that the snapshot does not give; a relation
+  between the same columns as one written before; and lineage edges that an earlier step has.
 
 ### Not in the files
 
 DBML has no place for groups, people, systems, components, actors, interfaces, interactions,
-environments, resources, deployments, log sources, data snapshots, glossaries, topics, terms,
-documents, flows, views, styles other than the header colours of tables, repositories,
-relationships, including `reads` and `writes`, and the entities of the [contracts
-module](../modules/contracts.md), so the exporter leaves them out; their identifiers can appear in
-front matter and custom properties, such as `provider` and `owner`. It also leaves out the
-`description` of enums, and extensions of enums, enum values, keys, indexes, checks and records,
-which DBML has no custom properties for.
+environments, resources, deployments, log sources, glossaries, topics, terms, documents, flows,
+views, styles other than the header colours of tables, repositories, relationships, including
+`reads` and `writes`, and the entities of the [contracts module](../modules/contracts.md), so the
+exporter leaves them out; their identifiers can appear in front matter and custom properties, such
+as `provider` and `owner`. It also leaves out the `description` of enums, and extensions of enums,
+enum values, keys, indexes, checks and records, which DBML has no custom properties for.
