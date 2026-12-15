@@ -67,6 +67,7 @@ npm run oecm -- export path/to/oecm.yaml --format asyncapi -o out    # one .asyn
 npm run oecm -- export path/to/oecm.yaml --format protobuf -o out    # one .proto file a package
 npm run oecm -- export path/to/oecm.yaml --format graphql -o out     # one .graphql file a GraphQL interface
 npm run oecm -- export path/to/oecm.yaml --format avro -o out        # one .avsc file a type, one .avpr file a protocol
+npm run oecm -- export path/to/oecm.yaml --format skos               # print glossary.ttl, the glossary as SKOS
 npm run oecm -- reliability path/to/oecm.yaml # how far entities can be relied on, and contradictions
 ```
 

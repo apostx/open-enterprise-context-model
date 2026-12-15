@@ -15,6 +15,7 @@ requirements of [Conformance](../conformance.md#format-support) are met.
 | [Protocol Buffers](protobuf.md)   | `protobuf`    | gRPC services and messages                                   | supported                                         |
 | [GraphQL](graphql.md)             | `graphql`     | GraphQL schemas                                              | supported                                         |
 | [Apache Avro](avro.md)            | `avro`        | Data types and protocols                                     | supported                                         |
+| [SKOS](skos.md)                   | `skos`        | Glossaries, topics and terms                                 | partial: no SKOS-XL, no ordered collections       |
 
 Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
 alternatives and reliabilities ([Knowledge](../modules/knowledge.md)), former identifiers, the

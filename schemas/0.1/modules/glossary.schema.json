@@ -107,6 +107,14 @@
           "description": "Spellings that search finds but readers are not shown, such as misspellings.",
           "$ref": "../core.schema.json#/$defs/stringList"
         },
+        "history": {
+          "description": "How the meaning or the use of the term changed over time.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "editorialNote": {
+          "description": "A note for the people who keep the glossary, such as what is still to be checked.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
         "usage": {
           "description": "How and where the term is used, and where it is not.",
           "$ref": "../core.schema.json#/$defs/markdown"

@@ -48,28 +48,30 @@ business. Its `name` is the term as people use it; its `aliases` are its synonym
 Members: the [common members](../core.md#every-entity), the
 [members of owned entities](../core.md#owned-entities), and:
 
-| Member         | Type               | Description                                                                                                   |
-| -------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `glossary`     | reference          | The glossary the term belongs to. (`glossary`) Containment.                                                   |
-| `definition`   | Markdown           | What the term means in this business.                                                                         |
-| `abbreviation` | string             | The short form of the term, such as KYC.                                                                      |
-| `notation`     | string             | A code that identifies the term within its glossary, such as a classification code.                           |
-| `hiddenLabels` | list of strings    | Spellings that search finds but readers are not shown, such as misspellings.                                  |
-| `usage`        | Markdown           | How and where the term is used, and where it is not.                                                          |
-| `examples`     | list of strings    | Examples of the term in use, or of things it names.                                                           |
-| `topics`       | list of references | The subject areas the term belongs to. (`topic`)                                                              |
-| `scope`        | string             | Who uses the term with this meaning: `common`, `industry` or `company`.                                       |
-| `level`        | string             | How much prior knowledge the term takes: `basic`, `intermediate`, `advanced` or `expert`.                     |
-| `status`       | string             | Where the term is in its approval: `draft`, `in-review`, `approved`, `deprecated` or `rejected`.              |
-| `reviewers`    | list of references | Who approves the term, besides the reviewers of its glossary. (`group`, `person`)                             |
-| `broader`      | list of references | More general terms this one is a kind or a part of. (`term`) Containment.                                     |
-| `related`      | list of references | Terms associated with this one, without one being broader. (`term`)                                           |
-| `parts`        | list of references | Terms for the parts that what this term names has. (`term`)                                                   |
-| `validValues`  | list of references | Terms for the values that what this term names can take, such as the currencies of Currency. (`term`)         |
-| `antonyms`     | list of references | Terms with the opposite meaning. (`term`)                                                                     |
-| `replacedBy`   | list of references | Terms to use instead of this one. (`term`)                                                                    |
-| `matches`      | list of matches    | The same or similar concepts in other vocabularies, such as an industry ontology.                             |
-| `about`        | list of references | Elements the term is about, such as the tables, components and flows that hold or handle what it names. (any) |
+| Member          | Type               | Description                                                                                                   |
+| --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `glossary`      | reference          | The glossary the term belongs to. (`glossary`) Containment.                                                   |
+| `definition`    | Markdown           | What the term means in this business.                                                                         |
+| `abbreviation`  | string             | The short form of the term, such as KYC.                                                                      |
+| `notation`      | string             | A code that identifies the term within its glossary, such as a classification code.                           |
+| `hiddenLabels`  | list of strings    | Spellings that search finds but readers are not shown, such as misspellings.                                  |
+| `history`       | Markdown           | How the meaning or the use of the term changed over time.                                                     |
+| `editorialNote` | Markdown           | A note for the people who keep the glossary, such as what is still to be checked.                             |
+| `usage`         | Markdown           | How and where the term is used, and where it is not.                                                          |
+| `examples`      | list of strings    | Examples of the term in use, or of things it names.                                                           |
+| `topics`        | list of references | The subject areas the term belongs to. (`topic`)                                                              |
+| `scope`         | string             | Who uses the term with this meaning: `common`, `industry` or `company`.                                       |
+| `level`         | string             | How much prior knowledge the term takes: `basic`, `intermediate`, `advanced` or `expert`.                     |
+| `status`        | string             | Where the term is in its approval: `draft`, `in-review`, `approved`, `deprecated` or `rejected`.              |
+| `reviewers`     | list of references | Who approves the term, besides the reviewers of its glossary. (`group`, `person`)                             |
+| `broader`       | list of references | More general terms this one is a kind or a part of. (`term`) Containment.                                     |
+| `related`       | list of references | Terms associated with this one, without one being broader. (`term`)                                           |
+| `parts`         | list of references | Terms for the parts that what this term names has. (`term`)                                                   |
+| `validValues`   | list of references | Terms for the values that what this term names can take, such as the currencies of Currency. (`term`)         |
+| `antonyms`      | list of references | Terms with the opposite meaning. (`term`)                                                                     |
+| `replacedBy`    | list of references | Terms to use instead of this one. (`term`)                                                                    |
+| `matches`       | list of matches    | The same or similar concepts in other vocabularies, such as an industry ontology.                             |
+| `about`         | list of references | Elements the term is about, such as the tables, components and flows that hold or handle what it names. (any) |
 
 The scopes:
 
@@ -164,5 +166,5 @@ terms:
 
 ## Export
 
-How each format represents these entities is given in the coverage matrix of the
-[format](../formats/README.md).
+The [SKOS](../formats/skos.md) exporter writes glossaries, topics and terms as RDF. How each format
+represents these entities is given in the coverage matrix of the [format](../formats/README.md).
