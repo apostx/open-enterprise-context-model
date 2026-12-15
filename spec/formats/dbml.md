@@ -124,9 +124,9 @@ The exporter reports:
 ### Not in the files
 
 DBML has no place for groups, people, systems, components, actors, interfaces, interactions,
-environments, resources, deployments, log sources, repositories, relationships, including
-`reads` and `writes`, and the entities of the [contracts module](../modules/contracts.md), so the
-exporter leaves them out; their identifiers can appear in front matter
-and custom properties, such as `provider` and `owner`. It also leaves out the `description` of
-enums, and extensions of enums, enum values, keys, indexes, checks and records, which DBML has no
-custom properties for.
+environments, resources, deployments, log sources, data snapshots, glossaries, topics, terms,
+documents, repositories, relationships, including `reads` and `writes`, and the entities of the
+[contracts module](../modules/contracts.md), so the exporter leaves them out; their identifiers can
+appear in front matter and custom properties, such as `provider` and `owner`. It also leaves out the
+`description` of enums, and extensions of enums, enum values, keys, indexes, checks and records,
+which DBML has no custom properties for.

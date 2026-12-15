@@ -144,9 +144,10 @@ The exporter reports:
 
 ### Not in the catalog
 
-Backstage has no place for the following, so the exporter leaves them out: actors, interfaces,
-the style, protocol and technologies of interactions, environments, the versions, instances,
-endpoints and health checks of deployments, log sources, repositories other than as the source
-location of components, `aliases`, `properties`, `technologies` and `external`. The exporter does
-not write data stores and tables yet, nor the `reads` and `writes` relationships of the data
-module, nor the entities of the [contracts module](../modules/contracts.md).
+Backstage has no place for the following, so the exporter leaves them out: actors, interfaces, the
+style, protocol and technologies of interactions, environments, the versions, instances, endpoints
+and health checks of deployments, log sources, data snapshots, glossaries, topics, terms, documents,
+repositories other than as the source location of components, `aliases`, `properties`,
+`technologies` and `external`. The exporter does not write data stores and tables yet, nor the
+`reads` and `writes` relationships of the data module, nor the entities of the
+[contracts module](../modules/contracts.md).
