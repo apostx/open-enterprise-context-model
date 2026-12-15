@@ -172,9 +172,11 @@ Backstage has no place for the following, so the exporter leaves them out: actor
 protocol and technologies of interactions, environments, the versions, instances, endpoints and
 health checks of deployments, log sources, data snapshots, glossaries, topics, terms, documents,
 flows, views, styles, repositories other than as the source location of components, `aliases`,
-`properties`, `technologies` and `external`. It also leaves out relationships of other types than
-`depends-on`, and `depends-on` relationships whose source is not a component or a resource: only
-those entities have `spec.dependsOn`. The exporter does not write data stores and tables yet, nor
-the `reads` and `writes` relationships of the data module. The entities of the [contracts
-module](../modules/contracts.md) are in the definitions of APIs, and the `protocol` and `version` of
-interfaces where the definitions have them.
+`properties`, `technologies`, `external`, `codenames`, `infrastructureNames`, the `responsibilities`
+and `peripheral` of components, the `domain` of components other than through their system, the
+`repositories` of systems and components, and the `provider` and `instances` of resources. It also
+leaves out relationships of other types than `depends-on`, and `depends-on` relationships whose
+source is not a component or a resource: only those entities have `spec.dependsOn`. The exporter
+does not write data stores and tables yet, nor the `reads` and `writes` relationships of the data
+module. The entities of the [contracts module](../modules/contracts.md) are in the definitions of
+APIs, and the `protocol` and `version` of interfaces where the definitions have them.

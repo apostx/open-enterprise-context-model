@@ -1,8 +1,8 @@
 # DBML
 
 Identifier: `dbml`. Status: **partial**. Every construct of a DBML file that describes a database
-has a place in the model, except inactive references, the colours of references, groups and
-dependencies, sticky notes and diagram views; architecture files (`diagram_type: arch`) do not yet.
+has a place in the model, except the colours of references, groups and dependencies, sticky notes
+and diagram views; architecture files (`diagram_type: arch`) do not yet.
 
 - **Version:** DBML, as `@dbml/core` 13 parses it.
 - **Parser:** the export tests compare the output with expected files, parse every file with
@@ -47,7 +47,7 @@ dependencies, sticky notes and diagram views; architecture files (`diagram_type:
 | Inline `ref`                                                      | `relations` of the table; the exporter writes `Ref` statements.                                                                       |
 | `indexes`: columns, expressions, `asc`, `desc`                    | `indexes`: `columns`, as column names, or `column` or `expression` with `order`.                                                      |
 | `indexes`: `pk`                                                   | `primaryKey`, with `name`, `type` and `description`.                                                                                  |
-| `indexes`: `unique`, `name`, `type`, `note`                       | `unique`, `name`, `type`, `description`.                                                                                              |
+| `indexes`: `unique`, `name`, `type`, `note`                       | `unique`, `name`, `type`, `description` of `indexes`; `uniqueKeys`, which DBML writes as unique indexes.                              |
 | `checks`: expression and `name`                                   | `checks` of the table, and the named `checks` of its columns.                                                                         |
 | `records`, in a table or outside it                               | `records`: `rows`, by column name.                                                                                                    |
 | `records` values: strings, numbers, booleans, `null`, expressions | Values of rows; an expression is an object with `expression`.                                                                         |
@@ -70,7 +70,7 @@ dependencies, sticky notes and diagram views; architecture files (`diagram_type:
 | `note` of a `Ref`                                                                 | `description`.                                                                                                                      |
 | Custom properties of a `Ref`                                                      | `properties` and extensions of the relation.                                                                                        |
 | `color`                                                                           | Presentation.                                                                                                                       |
-| `inactive` of a `Ref`                                                             | Not covered yet: relations that are documented but not in force come in a later version.                                            |
+| `inactive` of a `Ref`                                                             | `enforced: false`: a relation that the database does not enforce.                                                                   |
 | `TableGroup` and its tables                                                       | The `domain` of the tables: the group has the domain's `name`, else its local identifier.                                           |
 | `note` of a `TableGroup`                                                          | The domain's `description`, else its `summary`.                                                                                     |
 | Custom properties of a `TableGroup`                                               | Members of the domain that DBML has no setting for, such as `kind`, `owner` and `parent`, and its `properties`.                     |

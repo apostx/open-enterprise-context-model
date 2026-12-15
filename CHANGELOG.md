@@ -4,6 +4,23 @@ All notable changes to the specification, the schemas and the reference tooling.
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/), and until 1.0 any version may change incompatibly.
 
+## [Unreleased]
+
+### Changed
+
+- Models have a stable `id`, and `generator` gives the `name` and `version` of the tool.
+- Technologies can give their `kind` and `version`, such as `{ name: JVM, kind: runtime, version:
+'21' }`.
+- Components name their own `domain`, `codenames` and `repositories`; systems name their
+  `repositories`; resources name their `provider` and `infrastructureNames`.
+- A component can name both its `system` and its `parent`, and a resource both its `environment`
+  and its `parent`.
+- Repositories need no `url`.
+- Tables have `uniqueKeys`; relations say whether the database `enforced` them, which DBML writes as
+  inactive references; data stores give their `engineVersion`.
+- Citations can give a basis without a source; entities can say how well they are known, in
+  `coverage`; sources give the `version` of what was read and the `document` they are.
+
 ## [0.1.0] - 2026-12-15
 
 The first draft of the specification, with its schemas and reference tooling.

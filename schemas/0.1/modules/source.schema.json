@@ -23,7 +23,6 @@
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         }
       },
-      "required": ["url"],
       "unevaluatedProperties": false
     },
     "repositories": {

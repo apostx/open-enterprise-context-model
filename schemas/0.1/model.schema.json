@@ -20,6 +20,10 @@
         },
         "title": { "$ref": "core.schema.json#/$defs/title" },
         "language": { "$ref": "core.schema.json#/$defs/language" },
+        "id": {
+          "description": "A stable identifier of the model, never changed, which tools keep data by, such as saved views.",
+          "$ref": "core.schema.json#/$defs/localId"
+        },
         "name": {
           "$ref": "core.schema.json#/$defs/nonEmptyString"
         },
@@ -45,8 +49,21 @@
           "$ref": "core.schema.json#/$defs/dateTime"
         },
         "generator": {
-          "description": "The tool that produced the model, with its version.",
-          "$ref": "core.schema.json#/$defs/nonEmptyString"
+          "description": "The tool that produced the model.",
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": {
+              "description": "The name of the tool.",
+              "$ref": "core.schema.json#/$defs/nonEmptyString"
+            },
+            "version": {
+              "description": "The version of the tool.",
+              "$ref": "core.schema.json#/$defs/nonEmptyString"
+            }
+          },
+          "patternProperties": { "^x-": true },
+          "additionalProperties": false
         },
         "reliabilityRules": {
           "$ref": "modules/knowledge.schema.json#/$defs/reliabilityRules"

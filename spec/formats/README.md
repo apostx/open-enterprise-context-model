@@ -10,7 +10,7 @@ verified.
 | [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources, MCP servers, locations                           |
 | [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no decorators, timelines, evidence, patterns                      |
 | [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no custom elements, deployment groups, image views, tool settings |
-| [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files, inactive references, colours               |
+| [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files, colours                                    |
 | [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                                                  |
 | [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                                                  |
 | [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                                                  |
@@ -20,9 +20,9 @@ verified.
 | [SKOS](skos.md)                   | `skos`        | Glossaries, topics and terms                                 | partial: no SKOS-XL, ordered collections, plain notes                      |
 
 Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
-alternatives and reliabilities ([Knowledge](../modules/knowledge.md)), former identifiers, the
-revision of the model and the [snapshots](../modules/data.md#snapshots) of data stores are in no
-format.
+alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former identifiers,
+the identifier, revision and generator of the model and the
+[snapshots](../modules/data.md#snapshots) of data stores are in no format.
 
 ## Page of a format
 

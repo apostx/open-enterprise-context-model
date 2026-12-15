@@ -10,11 +10,11 @@ Collection `repositories`, entity type `repository`. A source code repository.
 
 Members: the [common members](../core.md#every-entity), the [members of owned entities](../core.md#owned-entities), and:
 
-| Member          | Type   | Description                                                                                       |
-| --------------- | ------ | ------------------------------------------------------------------------------------------------- |
-| `url`           | URI    | REQUIRED. Where the repository is browsed or cloned, such as https://git.example.com/shop/orders. |
-| `kind`          | string | The version control system, such as git. Other values are allowed.                                |
-| `defaultBranch` | string | The branch that holds the current state, such as main.                                            |
+| Member          | Type   | Description                                                                             |
+| --------------- | ------ | --------------------------------------------------------------------------------------- |
+| `url`           | URI    | Where the repository is browsed or cloned, such as https://git.example.com/shop/orders. |
+| `kind`          | string | The version control system, such as git. Other values are allowed.                      |
+| `defaultBranch` | string | The branch that holds the current state, such as main.                                  |
 
 ## Code locations
 

@@ -40,7 +40,7 @@ Each [flow](../modules/flows.md) becomes a dynamic view.
 | identifier                                            | The qualified identifier, with `/` written as `__` and `.` as `_`.                                                                                                                                                                                                                       |
 | name                                                  | `name`, else the local identifier. Names must differ among siblings, so a repeated name gets the qualified identifier in parentheses.                                                                                                                                                    |
 | `description`                                         | `summary`, else `description`. A `description` beside a `summary` stays a property.                                                                                                                                                                                                      |
-| `technology`                                          | The `technologies` of components, joined with `, `.                                                                                                                                                                                                                                      |
+| `technology`                                          | The names of the `technologies` of components, with their versions, joined with `, `.                                                                                                                                                                                                    |
 | `tags`                                                | `kind`, `External` for external elements, then `tags`. Structurizr adds its own, such as `Element` and `Container`.                                                                                                                                                                      |
 | `url`                                                 | The URL of the first link.                                                                                                                                                                                                                                                               |
 | `properties`                                          | The members that Structurizr has no field for, as text: lists joined with `, `, other values as JSON. Such as `owner`, `lifecycle`, `source` (the URL of the code), or `links` when there is more than a URL. Then the entries of `properties`, which win over members of the same name. |
@@ -54,7 +54,7 @@ Each [flow](../modules/flows.md) becomes a dynamic view.
 | `->` between deployment or infrastructure nodes | Relationships between resources.                                                                                                                                   |
 | identifier                                      | The qualified identifier, written as for elements.                                                                                                                 |
 | description                                     | `name`, else `summary`, else `description`, else the relationship `type` with `-` written as spaces.                                                               |
-| technology                                      | `protocol`, then `technologies`, joined with `, `.                                                                                                                 |
+| technology                                      | `protocol`, then the names of the `technologies`, with their versions, joined with `, `.                                                                           |
 | `tags`                                          | `Synchronous` or `Asynchronous` for the `style`, the relationship `type`, then `tags`.                                                                             |
 | `url`, `properties`, `perspectives`             | As for elements.                                                                                                                                                   |
 | implied relationships                           | Derived by Structurizr from the written relationships. The exporter writes relationships between higher levels first, so that the derived ones do not clash.       |
@@ -185,5 +185,6 @@ glossaries, topics, terms and documents, nor for domains other than as groups, s
 leaves them out; their identifiers can appear in properties, such as `owner`. It also leaves out
 relationships with any of them at an end, relationships between a resource and an element, and
 relationships with a deployment at an end. The exporter does not write data stores and tables yet,
-nor relationships with them at an end, nor the entities of the
-[contracts module](../modules/contracts.md).
+nor relationships with them at an end, nor the entities of the [contracts
+module](../modules/contracts.md). The `kind` of technologies has no place either: the `technology`
+of an element is one text.

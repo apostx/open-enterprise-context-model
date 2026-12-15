@@ -26,6 +26,7 @@ A model is an object with these members:
 | ------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `$schema`          | string          | OPTIONAL. URI of the JSON Schema, for editors. Tools do not fetch it.                                            |
 | `oecm`             | string          | The version of the specification the model is written for. REQUIRED in the root model.                           |
+| `id`               | local id        | OPTIONAL. A stable identifier of the model, never changed, which tools keep data by, such as saved views.        |
 | `name`             | string          | OPTIONAL. The name of the model, such as the system or organisation it describes.                                |
 | `title`            | string          | OPTIONAL. Its name in English ([Names and languages](#names-and-languages)).                                     |
 | `language`         | language tag    | OPTIONAL. The language of the names in the model ([Names and languages](#names-and-languages)).                  |
@@ -34,7 +35,7 @@ A model is an object with these members:
 | `formats`          | format blocks   | OPTIONAL. Data about the whole model that only one export format needs ([Format blocks](#format-blocks)).        |
 | `revision`         | string          | OPTIONAL. The revision of the model, such as a version number or a commit; it changes with every change.         |
 | `generatedAt`      | date-time       | OPTIONAL. When the model was produced, as in RFC 3339.                                                           |
-| `generator`        | string          | OPTIONAL. The tool that produced the model, with its version.                                                    |
+| `generator`        | object          | OPTIONAL. The tool that produced the model: its `name` (REQUIRED) and `version`.                                 |
 | `reliabilityRules` | object          | OPTIONAL, in the root model only. How tools compute reliability ([Knowledge](modules/knowledge.md#reliability)). |
 | `namespace`        | namespace       | OPTIONAL. The namespace of the entities this model defines ([Namespaces](#namespaces)).                          |
 | `models`           | list of models  | OPTIONAL. Nested models aggregated into this one ([Composition](composition.md#aggregated-models)).              |
@@ -205,6 +206,24 @@ Known lifecycle values:
 | `title`   | string        | What the link opens.                                                                                                     |
 | `type`    | string        | What kind of resource it is, such as `documentation`, `runbook`, `dashboard`; `adr` for an architecture decision record. |
 | `formats` | format blocks | Data of the link that only one export format needs ([Format blocks](#format-blocks)).                                    |
+
+### Technologies
+
+Components, resources and interactions list the `technologies` they are built with or run on. Each
+item is the name of a technology, such as `Kotlin`, or an object:
+
+| Member    | Type   | Description                                                                                                                                  |
+| --------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`    | string | REQUIRED. The name, such as `Kotlin` or `PostgreSQL`.                                                                                        |
+| `kind`    | string | What kind of technology it is. Known values: `language`, `runtime`, `framework`, `library`, `product`, `platform`. Other values are allowed. |
+| `version` | string | The version, such as `21`.                                                                                                                   |
+
+```yaml
+technologies:
+  - { name: Kotlin, kind: language }
+  - { name: JVM, kind: runtime, version: '21' }
+  - { name: Spring Boot, kind: framework }
+```
 
 ### Document locators
 

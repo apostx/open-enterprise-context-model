@@ -27,12 +27,13 @@ PostgreSQL database, a document store or a bucket.
 Members: the [common members](../core.md#every-entity), the
 [members of owned entities](../core.md#owned-entities), and:
 
-| Member     | Type          | Description                                                                                                                                           |
-| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kind`     | string        | What kind of store it is, such as relational, document, key-value, wide-column, graph, search, time-series, object or file. Other values are allowed. |
-| `engine`   | string        | The database product, with its version, such as PostgreSQL 16.                                                                                        |
-| `provider` | reference     | The system or component that runs or offers the store. (`system`, `component`)                                                                        |
-| `enums`    | list of enums | Types with a fixed list of values that the store defines.                                                                                             |
+| Member          | Type          | Description                                                                                                                                           |
+| --------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kind`          | string        | What kind of store it is, such as relational, document, key-value, wide-column, graph, search, time-series, object or file. Other values are allowed. |
+| `engine`        | string        | The database product, such as PostgreSQL or MySQL.                                                                                                    |
+| `engineVersion` | string        | The version of the engine, such as 16 or 8.4.                                                                                                         |
+| `provider`      | reference     | The system or component that runs or offers the store. (`system`, `component`)                                                                        |
+| `enums`         | list of enums | Types with a fixed list of values that the store defines.                                                                                             |
 
 ### Enums
 
@@ -59,6 +60,7 @@ Members: the [common members](../core.md#every-entity), the
 | `domain`     | reference           | The business domain the data belongs to. (`domain`)                                                       |
 | `columns`    | list of columns     | The columns or fields, in their order.                                                                    |
 | `primaryKey` | primary key         | The columns that identify a row.                                                                          |
+| `uniqueKeys` | list of unique keys | The unique constraints: columns whose values no two rows share.                                           |
 | `indexes`    | list of indexes     | Indexes, and unique constraints on several columns.                                                       |
 | `checks`     | list of checks      | Check constraints on several columns.                                                                     |
 | `relations`  | list of relations   | Relations to other tables, such as foreign keys.                                                          |
@@ -91,6 +93,17 @@ A column has at most one of `default` and `defaultExpression`.
 | `type`        | string          | The kind of index behind the key, such as btree or hash. |
 | `description` | Markdown        |                                                          |
 
+### Unique keys
+
+A unique key is a constraint of the table. A unique index, which a database may use to enforce
+one, is an [index](#indexes) with `unique: true`.
+
+| Member        | Type            | Description                                            |
+| ------------- | --------------- | ------------------------------------------------------ |
+| `columns`     | list of strings | REQUIRED. The columns of the key, in their order.      |
+| `name`        | string          | The name of the constraint, such as orders_number_key. |
+| `description` | Markdown        |                                                        |
+
 ### Indexes
 
 | Member        | Type     | Description                                                                                                                      |
@@ -112,18 +125,19 @@ A column has at most one of `default` and `defaultExpression`.
 
 A relation is written on the table that holds the referring columns, such as the foreign key.
 
-| Member          | Type               | Description                                                                                                                                                        |
-| --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `columns`       | list of strings    | REQUIRED. The columns of this table.                                                                                                                               |
-| `table`         | reference          | REQUIRED. The table the relation points to. (`table`)                                                                                                              |
-| `targetColumns` | list of strings    | The columns of that table, in the order of `columns`. Without it, the primary key of that table.                                                                   |
-| `name`          | string             | The name in the database, such as the name of the foreign key constraint.                                                                                          |
-| `description`   | Markdown           |                                                                                                                                                                    |
-| `cardinality`   | string             | many-to-one (the default), one-to-one or many-to-many.                                                                                                             |
-| `optional`      | string             | Which end may have no row: `target` (a row of this table may have no row of that table), `source` (a row of that table may have no rows of this table), or `both`. |
-| `onDelete`      | referential action | What the database does to the rows of this table when the row they point to is deleted: cascade, restrict, set-null, set-default or no-action.                     |
-| `onUpdate`      | referential action | The same when it is updated.                                                                                                                                       |
-| `properties`    | object             | Further facts as key-value pairs.                                                                                                                                  |
+| Member          | Type               | Description                                                                                                                                                                                  |
+| --------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `columns`       | list of strings    | REQUIRED. The columns of this table.                                                                                                                                                         |
+| `table`         | reference          | REQUIRED. The table the relation points to. (`table`)                                                                                                                                        |
+| `targetColumns` | list of strings    | The columns of that table, in the order of `columns`. Without it, the primary key of that table.                                                                                             |
+| `name`          | string             | The name in the database, such as the name of the foreign key constraint.                                                                                                                    |
+| `description`   | Markdown           |                                                                                                                                                                                              |
+| `cardinality`   | string             | many-to-one (the default), one-to-one or many-to-many.                                                                                                                                       |
+| `optional`      | string             | Which end may have no row: `target` (a row of this table may have no row of that table), `source` (a row of that table may have no rows of this table), or `both`.                           |
+| `enforced`      | boolean            | Whether the database enforces the relation, as a foreign key: `true`, the default, or `false` for a relation that only the data follows, such as one known from code or inferred from names. |
+| `onDelete`      | referential action | What the database does to the rows of this table when the row they point to is deleted: cascade, restrict, set-null, set-default or no-action.                                               |
+| `onUpdate`      | referential action | The same when it is updated.                                                                                                                                                                 |
+| `properties`    | object             | Further facts as key-value pairs.                                                                                                                                                            |
 
 ### Lineage
 
@@ -182,10 +196,10 @@ Members: the [common members](../core.md#every-entity), and:
 
 A table structure describes one table. It names the table of the model in `table`, or gives the
 `name` (and `schema`) of a table the model does not have; it gives `name` beside `table` when the
-database names the table otherwise than the model. Its other members are those of
-[tables](#tables): `kind`, `columns`, `primaryKey`, `indexes`, `checks` and `relations`. A
-structure without `columns` does not list them: they are unknown, not missing. Relations point to
-tables of the model.
+database names the table otherwise than the model. Its other members are those of [tables](#tables):
+`kind`, `columns`, `primaryKey`, `uniqueKeys`, `indexes`, `checks` and `relations`. A structure
+without `columns` does not list them: they are unknown, not missing. Relations point to tables of
+the model.
 
 ## Reading and writing data
 

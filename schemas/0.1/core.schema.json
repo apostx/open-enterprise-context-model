@@ -51,9 +51,9 @@
       "pattern": "^(/([^~/]|~[01])*)+$"
     },
     "citation": {
-      "description": "Where a claim of an entity comes from.",
+      "description": "Where a claim of an entity comes from: a source, how it is known, or both.",
       "type": "object",
-      "required": ["source"],
+      "anyOf": [{ "required": ["source"] }, { "required": ["basis"] }],
       "properties": {
         "source": {
           "description": "The source.",
@@ -162,10 +162,59 @@
       },
       "uniqueItems": true
     },
+    "coverage": {
+      "description": "How well the entity is known.",
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": {
+          "description": "covered: its own code or configuration was analysed; partial: it is known from indirect sources, such as its callers, contracts or documents; uncovered: it is known to exist, and little else.",
+          "enum": ["covered", "partial", "uncovered"]
+        },
+        "note": {
+          "description": "What the coverage rests on, or what is missing.",
+          "$ref": "#/$defs/markdown"
+        }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
     "stringList": {
       "type": "array",
       "items": { "$ref": "#/$defs/nonEmptyString" },
       "uniqueItems": true
+    },
+    "technologies": {
+      "description": "Technologies the element is built with or runs on, such as languages, runtimes, frameworks and products.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/technology" },
+      "uniqueItems": true
+    },
+    "technology": {
+      "description": "A technology, by its name, or with what kind of technology it is and its version.",
+      "oneOf": [
+        { "$ref": "#/$defs/nonEmptyString" },
+        {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": {
+              "description": "The name, such as Kotlin or PostgreSQL.",
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "kind": {
+              "description": "What kind of technology it is: language, runtime, framework, library, product or platform. Other values are allowed.",
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "version": {
+              "description": "The version, such as 21 or 3.2.",
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "patternProperties": { "^x-": true },
+          "additionalProperties": false
+        }
+      ]
     },
     "properties": {
       "description": "Further facts as key-value pairs.",
@@ -245,6 +294,7 @@
           "items": { "$ref": "#/$defs/alternative" }
         },
         "reliability": { "$ref": "#/$defs/reliability" },
+        "coverage": { "$ref": "#/$defs/coverage" },
         "formerIds": {
           "description": "Identifiers that the entity had before, in the form of references; references to them resolve to the entity.",
           "type": "array",

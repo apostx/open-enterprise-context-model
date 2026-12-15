@@ -28,8 +28,17 @@
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "revision": {
-          "description": "The commit, version or edition of the source that was read.",
+          "description": "The commit or edition of the source that was read.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "version": {
+          "description": "The version of what was read, as its project names it, such as the release at the commit or the version in its build file.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "document": {
+          "description": "The document of the model that the source is, or that was taken from it.",
+          "$ref": "../core.schema.json#/$defs/reference",
+          "x-oecm-ref": { "types": ["document"] }
         },
         "author": {
           "description": "Who wrote or gave the source, such as a person who was asked.",

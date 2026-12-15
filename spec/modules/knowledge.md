@@ -24,7 +24,9 @@ Members: the [common members](../core.md#every-entity), and:
 | `url`         | URI       | Where the source is read.                                                                                                     |
 | `repository`  | reference | The repository the source is in. (`repository`)                                                                               |
 | `path`        | string    | The file or directory of the source within its repository or URL.                                                             |
-| `revision`    | string    | The commit, version or edition of the source that was read.                                                                   |
+| `revision`    | string    | The commit or edition of the source that was read.                                                                            |
+| `version`     | string    | The version of what was read, as its project names it, such as the release at the commit or the version in its build file.    |
+| `document`    | reference | The document of the model that the source is, or that was taken from it. (`document`)                                         |
 | `author`      | reference | Who wrote or gave the source, such as a person who was asked. (`group`, `person`)                                             |
 | `capturedAt`  | date-time | When the source was read, as in RFC 3339, such as `2026-05-04T10:00:00Z`.                                                     |
 | `derivedFrom` | reference | The source that this one was taken from, such as a wiki page copied from a design document. (`source`)                        |
@@ -41,6 +43,7 @@ Every entity has these members too ([common members](../core.md#every-entity)):
 | `citations`    | list of citations    | The sources of the entity's claims.                                      |
 | `alternatives` | list of alternatives | Other values that sources give members of the entity.                    |
 | `reliability`  | number               | How far the entity can be relied on, from 0 to 1, as a person judges it. |
+| `coverage`     | coverage             | How well the entity is known ([Coverage](#coverage)).                    |
 
 They are knowledge about the entity, not facts of the entity itself: exporters do not write them.
 
@@ -48,7 +51,7 @@ They are knowledge about the entity, not facts of the entity itself: exporters d
 
 | Member       | Type                  | Description                                                                                                                                           |
 | ------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source`     | reference             | REQUIRED. The source. (`source`)                                                                                                                      |
+| `source`     | reference             | The source. (`source`) A citation gives a source, a basis, or both.                                                                                   |
 | `basis`      | string                | How the source knows; see below.                                                                                                                      |
 | `about`      | list of JSON Pointers | The members that the source gives, from the entity, such as `/columns/0/type`; the whole entity when left out. Each MUST name a member of the entity. |
 | `capturedAt` | date-time             | When the source was read for this claim, when it differs from the source's `capturedAt`.                                                              |
@@ -62,6 +65,18 @@ The basis of a citation:
 - `documented`: written down for people, such as a wiki page or a design document;
 - `asserted`: said by a person;
 - `inferred`: concluded by analysis, such as by a tool or a language model.
+
+A citation without a source says how a claim is known when the source is not recorded, such as
+`{ basis: inferred, about: [/relations/0] }` for a relation inferred from the names of columns.
+
+### Coverage
+
+How well an entity is known, as the tool that assembled the model judges it:
+
+| Member  | Type     | Description                                                                                                                                                                                                     |
+| ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `level` | string   | REQUIRED. `covered`: its own code or configuration was analysed; `partial`: it is known from indirect sources, such as its callers, contracts or documents; `uncovered`: it is known to exist, and little else. |
+| `note`  | Markdown | What the coverage rests on, or what is missing, such as the host name a dependency was seen under.                                                                                                              |
 
 ### Alternatives
 
@@ -89,7 +104,8 @@ contradictions:
    of the assessment: the model's `generatedAt`, or else the current time, unless the tool is
    given one.
 2. The citations of one underlying source count once, with the strongest weight among them: a
-   source cited for several members, or a copy cited with its original, is still one source.
+   source cited for several members, or a copy cited with its original, is still one source. The
+   citations of an entity without a source count as one source.
 3. The underlying sources combine as independent evidence: the reliability is
    `1 − ∏(1 − weight)`, over the strongest weight of each.
 4. Each contradiction multiplies it by the contradiction factor.

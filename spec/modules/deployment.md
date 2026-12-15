@@ -22,16 +22,21 @@ Collection `resources`, entity type `resource`. An infrastructure resource: a cl
 
 Members: the [common members](../core.md#every-entity), the [members of owned entities](../core.md#owned-entities), and:
 
-| Member         | Type            | Description                                                                                                                                                       |
-| -------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kind`         | string          | What kind of resource it is, such as kubernetes-cluster, namespace, virtual-machine, database-server, bucket, load-balancer or network. Other values are allowed. |
-| `environment`  | reference       | The environment the resource is in. Nested resources name their parent instead. (`environment`) Containment.                                                      |
-| `parent`       | reference       | The resource this one is part of or runs in. (`resource`) Containment.                                                                                            |
-| `system`       | reference       | The system the resource belongs to, when it serves one system. (`system`)                                                                                         |
-| `technologies` | list of strings | Technologies the element is built with or runs on, such as languages, frameworks and products.                                                                    |
-| `instances`    | integer         | How many identical instances of the resource there are.                                                                                                           |
+| Member                | Type                                            | Description                                                                                                                                                       |
+| --------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kind`                | string                                          | What kind of resource it is, such as kubernetes-cluster, namespace, virtual-machine, database-server, bucket, load-balancer or network. Other values are allowed. |
+| `environment`         | reference                                       | The environment the resource is in. Nested resources name their parent instead. (`environment`) Containment.                                                      |
+| `parent`              | reference                                       | The resource this one is part of or runs in. (`resource`) Containment.                                                                                            |
+| `system`              | reference                                       | The system the resource belongs to, when it serves one system. (`system`)                                                                                         |
+| `technologies`        | list of [technologies](../core.md#technologies) | What the element is built with or runs on, such as languages, frameworks and products.                                                                            |
+| `provider`            | string                                          | Who operates the resource, such as `aws`, `azure`, `gcp` or `on-premise`. Other values are allowed.                                                               |
+| `infrastructureNames` | list of strings                                 | Names that infrastructure uses for the resource, such as account numbers or resource names.                                                                       |
+| `instances`           | integer                                         | How many identical instances of the resource there are.                                                                                                           |
 
-A resource names its `environment`, or, when it is part of or runs in another resource, its `parent`, but not both: it is in the environment of its parent.
+A resource names its `environment`, or, when it is part of or runs in another resource, its
+`parent`: it is then in the environment of its parent. A resource that names both is in its parent
+and in the environment it names, such as a namespace for staging in a cluster that serves several
+environments.
 
 ## Deployments
 
