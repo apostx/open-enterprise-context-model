@@ -14,6 +14,7 @@ verified.
 | [BPMN](bpmn.md)                   | `bpmn`          | Business flows                                               | partial: no collaborations, choreographies, process data, loops            |
 | [SQL DDL](sql.md)                 | `sql`           | Database structure and rows, for PostgreSQL and MySQL        | partial: no views, generated columns, partitions, routines                 |
 | [MongoDB](mongodb.md)             | `mongodb`       | Document collections, their schemas, indexes and documents   | partial: no views, capped collections, limits of values, partial indexes   |
+| [DynamoDB](dynamodb.md)           | `dynamodb`      | Key-value tables, their keys, indexes and items              | partial: no capacities, streams, expiry, encryption, vector indexes        |
 | [Elasticsearch](elasticsearch.md) | `elasticsearch` | Search indexes, their mappings and documents                 | partial: no settings, analyzers, aliases, parameters of fields             |
 | [DBML](dbml.md)                   | `dbml`          | Database structure                                           | partial: no architecture files, colours                                    |
 | [JSON Schema](json-schema.md)     | `json-schema`   | Data types                                                   | supported                                                                  |
@@ -27,7 +28,9 @@ verified.
 Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
 alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former identifiers,
 and the identifier, revision and generator of the model are in no format. The
-[snapshots](../modules/data.md#snapshots) of data stores are in [DBML](dbml.md), a file each.
+[snapshots](../modules/data.md#snapshots) of data stores are in [DBML](dbml.md), a file each, and in
+the format of their store: [SQL DDL](sql.md), [MongoDB](mongodb.md), [DynamoDB](dynamodb.md) or
+[Elasticsearch](elasticsearch.md).
 
 ## Page of a format
 

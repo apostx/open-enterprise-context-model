@@ -28,6 +28,9 @@ All notable changes to the specification, the schemas and the reference tooling.
   Tools for each search store of Elasticsearch or OpenSearch and data snapshot of one, with an
   index for each table, the mapping of its fields and nested fields, its texts in `_meta`, and its
   documents in a bulk request.
+- [DynamoDB](spec/formats/dynamodb.md) export: an AWS CloudFormation template for each store of
+  DynamoDB and data snapshot of one, with the keys and secondary indexes of each table and its
+  attributes and texts in `Metadata`, and its items as requests of BatchWriteItem.
 
 ### Changed
 

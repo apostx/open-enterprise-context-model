@@ -95,6 +95,16 @@ docker run -d --name oecm-elasticsearch -p 9200:9200 -e discovery.type=single-no
 OECM_ELASTICSEARCH_URL=http://127.0.0.1:9200 npm test
 ```
 
+The DynamoDB export tests check every template with cfn-lint when `OECM_CFN_LINT` names it, and
+create the tables and write the items in DynamoDB Local when `OECM_DYNAMODB_URL` names it, each
+table under a name of its own, which the test deletes afterwards. With pip and Docker:
+
+```sh
+python3 -m venv /tmp/cfn && /tmp/cfn/bin/pip install cfn-lint
+docker run -d --name oecm-dynamodb -p 8000:8000 amazon/dynamodb-local
+OECM_CFN_LINT=/tmp/cfn/bin/cfn-lint OECM_DYNAMODB_URL=http://127.0.0.1:8000 npm test
+```
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases
