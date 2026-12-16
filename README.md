@@ -94,6 +94,8 @@ hosts that `--allow-host` names when it is given. An export writes
 what the format can hold, and warns about what it writes another way or leaves out; with
 `--strict`, as in CI, it then writes nothing.
 [`examples/platform`](examples/platform/README.md) shows a model split over several documents.
+[`examples/online-boutique`](examples/online-boutique/README.md) models a real microservices demo,
+with a model next to the code of each service.
 The [formats](spec/formats/README.md) page lists the export formats.
 
 ## Repository layout

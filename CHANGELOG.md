@@ -47,6 +47,9 @@ All notable changes to the specification, the schemas and the reference tooling.
 - A test that each area of the model has a format that holds all of its data, on a model with every
   member of the areas: [coverage report](docs/coverage-report.md#where-each-area-is-kept-whole).
 - [ArchiMate](spec/formats/archimate.md) export: data snapshots, as data objects.
+- [Online Boutique](examples/online-boutique/README.md) example: the microservices demo of Google
+  Cloud with a model next to the code of each service, tested when read from pinned repositories
+  and against the demo's own `demo.proto`.
 - Tests that open the files in the viewers of their formats: bpmn.io, Swagger UI, the AsyncAPI React
   component, Marquez, Kibana and the CALM command line:
   [coverage report](docs/coverage-report.md#viewers).
