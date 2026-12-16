@@ -15,6 +15,12 @@ same within a major version.
   (labels and notes in further languages); a topic's `memberOrder` makes it an ordered collection;
   the `labels` of the `skos` block are SKOS-XL labels with their notes and relations.
 
+### Fixed
+
+- The model schema states the versions it reads, `"1.0"` and `"1.1"`, in `oecm`, and the titles of
+  the schemas name the version. Those of 1.0 still name 0.1, which editors that check a model with
+  them report: point `$schema` at the 1.1 schema. The tools were not affected.
+
 ### Changed
 
 - The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
