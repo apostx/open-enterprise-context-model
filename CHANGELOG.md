@@ -2,9 +2,17 @@
 
 All notable changes to the specification, the schemas and the reference tooling. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
-[Semantic Versioning](https://semver.org/), and until 1.0 any version may change incompatibly.
+[Semantic Versioning](https://semver.org/); [Compatibility](spec/compatibility.md) says what stays the
+same within a major version.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-16
+
+The first stable version. It covers enterprise and software architecture, the service catalog,
+flows, relational and NoSQL data, lineage, provenance, contracts and documents, and glossaries,
+each with a format that holds all of its data and a free viewer
+([coverage report](docs/coverage-report.md)). Models of 0.1 are migrated with `oecm migrate`.
 
 ### Added
 
@@ -132,4 +140,6 @@ The first draft of the specification, with its schemas and reference tooling.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
   `reliability`, `index` and `get` (with `--select` for parts of entities).
 
+[Unreleased]: https://github.com/apostx/open-enterprise-context-model/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v1.0.0
 [0.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v0.1.0

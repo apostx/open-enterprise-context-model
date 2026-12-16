@@ -7,8 +7,8 @@ deployment files, each in its own format. OECM describes it once: business domai
 systems and components, their interactions, contracts, data stores, flows and deployments. Every
 supported format and viewer is then produced from that one model.
 
-> **Status:** version 0.1.0, the first draft ([changelog](CHANGELOG.md)). Until 1.0, anything
-> may change.
+> **Status:** version 1.0.0, the first stable version ([changelog](CHANGELOG.md)). Within 1.x,
+> versions only add: see [Compatibility](spec/compatibility.md).
 
 ## Principles
 
