@@ -157,6 +157,7 @@ A relation is written on the table that holds the referring columns, such as the
 | `enforced`      | boolean            | Whether the database enforces the relation, as a foreign key: `true`, the default, or `false` for a relation that only the data follows, such as one known from code or inferred from names. |
 | `onDelete`      | referential action | What the database does to the rows of this table when the row they point to is deleted: cascade, restrict, set-null, set-default or no-action.                                               |
 | `onUpdate`      | referential action | The same when it is updated.                                                                                                                                                                 |
+| `tags`          | list of strings    | Free labels, which [styles](views.md#styles) use (from version 1.1).                                                                                                                         |
 | `properties`    | object             | Further facts as key-value pairs.                                                                                                                                                            |
 
 ### Lineage
@@ -164,12 +165,13 @@ A relation is written on the table that holds the referring columns, such as the
 Each derivation is one step that computes the table, or some of its columns, from other tables:
 a view, a dbt model or an ETL job.
 
-| Member        | Type     | Description                                      |
-| ------------- | -------- | ------------------------------------------------ |
-| `from`        | list     | REQUIRED, at least one. The data the step reads. |
-| `name`        | string   |                                                  |
-| `description` | Markdown |                                                  |
-| `properties`  | object   | Further facts as key-value pairs.                |
+| Member        | Type            | Description                                       |
+| ------------- | --------------- | ------------------------------------------------- |
+| `from`        | list            | REQUIRED, at least one. The data the step reads.  |
+| `name`        | string          |                                                   |
+| `description` | Markdown        |                                                   |
+| `tags`        | list of strings | Free labels, which styles use (from version 1.1). |
+| `properties`  | object          | Further facts as key-value pairs.                 |
 
 Each item of `from` has:
 

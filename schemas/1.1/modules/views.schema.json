@@ -11,7 +11,7 @@
       "required": ["kind"],
       "properties": {
         "kind": {
-          "description": "What kind of view it is.",
+          "description": "What kind of view it is: the architecture kinds of C4, or data, a diagram of a data store.",
           "enum": [
             "landscape",
             "context",
@@ -19,14 +19,15 @@
             "component",
             "deployment",
             "dynamic",
-            "filtered"
+            "filtered",
+            "data"
           ]
         },
         "scope": {
-          "description": "What the view is about: the system of a context or container view, the component (with a system) of a component view, or the system or component a dynamic or deployment view stays in.",
+          "description": "What the view is about: the system of a context or container view, the component (with a system) of a component view, or the system or component a dynamic or deployment view stays in. For a data view: the data store.",
           "$ref": "../core.schema.json#/$defs/reference",
           "x-oecm-ref": {
-            "types": ["system", "component"]
+            "types": ["system", "component", "data-store"]
           }
         },
         "environment": {
@@ -121,6 +122,72 @@
                   "types": ["actor", "system", "component", "environment", "resource", "deployment"]
                 }
               }
+            },
+            "tables": {
+              "description": "Data views: true for every table of the data store, or the tables, by reference.",
+              "oneOf": [
+                {
+                  "const": true
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "../core.schema.json#/$defs/reference",
+                    "x-oecm-ref": {
+                      "types": ["table"]
+                    }
+                  }
+                }
+              ]
+            },
+            "domains": {
+              "description": "Data views: true for every domain of the tables of the data store, or the domains, by reference; each groups its tables.",
+              "oneOf": [
+                {
+                  "const": true
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "../core.schema.json#/$defs/reference",
+                    "x-oecm-ref": {
+                      "types": ["domain"]
+                    }
+                  }
+                }
+              ]
+            },
+            "schemas": {
+              "description": "Data views: true for every schema, or the names of schemas, whose tables the view shows.",
+              "oneOf": [
+                {
+                  "const": true
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "../core.schema.json#/$defs/nonEmptyString"
+                  }
+                }
+              ]
+            },
+            "notes": {
+              "description": "Data views: true for every note of the data views of the store, or the names of notes.",
+              "oneOf": [
+                {
+                  "const": true
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "../core.schema.json#/$defs/nonEmptyString"
+                  }
+                }
+              ]
             }
           },
           "patternProperties": {
@@ -264,6 +331,35 @@
             },
             "minItems": 1
           }
+        },
+        "notes": {
+          "description": "Data views: notes on the diagram, which are not about one element, such as a reminder.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "text"],
+            "properties": {
+              "name": {
+                "description": "The name of the note, which data views name it by.",
+                "$ref": "../core.schema.json#/$defs/nonEmptyString"
+              },
+              "text": {
+                "description": "The text of the note.",
+                "$ref": "../core.schema.json#/$defs/markdown"
+              },
+              "tags": {
+                "description": "Tags of the note, which styles use.",
+                "$ref": "../core.schema.json#/$defs/stringList"
+              },
+              "properties": {
+                "$ref": "../core.schema.json#/$defs/properties"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
         }
       },
       "unevaluatedProperties": false
@@ -360,12 +456,12 @@
           "minimum": 1
         },
         "background": {
-          "description": "The background colour of elements, and the header colour of tables.",
+          "description": "The background colour of elements, of groups and notes, and the header colour of tables; none for no background, such as a note that is floating text.",
           "type": "string",
-          "pattern": "^#[0-9a-fA-F]{6}$"
+          "pattern": "^(#[0-9a-fA-F]{6}|none)$"
         },
         "color": {
-          "description": "The colour of text, and of relationship lines.",
+          "description": "The colour of text, of icons, and of relationship lines.",
           "type": "string",
           "pattern": "^#[0-9a-fA-F]{6}$"
         },
@@ -382,6 +478,14 @@
         "border": {
           "description": "The border of elements.",
           "enum": ["solid", "dashed", "dotted"]
+        },
+        "labelPosition": {
+          "description": "Where the name of a group of elements is: top (the default) or bottom.",
+          "enum": ["top", "bottom"]
+        },
+        "stacked": {
+          "description": "Whether a group is drawn as one card with two behind it, for copies of the same thing, such as servers behind a load balancer.",
+          "type": "boolean"
         },
         "line": {
           "description": "The line of relationships.",

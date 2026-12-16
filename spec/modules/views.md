@@ -5,7 +5,7 @@ they show, their layout and the order they reveal it in, and styles of what they
 ([ADR 0010](../../docs/adr/0010-optional-presentation.md)). A model without views and styles is as
 complete as one with them: exporters generate the views and styles a format needs when the model
 has none. It covers the views and styles of [Structurizr](https://docs.structurizr.com/dsl/language)
-and the header colours of DBML tables.
+and the colours, sticky notes and diagram views of DBML.
 
 Presentation never carries knowledge. A fact shown only in a view, such as a red that means
 "deprecated", belongs in the model as a member, a tag or a lifecycle.
@@ -35,6 +35,7 @@ of its kind:
 | `deployment` | The resources and deployments of an environment | `environment` (required), `scope` (`system`), the static members                      |
 | `dynamic`    | A [flow](flows.md)                              | `flow` (required), `scope` (`system`, `component`), `layout`, `positions`, `vertices` |
 | `filtered`   | Another view, with or without tags              | `base` (required, `view`), `filter` (required)                                        |
+| `data`       | The tables of a data store (from version 1.1)   | `scope` (required, `data-store`), `include`, `notes`: see [data views](#data-views)   |
 
 The static members:
 
@@ -61,6 +62,23 @@ A selection has one member at least:
 A `filter` has a `mode`, `include` or `exclude`, and `tags`: the filtered view keeps, or drops, the
 elements and relationships of its base view that have any of them.
 
+### Data views
+
+A view of kind `data` is a diagram of a data store, such as a DBML diagram view, from version 1.1.
+Its `include` has these members, each `true` for all, or a list; without `include`, the view shows
+all of them:
+
+| Member    | Description                                                  |
+| --------- | ------------------------------------------------------------ |
+| `tables`  | Tables of the store, by reference.                           |
+| `domains` | Domains of the tables, by reference: each groups its tables. |
+| `schemas` | Names of schemas whose tables the view shows.                |
+| `notes`   | Names of notes of the data views of the store.               |
+
+Its `notes` are notes on the diagram that are not about one table, such as a reminder: each has a
+`name` and a `text` (both required, the text Markdown), `tags`, which styles use, and
+`properties`.
+
 ## Styles
 
 Collection `styles`, entity type `style`. How elements or relationships with a tag are drawn.
@@ -76,10 +94,12 @@ Members: the [common members](../core.md#every-entity), the
 | `shape`           | elements      | `box`, `rounded-box`, `circle`, `ellipse`, `hexagon`, `diamond`, `cylinder`, `bucket`, `pipe`, `person`, `robot`, `folder`, `web-browser`, `window`, `terminal`, `shell`, `mobile-device-portrait`, `mobile-device-landscape` or `component`. |
 | `icon`            | elements      | The URL of an icon.                                                                                                                                                                                                                           |
 | `width`, `height` | elements      | The size.                                                                                                                                                                                                                                     |
-| `background`      | elements      | The background colour, as `#rrggbb`; also the header colour of tables.                                                                                                                                                                        |
+| `background`      | elements      | The background colour, as `#rrggbb`, or `none` (from version 1.1); also the header colour of tables and the colour of groups and notes.                                                                                                       |
 | `stroke`          | elements      | The colour of the border.                                                                                                                                                                                                                     |
 | `strokeWidth`     | elements      | The width of the border.                                                                                                                                                                                                                      |
 | `border`          | elements      | `solid`, `dashed` or `dotted`.                                                                                                                                                                                                                |
+| `labelPosition`   | elements      | Where the name of a group is: `top`, the default, or `bottom` (from version 1.1).                                                                                                                                                             |
+| `stacked`         | elements      | Whether a group is drawn as one card with two behind it, for copies of the same thing (from version 1.1).                                                                                                                                     |
 | `showMetadata`    | elements      | Whether the type and technology show.                                                                                                                                                                                                         |
 | `showDescription` | elements      | Whether the description shows.                                                                                                                                                                                                                |
 | `line`            | relationships | `solid`, `dashed` or `dotted`.                                                                                                                                                                                                                |
@@ -102,6 +122,12 @@ Tools check these rules after the schema; each break is an error.
   cycle (`containment-cycle`).
 - A view gives the position of an element once (`duplicate-name`).
 - A style has only the members of its target (`unknown-member`).
+- The `scope` of a data view is a data store (`wrong-reference-type`); only data views have
+  `notes` and the members of `include` for data, and data views have only those
+  (`unknown-member`).
+- The tables of a data view are tables of its store (`invalid-value`), and its notes are notes of
+  the data views of the store (`unknown-name`); the notes of the data views of a store have
+  different names (`duplicate-name`).
 
 ## Example
 
@@ -126,7 +152,7 @@ styles:
 When the model has views, exporters write those and generate none; when it has styles, they write
 those, and their own for the tags that no style names.
 
-| Format                                         | What it writes                                    |
-| ---------------------------------------------- | ------------------------------------------------- |
-| [Structurizr](../formats/structurizr.md#views) | Every kind of view, and the styles                |
-| [DBML](../formats/dbml.md)                     | The `background` of table styles as `headercolor` |
+| Format                                         | What it writes                                                                                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Structurizr](../formats/structurizr.md#views) | Every kind of view but data views, and the styles                                                                                           |
+| [DBML](../formats/dbml.md)                     | Data views as diagram views, their notes as sticky notes, and the colours of tables, groups, references, lineage, notes, elements and links |

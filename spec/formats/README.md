@@ -17,7 +17,7 @@ verified.
 | [DynamoDB](dynamodb.md)           | `dynamodb`      | Key-value tables, their keys, indexes and items              | partial: no capacities, streams, expiry, encryption, vector indexes        |
 | [Elasticsearch](elasticsearch.md) | `elasticsearch` | Search indexes, their mappings and documents                 | partial: no settings, analyzers, aliases, parameters of fields             |
 | [OpenLineage](openlineage.md)     | `openlineage`   | Data lineage: datasets, derivations, what reads and writes   | partial: no runs, queries, statistics, data quality                        |
-| [DBML](dbml.md)                   | `dbml`          | Database structure                                           | partial: no architecture files, colours                                    |
+| [DBML](dbml.md)                   | `dbml`          | Database structure, architecture files                       | supported                                                                  |
 | [JSON Schema](json-schema.md)     | `json-schema`   | Data types                                                   | supported                                                                  |
 | [OpenAPI](openapi.md)             | `openapi`       | HTTP APIs                                                    | supported                                                                  |
 | [AsyncAPI](asyncapi.md)           | `asyncapi`      | Messaging                                                    | supported                                                                  |

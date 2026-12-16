@@ -173,7 +173,8 @@ The exporter reports:
   element and an element inside it, a relationship with the same ends and description as one written
   before, and a flow without interactions between elements, which gets no dynamic view; a view whose
   scope Structurizr cannot take, a filtered view whose base is not written or has automatic layout,
-  and the interactions of a dynamic view with its scope;
+  and the interactions of a dynamic view with its scope; and a style `background: none`, which
+  Structurizr has no value for;
 - `export-ignored-member` also for `positions` and `vertices` of views, and for members of filtered
   views other than their key, description, base and filter.
 
@@ -183,7 +184,8 @@ Structurizr has no place for groups, people, repositories, interfaces, log sourc
 glossaries, topics, terms and documents, nor for domains other than as groups, so the exporter
 leaves them out; their identifiers can appear in properties, such as `owner`. It also leaves out
 relationships with any of them at an end, relationships between a resource and an element, and
-relationships with a deployment at an end. The exporter does not write data stores and tables yet,
+relationships with a deployment at an end, data views, which [DBML](dbml.md) writes, and the style
+members `labelPosition` and `stacked`. The exporter does not write data stores and tables yet,
 nor relationships with them at an end, nor the entities of the [contracts
 module](../modules/contracts.md). The `kind` of technologies has no place either: the `technology`
 of an element is one text.

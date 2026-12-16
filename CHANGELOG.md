@@ -19,6 +19,12 @@ same within a major version.
   type `mcp-server` with the endpoints of their deployments as remotes; endpoints have a `command`
   instead of a URL, and a `transport`; the `locations` of the model's `backstage` block become
   Location entities. ArchiMate writes AI resources as artifacts.
+- DBML is supported: an architecture file (`diagram_type: arch`) with the actors, systems,
+  components and data stores as elements, systems with components as groups, and interactions and
+  relationships as links, with the `role` and `type` of the new `dbml` block; views of kind `data`
+  with `notes`, written as sticky notes and diagram views; the colours of references, table groups,
+  dependencies and sticky notes from styles, with `background: none`, and the style members
+  `labelPosition` and `stacked` for groups; relations and lineage steps have `tags`.
 
 ### Fixed
 
@@ -29,7 +35,7 @@ same within a major version.
 ### Changed
 
 - The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
-  keeps a supported format for each knowledge area as an open requirement: four areas have one.
+  keeps a supported format for each knowledge area as an open requirement: five areas have one.
 
 ## [1.0.0] - 2026-12-16
 

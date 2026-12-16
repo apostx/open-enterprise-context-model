@@ -654,6 +654,10 @@
         "description": {
           "$ref": "../core.schema.json#/$defs/markdown"
         },
+        "tags": {
+          "description": "Tags of the relation, such as optional or legacy, which styles use.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
         "columns": {
           "description": "The columns of this table.",
           "$ref": "#/$defs/columnNames"
@@ -722,6 +726,10 @@
         },
         "description": {
           "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "tags": {
+          "description": "Tags of the step, such as nightly, which styles use.",
+          "$ref": "../core.schema.json#/$defs/stringList"
         },
         "from": {
           "description": "The tables, or columns, the step reads.",
