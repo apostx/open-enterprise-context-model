@@ -8,14 +8,15 @@ supported format and viewer is produced from it.
 
 ## Documents of the specification
 
-| Document                      | Content                                                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [Core](core.md)               | Documents, models, versions, collections, identifiers, references, common members, relationships, format blocks and extensions |
-| [Composition](composition.md) | `$include`, aggregated models, remote content, the normalized form                                                             |
-| [Conformance](conformance.md) | What conforming documents and tools do, diagnostics, format support                                                            |
-| [Modules](modules/README.md)  | The knowledge areas: their collections and entity types                                                                        |
-| [Formats](formats/README.md)  | Export targets, their coverage matrices and format blocks                                                                      |
-| [Schemas](../schemas/0.1/)    | Normative JSON Schemas (draft 2020-12)                                                                                         |
+| Document                          | Content                                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [Core](core.md)                   | Documents, models, versions, collections, identifiers, references, common members, relationships, format blocks and extensions |
+| [Composition](composition.md)     | `$include`, aggregated models, remote content, the normalized form                                                             |
+| [Conformance](conformance.md)     | What conforming documents and tools do, diagnostics, format support                                                            |
+| [Compatibility](compatibility.md) | What stays the same between versions, and migration                                                                            |
+| [Modules](modules/README.md)      | The knowledge areas: their collections and entity types                                                                        |
+| [Formats](formats/README.md)      | Export targets, their coverage matrices and format blocks                                                                      |
+| [Schemas](../schemas/1.0/)        | Normative JSON Schemas (draft 2020-12)                                                                                         |
 
 The [requirements](../docs/requirements.md) and the
 [architecture decision records](../docs/adr/README.md) explain why the specification is the way it

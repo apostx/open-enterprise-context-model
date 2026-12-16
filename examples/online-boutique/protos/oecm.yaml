@@ -1,5 +1,5 @@
 # The messages of protos/demo.proto, which every service shares; kept next to the protos.
-oecm: '0.1'
+oecm: '1.0'
 namespace: hipstershop
 name: Shared messages
 formats:

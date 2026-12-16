@@ -19,7 +19,7 @@ IRI is `urn:oecm:` followed by the qualified identifier. An entity's `skos` bloc
 `iri` instead, such as the IRI under which a term is published already.
 
 What SKOS has no property for is written with properties of the OECM vocabulary,
-`https://apostx.github.io/open-enterprise-context-model/vocab/0.1/` (prefix `oecm`), named after
+`https://apostx.github.io/open-enterprise-context-model/vocab/1/` (prefix `oecm`), named after
 the member: `oecm:scope`, `oecm:level` and so on. Values that are not strings are typed:
 `xsd:boolean`, `xsd:integer`, `xsd:double`, or `rdf:JSON` for objects and lists.
 

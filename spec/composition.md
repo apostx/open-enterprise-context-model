@@ -15,7 +15,7 @@ URI reference (RFC 3986). Wherever it appears, it is replaced by what it points 
 | `$includeText` | The content of a file, as a string. The reference has no fragment.                                         |
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 description: { $includeText: ./docs/overview.md } # a scalar value
 domains:
   payments: { $include: ./domains/payments.yaml } # a whole object
@@ -88,7 +88,7 @@ item is shorthand for `{ $include: <string> }`:
 
 ```yaml
 # The central model of an organisation.
-oecm: '0.1'
+oecm: '1.0'
 name: Example platform
 models:
   - ./shared.oecm.yaml
@@ -100,7 +100,7 @@ environments:
 
 ```yaml
 # ../orders-service/oecm.yaml, owned by the orders team.
-oecm: '0.1'
+oecm: '1.0'
 namespace: orders
 components:
   orders-api:
@@ -157,7 +157,7 @@ A large model can be read in part through its **index**: a JSON document, `oecm.
 to the root document by default, that says where each entity is written. A tool that needs a few
 entities, and perhaps those they refer to, reads only the documents that hold them, and gets them
 as the [normalized form](#normalized-form) has them. Schema:
-[`index.schema.json`](../schemas/0.1/index.schema.json).
+[`index.schema.json`](../schemas/1.0/index.schema.json).
 
 | Member         | Type                 | Description                                                                          |
 | -------------- | -------------------- | ------------------------------------------------------------------------------------ |

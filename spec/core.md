@@ -46,13 +46,12 @@ No other members are allowed. Collections that would be empty MAY be left out.
 
 ## Versions
 
-The `oecm` member holds `MAJOR.MINOR`, such as `"0.1"`; in YAML it SHOULD be quoted so that it is
+The `oecm` member holds `MAJOR.MINOR`, such as `"1.0"`; in YAML it SHOULD be quoted so that it is
 read as a string.
 
-- Before 1.0, every minor version is a separate version: a tool that supports `0.1` refuses `0.2`.
-- From 1.0 on, a minor version only adds optional members and values. A tool reads models of the
-  same major version; it reads a newer minor version with a warning and ignores what it does not
-  know. A tool MAY migrate models of an older major version and refuses newer major versions.
+- A minor version only adds to the specification; a major version can change it. A tool reads
+  models of its version and of the earlier minor versions of the same major version:
+  [Compatibility](compatibility.md).
 - A nested model MAY state `oecm`; if it does, the version MUST be the same as the root model's.
 
 ## Collections and entities
@@ -60,7 +59,7 @@ read as a string.
 A collection is a model member whose value is an object that maps local identifiers to entities:
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 domains:
   payments:
     name: Payments
@@ -297,7 +296,7 @@ wherever it keeps the object that holds them; they MUST ignore extensions they d
 
 ## Schema annotations
 
-The JSON Schemas in [`schemas/`](../schemas/0.1/) use two annotation keywords, so that tools can
+The JSON Schemas in [`schemas/`](../schemas/1.0/) use two annotation keywords, so that tools can
 find entities and references without knowing the modules:
 
 - `x-oecm-collection` on the schema of a collection: the entity type of its entities;

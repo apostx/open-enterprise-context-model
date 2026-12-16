@@ -1,6 +1,6 @@
 # Online Boutique, the microservices demo of Google Cloud, with a model next to the code of each
 # service and one for the shared protos. This model aggregates them and defines what they share.
-oecm: '0.1'
+oecm: '1.0'
 name: Online Boutique
 models:
   - ./protos/oecm.yaml

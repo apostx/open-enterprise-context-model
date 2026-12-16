@@ -2,7 +2,7 @@
 
 The source module describes where code lives: repositories, and places in them.
 
-Schema: [`modules/source.schema.json`](../../schemas/0.1/modules/source.schema.json).
+Schema: [`modules/source.schema.json`](../../schemas/1.0/modules/source.schema.json).
 
 ## Repositories
 
@@ -29,7 +29,7 @@ A code location is an object that names a place in a repository; components use 
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 repositories:
   orders-repo:
     name: orders

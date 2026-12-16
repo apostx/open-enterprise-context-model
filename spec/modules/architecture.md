@@ -4,7 +4,7 @@ The architecture module describes software systems: what they consist of, what t
 and what uses them. It covers the static structure of the C4 model (people, software systems,
 containers, components) and the nodes and relationships of architecture-as-code formats.
 
-Schema: [`modules/architecture.schema.json`](../../schemas/0.1/modules/architecture.schema.json).
+Schema: [`modules/architecture.schema.json`](../../schemas/1.0/modules/architecture.schema.json).
 
 ## Systems
 
@@ -124,7 +124,7 @@ system or component as a whole; data accesses say it of one interaction.
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 actors:
   customer: { name: Customer, kind: person, external: true }
 systems:

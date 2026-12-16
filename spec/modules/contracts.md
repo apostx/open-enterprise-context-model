@@ -6,7 +6,7 @@ once, independent of protocol; **bindings** say how a protocol carries an operat
 OpenAPI, AsyncAPI, Protocol Buffers, GraphQL SDL and Avro are generated from it
 ([ADR 0003](../../docs/adr/0003-one-contract-model.md)).
 
-Schema: [`modules/contracts.schema.json`](../../schemas/0.1/modules/contracts.schema.json).
+Schema: [`modules/contracts.schema.json`](../../schemas/1.0/modules/contracts.schema.json).
 
 | Collection        | Entity type       | Description                                                                |
 | ----------------- | ----------------- | -------------------------------------------------------------------------- |
@@ -374,7 +374,7 @@ Rules that need an entity the model does not have, as when a model is checked on
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 components:
   orders-api: { name: Orders API }
 interfaces:

@@ -89,7 +89,7 @@ as `avro.java.string`, are written with `properties` of the block.
 
 ## Format block
 
-Schema: [`formats/avro.schema.json`](../../schemas/0.1/formats/avro.schema.json). Types have
+Schema: [`formats/avro.schema.json`](../../schemas/1.0/formats/avro.schema.json). Types have
 `type`, `logicalType`, `size`, `aliases`, `default` and `properties`; interfaces have `protocol` and
 `properties`; operations have `oneWay` and `properties`. Fields have `type`, `logicalType`, `size`,
 `order`, `aliases`, `properties` and `typeProperties`; variants and other expressions, such as the

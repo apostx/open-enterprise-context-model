@@ -4,7 +4,7 @@ The data module describes where data is kept and how it is structured: data stor
 and columns, keys, indexes, checks, relations between tables, lineage, and rows of data. It also
 defines the relationship types that say which systems and components read and write the data.
 
-Schema: [`modules/data.schema.json`](../../schemas/0.1/modules/data.schema.json).
+Schema: [`modules/data.schema.json`](../../schemas/1.0/modules/data.schema.json).
 
 | Collection      | Entity type     | Description                                                                    |
 | --------------- | --------------- | ------------------------------------------------------------------------------ |
@@ -256,7 +256,7 @@ Rules that need a table the model does not have, as when a model is checked on i
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 components:
   orders-api: { name: Orders API }
 domains:

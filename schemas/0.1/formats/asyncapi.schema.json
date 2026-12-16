@@ -2,18 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/formats/asyncapi.schema.json",
   "title": "OECM format block: AsyncAPI",
-  "description": "Data that only AsyncAPI needs. Interfaces: id, defaultContentType, types and add. Channels, operations and messages: bindings.",
+  "description": "Data that only AsyncAPI needs. Interfaces: id, defaultContentType and add. Channels, operations and messages: bindings.",
   "type": "object",
   "properties": {
-    "types": {
-      "description": "Interfaces: types that the document has in components.schemas besides those that it refers to.",
-      "type": "array",
-      "items": {
-        "$ref": "../core.schema.json#/$defs/reference",
-        "x-oecm-ref": { "types": ["type"] }
-      },
-      "uniqueItems": true
-    },
     "id": {
       "description": "Interfaces: the id of the document, the identifier of the application it describes.",
       "type": "string",

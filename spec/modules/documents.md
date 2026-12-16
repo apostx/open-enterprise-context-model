@@ -5,7 +5,7 @@ OpenAPI document of an API that the model does not describe in its contracts yet
 a specification. Elements name them, or places in them, in
 [`documentation`](../core.md#document-locators).
 
-Schema: [`modules/documents.schema.json`](../../schemas/0.1/modules/documents.schema.json).
+Schema: [`modules/documents.schema.json`](../../schemas/1.0/modules/documents.schema.json).
 
 ## Documents
 
@@ -32,7 +32,7 @@ of its own, with its `version`; [citations](knowledge.md) say which version a cl
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 components:
   orders-api:
     name: Orders API

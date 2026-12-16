@@ -5,13 +5,13 @@
   "description": "Definitions shared by all modules: identifiers, references, common entity members and the generic relationships collection.",
   "$defs": {
     "localId": {
-      "description": "Local identifier: lowercase ASCII letters and digits in groups separated by a single '-', '_' or '.', at most 100 characters.",
+      "description": "Local identifier: lowercase ASCII letters and digits in groups separated by a single '-', '_' or '.', at most 63 characters.",
       "type": "string",
       "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
-      "maxLength": 100
+      "maxLength": 63
     },
     "namespace": {
-      "description": "Namespace of the entities a model defines; same syntax as a local identifier, at most 63 characters.",
+      "description": "Namespace of the entities a model defines; same syntax as a local identifier.",
       "type": "string",
       "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
       "maxLength": 63
@@ -20,7 +20,7 @@
       "description": "Reference to an entity: 'local-id' (the referring model's namespace, then the root namespace), 'namespace/local-id', or '/local-id' (root namespace).",
       "type": "string",
       "pattern": "^(/?[a-z0-9]+([._-][a-z0-9]+)*|[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*)$",
-      "maxLength": 164
+      "maxLength": 128
     },
     "markdown": {
       "description": "Markdown text (CommonMark).",
@@ -41,9 +41,9 @@
       "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
     },
     "dateTime": {
-      "description": "A date, such as 2026-05-04, or a date and time with its offset, as in RFC 3339, such as 2026-05-04T10:00:00Z; the seconds may be left out.",
+      "description": "A date and time with its offset, as in RFC 3339, such as 2026-05-04T10:00:00Z.",
       "type": "string",
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2}))?$"
+      "format": "date-time"
     },
     "memberPointer": {
       "description": "A JSON Pointer to a member of an entity, from the entity, such as /columns/0/type.",
@@ -51,9 +51,9 @@
       "pattern": "^(/([^~/]|~[01])*)+$"
     },
     "citation": {
-      "description": "Where a claim of an entity comes from: a source, how it is known, or both.",
+      "description": "Where a claim of an entity comes from.",
       "type": "object",
-      "anyOf": [{ "required": ["source"] }, { "required": ["basis"] }],
+      "required": ["source"],
       "properties": {
         "source": {
           "description": "The source.",
@@ -162,58 +162,10 @@
       },
       "uniqueItems": true
     },
-    "coverage": {
-      "description": "How well the entity is known.",
-      "type": "object",
-      "properties": {
-        "level": {
-          "description": "covered: its own code or configuration was analysed; partial: it is known from indirect sources, such as its callers, contracts or documents; uncovered: it is known to exist, and little else.",
-          "enum": ["covered", "partial", "uncovered"]
-        },
-        "note": {
-          "description": "What the coverage rests on, or what is missing.",
-          "$ref": "#/$defs/markdown"
-        }
-      },
-      "patternProperties": { "^x-": true },
-      "additionalProperties": false
-    },
     "stringList": {
       "type": "array",
       "items": { "$ref": "#/$defs/nonEmptyString" },
       "uniqueItems": true
-    },
-    "technologies": {
-      "description": "Technologies the element is built with or runs on, such as languages, runtimes, frameworks and products.",
-      "type": "array",
-      "items": { "$ref": "#/$defs/technology" },
-      "uniqueItems": true
-    },
-    "technology": {
-      "description": "A technology, by its name, or with what kind of technology it is and its version.",
-      "oneOf": [
-        { "$ref": "#/$defs/nonEmptyString" },
-        {
-          "type": "object",
-          "required": ["name"],
-          "properties": {
-            "name": {
-              "description": "The name, such as Kotlin or PostgreSQL.",
-              "$ref": "#/$defs/nonEmptyString"
-            },
-            "kind": {
-              "description": "What kind of technology it is: language, runtime, framework, library, product or platform. Other values are allowed.",
-              "$ref": "#/$defs/nonEmptyString"
-            },
-            "version": {
-              "description": "The version, such as 21 or 3.2.",
-              "$ref": "#/$defs/nonEmptyString"
-            }
-          },
-          "patternProperties": { "^x-": true },
-          "additionalProperties": false
-        }
-      ]
     },
     "properties": {
       "description": "Further facts as key-value pairs.",
@@ -248,7 +200,6 @@
         "json-schema": { "$ref": "formats/json-schema.schema.json" },
         "openapi": { "$ref": "formats/openapi.schema.json" },
         "protobuf": { "$ref": "formats/protobuf.schema.json" },
-        "prov": { "$ref": "formats/prov.schema.json" },
         "skos": { "$ref": "formats/skos.schema.json" },
         "structurizr": { "$ref": "formats/structurizr.schema.json" }
       },
@@ -294,7 +245,6 @@
           "items": { "$ref": "#/$defs/alternative" }
         },
         "reliability": { "$ref": "#/$defs/reliability" },
-        "coverage": { "$ref": "#/$defs/coverage" },
         "formerIds": {
           "description": "Identifiers that the entity had before, in the form of references; references to them resolve to the entity.",
           "type": "array",

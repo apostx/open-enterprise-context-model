@@ -6,7 +6,7 @@ the model they are about. It covers the concepts of W3C
 [SKOS](https://www.w3.org/TR/skos-reference/) and of the business glossaries of data catalogs, such
 as OpenMetadata, DataHub and Apache Atlas.
 
-Schema: [`modules/glossary.schema.json`](../../schemas/0.1/modules/glossary.schema.json).
+Schema: [`modules/glossary.schema.json`](../../schemas/1.0/modules/glossary.schema.json).
 
 | Collection   | Entity type | Description                                                    |
 | ------------ | ----------- | -------------------------------------------------------------- |
@@ -132,7 +132,7 @@ Tools check these rules after the schema; each break is an error.
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 groups:
   finance: { name: Finance }
 domains:

@@ -8,6 +8,10 @@ All notable changes to the specification, the schemas and the reference tooling.
 
 ### Added
 
+- [Compatibility](spec/compatibility.md): what stays the same within a major version, for models,
+  schemas, tools, their files and exports, and the migration from 0.1.
+- `oecm migrate`, which rewrites a model of 0.1 for 1.0 in place, keeping comments and layout: the
+  versions, and `dataFlow: to-target` on interactions without a data flow.
 - Nested fields of columns: `fields` for the members of a document, object or map, and `items`
   for the values of an array or list, at any depth; indexes name nested fields by their path.
 - [ArchiMate](spec/formats/archimate.md) export: the ArchiMate 3.1 Model Exchange File Format, which
@@ -56,6 +60,9 @@ All notable changes to the specification, the schemas and the reference tooling.
 
 ### Changed
 
+- Version 1.0, the first stable version: models state `oecm: '1.0'`, the schemas are in
+  `schemas/1.0`, and the vocabulary of the RDF and XML exports is `vocab/1/`. A tool reads the
+  earlier minor versions of its major version; `schemas/0.1` stays as it was released.
 - [ArchiMate](spec/formats/archimate.md) export: the documents of interactions and relationships,
   which were left out, are properties.
 - [BPMN](spec/formats/bpmn.md) export: the `language` of a flow, which was left out, is a property.

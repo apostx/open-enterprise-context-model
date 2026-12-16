@@ -31,7 +31,7 @@ A model is the base followed by `_model/` and its `id`, or `_model` for a root m
 `id`; no qualified identifier starts with `_`. A nested model without an `id` is a blank node.
 
 What PROV-O and DQV have no property for is written with properties of the OECM vocabulary,
-`https://apostx.github.io/open-enterprise-context-model/vocab/0.1/` (prefix `oecm`), named after
+`https://apostx.github.io/open-enterprise-context-model/vocab/1/` (prefix `oecm`), named after
 the member. Values that are not strings are typed: `xsd:boolean`, `xsd:integer`, `xsd:double`, or
 `rdf:JSON` for objects and lists. Names have the language tag of the entity's `language`, else
 `en`; the other texts are in English, as every text of a model.

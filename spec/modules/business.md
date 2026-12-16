@@ -4,7 +4,7 @@ The business module describes what an organisation does and who it is: its busin
 and the **groups** and **people** that own things. Other modules refer to these entities, for
 example through the `owner` member of [owned entities](../core.md#owned-entities).
 
-Schema: [`modules/business.schema.json`](../../schemas/0.1/modules/business.schema.json).
+Schema: [`modules/business.schema.json`](../../schemas/1.0/modules/business.schema.json).
 
 | Collection | Entity type | Description                                               |
 | ---------- | ----------- | --------------------------------------------------------- |
@@ -55,7 +55,7 @@ Members: the [common members](../core.md#every-entity) and:
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 groups:
   example-corp:
     name: Example Corp

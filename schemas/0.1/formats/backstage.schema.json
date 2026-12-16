@@ -2,14 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/formats/backstage.schema.json",
   "title": "OECM format block: Backstage",
-  "description": "Data of the model or of an entity that only the Backstage catalog needs.",
+  "description": "Data of an entity that only the Backstage catalog needs.",
   "type": "object",
   "properties": {
-    "owner": {
-      "description": "The model: the owner of the entities that have none of their own and inherit none, as a reference to a Backstage entity, such as group:default/guests.",
-      "type": "string",
-      "pattern": "^([a-zA-Z][a-zA-Z0-9-]*:)?([a-z0-9]+(-[a-z0-9]+)*/)?[A-Za-z0-9]([-A-Za-z0-9_.]*[A-Za-z0-9])?$"
-    },
     "apiType": {
       "description": "Interfaces: the definition the API entity holds, when the contract exporters write several for the interface.",
       "enum": ["openapi", "asyncapi", "graphql", "grpc"]

@@ -35,7 +35,7 @@ supported format and viewer is then produced from that one model.
 
 ```yaml
 # oecm.yaml
-oecm: '0.1'
+oecm: '1.0'
 name: Example shop
 groups:
   checkout-team:
@@ -85,6 +85,7 @@ npm run oecm -- reliability path/to/oecm.yaml # how far entities can be relied o
 npm run oecm -- index path/to/oecm.yaml -o path/to/oecm.index.json # where each entity is written
 npm run oecm -- get path/to/oecm.index.json orders/orders-api --depth 1 # read some entities alone
 npm run oecm -- get path/to/oecm.index.json orders/orders-api --select /description # a part of one
+npm run oecm -- migrate path/to/oecm.yaml # rewrite a model of version 0.1 for 1.0, in place
 ```
 
 `oecm validate --partial` checks a team's model on its own, reporting references to entities that
@@ -103,7 +104,7 @@ The [formats](spec/formats/README.md) page lists the export formats.
 | Path                                           | Content                                           |
 | ---------------------------------------------- | ------------------------------------------------- |
 | [`spec/`](spec/README.md)                      | The specification                                 |
-| [`schemas/`](schemas/0.1/)                     | Normative JSON Schemas (draft 2020-12)            |
+| [`schemas/`](schemas/1.0/)                     | Normative JSON Schemas (draft 2020-12)            |
 | [`docs/requirements.md`](docs/requirements.md) | Requirements                                      |
 | [`docs/adr/`](docs/adr/README.md)              | Architecture decision records                     |
 | `packages/core`                                | Parsing, composition, validation, normalized form |

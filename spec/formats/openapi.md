@@ -180,7 +180,7 @@ such as the `summary` of a path item, are written with `add` of the interface's 
 
 ## Format block
 
-Schema: [`formats/openapi.schema.json`](../../schemas/0.1/formats/openapi.schema.json). Interfaces
+Schema: [`formats/openapi.schema.json`](../../schemas/1.0/formats/openapi.schema.json). Interfaces
 have `jsonSchemaDialect`, `types` and `add`; types, expressions, fields and variants have `xml`.
 
 | Member              | Type                          | Description                                                                                                                                                                                                                                                                                                       |

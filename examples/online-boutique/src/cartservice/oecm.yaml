@@ -1,6 +1,6 @@
 # Kept next to the code of the cart service, src/cartservice; validated on its own with
 # "oecm validate --partial".
-oecm: '0.1'
+oecm: '1.0'
 namespace: cartservice
 name: Cart service
 components:

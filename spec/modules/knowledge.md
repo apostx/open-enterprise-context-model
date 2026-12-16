@@ -5,8 +5,8 @@ on it: the sources, the claims they support, the claims of sources that disagree
 reliability that follows. It follows W3C PROV for sources, the statement ranks of Wikidata for
 claims that disagree, and the W3C Data Quality Vocabulary for reliability as a measure.
 
-Schema: [`modules/knowledge.schema.json`](../../schemas/0.1/modules/knowledge.schema.json); the
-members of entities are in [`core.schema.json`](../../schemas/0.1/core.schema.json).
+Schema: [`modules/knowledge.schema.json`](../../schemas/1.0/modules/knowledge.schema.json); the
+members of entities are in [`core.schema.json`](../../schemas/1.0/core.schema.json).
 
 | Collection | Entity type | Description                                                         |
 | ---------- | ----------- | ------------------------------------------------------------------- |
