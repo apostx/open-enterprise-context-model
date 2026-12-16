@@ -37,6 +37,8 @@ All notable changes to the specification, the schemas and the reference tooling.
 - [Documents](spec/formats/documents.md) export: the content of each document of the model,
   unchanged, in a file named for its format, such as `.openapi.yaml`, for the viewers of the
   format.
+- The `owner` of the model's `backstage` block owns, in the Backstage catalog, the entities that
+  have no owner of their own.
 - [PROV-O](spec/formats/prov.md) export: the knowledge about a model in Turtle, with its sources,
   the citations of its entities as derivations, the values that sources disagree on, the
   reliabilities as measurements of the Data Quality Vocabulary, coverage, former identifiers, and

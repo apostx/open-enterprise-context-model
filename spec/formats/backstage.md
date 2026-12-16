@@ -120,8 +120,10 @@ the Backstage export does not repeat the diagnostics of the other exporters.
 
 ## Format block
 
-Schema: [`formats/backstage.schema.json`](../../schemas/0.1/formats/backstage.schema.json). An
-entity's block:
+Schema: [`formats/backstage.schema.json`](../../schemas/0.1/formats/backstage.schema.json). The
+model's block has one member, `owner`: the owner of the entities that have none of their own and
+inherit none, as a reference to a Backstage entity, such as `group:default/guests`. Backstage
+needs an owner for every entity, and a model may record none. An entity's block:
 
 | Member        | Type   | Description                                                                                                                                                             |
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -156,8 +158,9 @@ by namespace and name.
 
 The exporter reports:
 
-- `export-missing-member` when an entity has no owner, not even an inherited one, or when a
-  component, resource or group has no `kind`, which Backstage requires as its type;
+- `export-missing-member` when an entity has no owner, not even an inherited one or the `owner`
+  of the model's block, or when a component, resource or group has no `kind`, which Backstage
+  requires as its type;
 - `export-invalid-name` when two namespaces become the same Backstage namespace, or a namespace
   becomes `default`, and for an identifier longer than the 63 characters of a Backstage name;
 - `export-left-out` for a tag without characters that Backstage allows, and a label or annotation
