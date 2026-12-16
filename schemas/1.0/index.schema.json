@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/1.0/index.schema.json",
-  "title": "OECM model index 0.1",
+  "title": "OECM model index 1.0",
   "description": "Where each entity of a model is written, so that tools can read some entities without resolving the whole model.",
   "type": "object",
   "properties": {

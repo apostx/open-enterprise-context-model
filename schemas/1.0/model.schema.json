@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/1.0/model.schema.json",
-  "title": "OECM model 0.1",
+  "title": "OECM model 1.0",
   "description": "A resolved OECM model (all includes replaced). The root model states the version in 'oecm'.",
   "type": "object",
   "$ref": "#/$defs/model",
@@ -16,7 +16,7 @@
         },
         "oecm": {
           "description": "The version of the specification the model is written for.",
-          "const": "0.1"
+          "const": "1.0"
         },
         "title": { "$ref": "core.schema.json#/$defs/title" },
         "language": { "$ref": "core.schema.json#/$defs/language" },

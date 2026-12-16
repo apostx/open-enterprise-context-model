@@ -33,7 +33,9 @@ The `oecm` member of a model holds the version of the specification, `MAJOR.MINO
 ## Schemas and vocabularies
 
 - Each minor version has its own directory of schemas, `schemas/MAJOR.MINOR`. The schemas of a
-  released version, and their `$id`, do not change; a correction gets a new minor version.
+  released version, and their `$id`, do not change; a correction gets a new minor version. The one
+  exception is an error that makes a schema refuse the models of its own version, such as a wrong
+  version in `oecm`: it is corrected in place, and the change log says so.
 - The vocabulary that the RDF and XML exports use for terms of their own, such as
   `https://apostx.github.io/open-enterprise-context-model/vocab/1/`, is named after the major
   version: a minor version only adds terms.

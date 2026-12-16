@@ -7,6 +7,15 @@ same within a major version.
 
 ## [Unreleased]
 
+### Fixed
+
+- The model schema of 1.0 stated `"0.1"` in `oecm`, so that a JSON Schema validator on its own
+  refused every model of 1.0
+  ([issue 1](https://github.com/apostx/open-enterprise-context-model/issues/1)). It states `"1.0"`
+  now, corrected in place as [Compatibility](spec/compatibility.md) allows for such an error, and
+  the titles of the model and index schemas name their version. A test reads each version's
+  schemas with Ajv alone. The tools were not affected.
+
 ### Changed
 
 - The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
