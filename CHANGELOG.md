@@ -31,6 +31,9 @@ All notable changes to the specification, the schemas and the reference tooling.
 - [DynamoDB](spec/formats/dynamodb.md) export: an AWS CloudFormation template for each store of
   DynamoDB and data snapshot of one, with the keys and secondary indexes of each table and its
   attributes and texts in `Metadata`, and its items as requests of BatchWriteItem.
+- [OpenLineage](spec/formats/openlineage.md) export: the static lineage of a model as OpenLineage
+  events for Marquez, with the data stores and tables as datasets with their schemas, and the
+  derivations of tables, with the lineage of their columns, and what reads and writes data as jobs.
 
 ### Changed
 

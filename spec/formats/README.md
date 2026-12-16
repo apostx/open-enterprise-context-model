@@ -16,6 +16,7 @@ verified.
 | [MongoDB](mongodb.md)             | `mongodb`       | Document collections, their schemas, indexes and documents   | partial: no views, capped collections, limits of values, partial indexes   |
 | [DynamoDB](dynamodb.md)           | `dynamodb`      | Key-value tables, their keys, indexes and items              | partial: no capacities, streams, expiry, encryption, vector indexes        |
 | [Elasticsearch](elasticsearch.md) | `elasticsearch` | Search indexes, their mappings and documents                 | partial: no settings, analyzers, aliases, parameters of fields             |
+| [OpenLineage](openlineage.md)     | `openlineage`   | Data lineage: datasets, derivations, what reads and writes   | partial: no runs, queries, statistics, data quality                        |
 | [DBML](dbml.md)                   | `dbml`          | Database structure                                           | partial: no architecture files, colours                                    |
 | [JSON Schema](json-schema.md)     | `json-schema`   | Data types                                                   | supported                                                                  |
 | [OpenAPI](openapi.md)             | `openapi`       | HTTP APIs                                                    | supported                                                                  |

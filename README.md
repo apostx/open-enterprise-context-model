@@ -74,6 +74,7 @@ npm run oecm -- export path/to/oecm.yaml --format mongodb -o out     # one .mong
 npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
 npm run oecm -- export path/to/oecm.yaml --format openapi -o out     # one .openapi.yaml file an HTTP interface
 npm run oecm -- export path/to/oecm.yaml --format asyncapi -o out    # one .asyncapi.yaml file a messaging interface
+npm run oecm -- export path/to/oecm.yaml --format openlineage -o out # openlineage.json, the lineage for Marquez
 npm run oecm -- export path/to/oecm.yaml --format protobuf -o out    # one .proto file a package
 npm run oecm -- export path/to/oecm.yaml --format graphql -o out     # one .graphql file a GraphQL interface
 npm run oecm -- export path/to/oecm.yaml --format avro -o out        # one .avsc file a type, one .avpr file a protocol
