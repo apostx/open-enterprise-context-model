@@ -18,8 +18,12 @@
           "description": "The version of the specification the model is written for: this one or an earlier minor version of it.",
           "enum": ["1.0", "1.1"]
         },
-        "title": { "$ref": "core.schema.json#/$defs/title" },
-        "language": { "$ref": "core.schema.json#/$defs/language" },
+        "title": {
+          "$ref": "core.schema.json#/$defs/title"
+        },
+        "language": {
+          "$ref": "core.schema.json#/$defs/language"
+        },
         "id": {
           "description": "A stable identifier of the model, never changed, which tools keep data by, such as saved views.",
           "$ref": "core.schema.json#/$defs/localId"
@@ -62,7 +66,9 @@
               "$ref": "core.schema.json#/$defs/nonEmptyString"
             }
           },
-          "patternProperties": { "^x-": true },
+          "patternProperties": {
+            "^x-": true
+          },
           "additionalProperties": false
         },
         "reliabilityRules": {
@@ -119,6 +125,9 @@
         },
         "repositories": {
           "$ref": "modules/source.schema.json#/$defs/repositories"
+        },
+        "aiResources": {
+          "$ref": "modules/ai.schema.json#/$defs/aiResources"
         },
         "dataStores": {
           "$ref": "modules/data.schema.json#/$defs/dataStores"

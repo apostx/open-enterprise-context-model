@@ -58,7 +58,9 @@
             "types": ["system"]
           }
         },
-        "technologies": { "$ref": "../core.schema.json#/$defs/technologies" },
+        "technologies": {
+          "$ref": "../core.schema.json#/$defs/technologies"
+        },
         "provider": {
           "description": "Who operates the resource, such as aws, azure, gcp or on-premise. Other values are allowed.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
@@ -169,13 +171,24 @@
       }
     },
     "endpoint": {
-      "description": "An address of a deployment.",
+      "description": "An address of a deployment: a URL, or the command that starts a local server, such as an MCP server over stdio.",
       "type": "object",
-      "required": ["url"],
+      "oneOf": [
+        {
+          "required": ["url"]
+        },
+        {
+          "required": ["command"]
+        }
+      ],
       "properties": {
         "url": {
           "description": "The URL, such as https://api.example.com/orders. With variables, a template in which names in braces are variables, such as https://{region}.example.com.",
           "type": "string"
+        },
+        "command": {
+          "description": "Instead of a URL: the command line that starts the server and talks to it over its standard input and output, such as npx -y @example/mcp-server.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "interface": {
           "description": "The interface reached at this address.",
@@ -183,6 +196,10 @@
           "x-oecm-ref": {
             "types": ["interface"]
           }
+        },
+        "transport": {
+          "description": "How clients talk to the server at this address, such as streamable-http, sse or stdio for MCP servers. Other values are allowed.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "variables": {
           "description": "The variables of a URL template, by name.",

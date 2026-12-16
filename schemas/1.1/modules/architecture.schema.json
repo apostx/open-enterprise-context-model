@@ -170,7 +170,7 @@
           }
         },
         "protocol": {
-          "description": "The protocol, such as https, grpc, graphql, websocket, amqp, kafka, mqtt, jdbc or ldap. Other values are allowed.",
+          "description": "The protocol, such as https, grpc, graphql, websocket, amqp, kafka, mqtt, jdbc, ldap or mcp (an MCP server). Other values are allowed.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "version": {

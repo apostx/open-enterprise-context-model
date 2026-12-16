@@ -14,6 +14,11 @@ same within a major version.
 - SKOS is supported: glossaries, topics and terms have `notes` (`skos:note`) and `translations`
   (labels and notes in further languages); a topic's `memberOrder` makes it an ordered collection;
   the `labels` of the `skos` block are SKOS-XL labels with their notes and relations.
+- Backstage is supported: the [AI module](spec/modules/ai.md) with `aiResources` (skills, rules,
+  plugins, marketplaces) becomes `AiResource` entities; interfaces of protocol `mcp` become APIs of
+  type `mcp-server` with the endpoints of their deployments as remotes; endpoints have a `command`
+  instead of a URL, and a `transport`; the `locations` of the model's `backstage` block become
+  Location entities. ArchiMate writes AI resources as artifacts.
 
 ### Fixed
 
@@ -24,7 +29,7 @@ same within a major version.
 ### Changed
 
 - The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
-  keeps a supported format for each knowledge area as an open requirement: three areas have one.
+  keeps a supported format for each knowledge area as an open requirement: four areas have one.
 
 ## [1.0.0] - 2026-12-16
 

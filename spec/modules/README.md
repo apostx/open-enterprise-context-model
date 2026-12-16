@@ -18,6 +18,7 @@ members, and the rules beyond the schema. A model may use any combination of mod
 | [Documents](documents.md)        | `documents`                                                      | draft  |
 | [Flows](flows.md)                | `flows`                                                          | draft  |
 | [Views](views.md)                | `views`, `styles`                                                | draft  |
+| [AI](ai.md)                      | `aiResources` (from version 1.1)                                 | draft  |
 
 Every module starts from the coverage matrices of the [formats](../formats/README.md) that export
 its knowledge, so that each construct of those formats has a place in the model.
