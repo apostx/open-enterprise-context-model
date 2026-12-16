@@ -24,6 +24,7 @@ verified.
 | [Protocol Buffers](protobuf.md)   | `protobuf`      | gRPC services and messages                                   | supported                                                                  |
 | [GraphQL](graphql.md)             | `graphql`       | GraphQL schemas                                              | supported                                                                  |
 | [Apache Avro](avro.md)            | `avro`          | Data types and protocols                                     | supported                                                                  |
+| [Documents](documents.md)         | `documents`     | The documents of the model, as they are                      | supported                                                                  |
 | [SKOS](skos.md)                   | `skos`          | Glossaries, topics and terms                                 | partial: no SKOS-XL, ordered collections, plain notes                      |
 | [PROV-O](prov.md)                 | `prov`          | Knowledge about the model: sources, citations, reliability   | partial: no activities, bundles, collections, revisions                    |
 

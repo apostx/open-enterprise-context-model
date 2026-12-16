@@ -50,5 +50,6 @@ documents:
 
 ## Export
 
-Exporters do not write documents; they write `documentation` where they write members that have no
-place of their own.
+The [documents](../formats/documents.md) exporter writes the content of each document unchanged,
+in a file named for its format. The other exporters do not write documents; they write
+`documentation` where they write members that have no place of their own.

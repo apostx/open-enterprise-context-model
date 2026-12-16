@@ -72,6 +72,7 @@ npm run oecm -- export path/to/oecm.yaml --format dynamodb -o out    # one Cloud
 npm run oecm -- export path/to/oecm.yaml --format elasticsearch -o out # one file of Console requests a search store
 npm run oecm -- export path/to/oecm.yaml --format mongodb -o out     # one .mongodb.js script a document store, for mongosh
 npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
+npm run oecm -- export path/to/oecm.yaml --format documents -o out   # the content of each document, in its own format
 npm run oecm -- export path/to/oecm.yaml --format openapi -o out     # one .openapi.yaml file an HTTP interface
 npm run oecm -- export path/to/oecm.yaml --format asyncapi -o out    # one .asyncapi.yaml file a messaging interface
 npm run oecm -- export path/to/oecm.yaml --format openlineage -o out # openlineage.json, the lineage for Marquez

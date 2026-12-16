@@ -34,6 +34,9 @@ All notable changes to the specification, the schemas and the reference tooling.
 - [OpenLineage](spec/formats/openlineage.md) export: the static lineage of a model as OpenLineage
   events for Marquez, with the data stores and tables as datasets with their schemas, and the
   derivations of tables, with the lineage of their columns, and what reads and writes data as jobs.
+- [Documents](spec/formats/documents.md) export: the content of each document of the model,
+  unchanged, in a file named for its format, such as `.openapi.yaml`, for the viewers of the
+  format.
 - [PROV-O](spec/formats/prov.md) export: the knowledge about a model in Turtle, with its sources,
   the citations of its entities as derivations, the values that sources disagree on, the
   reliabilities as measurements of the Data Quality Vocabulary, coverage, former identifiers, and
