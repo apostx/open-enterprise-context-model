@@ -28,9 +28,12 @@ same within a major version.
 
 ### Fixed
 
-- The model schema states the versions it reads, `"1.0"` and `"1.1"`, in `oecm`, and the titles of
-  the schemas name the version. Those of 1.0 still name 0.1, which editors that check a model with
-  them report: point `$schema` at the 1.1 schema. The tools were not affected.
+- The model schema of 1.0 stated `"0.1"` in `oecm`, so that a JSON Schema validator on its own
+  refused every model of 1.0
+  ([issue 1](https://github.com/apostx/open-enterprise-context-model/issues/1)). It states `"1.0"` now, corrected in place as [Compatibility](spec/compatibility.md) allows for
+  such an error; the 1.1 schema states `"1.0"` and `"1.1"`, and the titles of the model and index
+  schemas name their version. A test reads each version's schemas with Ajv alone. The tools were
+  not affected.
 
 ### Changed
 
