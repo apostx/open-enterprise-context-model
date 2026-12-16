@@ -12,6 +12,10 @@ All notable changes to the specification, the schemas and the reference tooling.
   Archi imports, with domains, teams, systems, components, interfaces, data, environments,
   resources, deployments, repositories and documents as elements, and containment, ownership,
   interactions, data access and deployment as relationships.
+- [BPMN](spec/formats/bpmn.md) export: a BPMN 2.0 file for each flow, which bpmn.io and Camunda
+  Modeler open, with its steps as tasks and events, choices and parallel branches as gateways, waits
+  as catch events, failure paths on boundary events, subflows as call activities, phases as groups,
+  and a diagram.
 
 ### Changed
 

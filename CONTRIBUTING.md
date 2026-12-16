@@ -57,6 +57,10 @@ packages/export/test/parsers/archimate/fetch.sh
 OECM_ARCHIMATE_SCHEMAS="$PWD/packages/export/test/parsers/archimate/target" npm test
 ```
 
+The BPMN export tests read their output with bpmn-moddle, the parser of bpmn.io, a development
+dependency. When xmllint is installed, they also validate the output with the XML schema of BPMN
+2.0 that bpmn-moddle ships.
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases
