@@ -1,6 +1,7 @@
 // Converts an OECM 0.1 model back to a DomainMap 0.9 dataset: the reverse of toOecm. It reads the
 // members that toOecm writes and fails on any other member, which DomainMap has no place for.
 
+import { isSupportedVersion, SPEC_VERSION } from '@oecm/core';
 import { compact, ConversionError, Reader, type Json } from './reader.ts';
 import { DIRECTIONS, DOMAINMAP_VERSION, ORIGINS, TECHNOLOGY_KINDS } from './to-oecm.ts';
 
@@ -24,7 +25,9 @@ class ToDataset {
 
   run(): Json {
     const root = this.#root;
-    if (root.need('oecm') !== '0.1') throw new ConversionError('/oecm: not 0.1');
+    if (!isSupportedVersion(String(root.need('oecm')))) {
+      throw new ConversionError(`/oecm: not ${SPEC_VERSION}`);
+    }
     root.get('$schema');
     const generator = root.get<Json>('generator');
     this.#dataset['dataset'] = compact({

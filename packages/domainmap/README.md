@@ -1,6 +1,6 @@
 # DomainMap converter
 
-Converts DomainMap 0.9 datasets to OECM 0.1 models and back. It is a proof that OECM holds
+Converts DomainMap 0.9 datasets to OECM 1.0 models and back. It is a proof that OECM holds
 everything a DomainMap dataset says: the conversion fails on any member it has no place for, and
 converting the model back gives the dataset again.
 

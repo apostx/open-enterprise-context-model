@@ -1,6 +1,7 @@
 // Converts a DomainMap 0.9 dataset to an OECM 0.1 model. Every member of the dataset is placed in
 // the model, and toDataset gives the dataset back; a member without a place fails the conversion.
 
+import { SPEC_VERSION } from '@oecm/core';
 import { compact, ConversionError, nonEmpty, Reader, type Json } from './reader.ts';
 
 /** The DomainMap version the conversion reads. */
@@ -43,7 +44,7 @@ class ToOecm {
     }
     root.get('$schema');
     this.#collectIds();
-    this.#model['oecm'] = '0.1';
+    this.#model['oecm'] = SPEC_VERSION;
     this.#dataset(root.child('dataset') ?? new Reader({}, '/dataset'));
     this.#glossary();
     this.#each('domains', 'domains', (item) =>
