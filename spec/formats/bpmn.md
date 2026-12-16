@@ -12,6 +12,8 @@ process data, loops, compensation and executable details are not covered yet.
   reports anything it cannot read, and check that it holds every step, branch, phase and shape of
   the flow. When xmllint is at hand, they also validate every file against the XML schema of BPMN
   2.0 that bpmn-moddle ships.
+- **Viewer:** with `OECM_BROWSER=1`, the export tests open every file in bpmn.io, which Camunda
+  Modeler is built on, and check that each opens without a warning and draws every element.
 - **Output:** one file for each flow, `<flow>.bpmn`, with the processes of the subflows it calls,
   such as `orders/ordering-flow.bpmn` for the flow `orders/ordering-flow`.
 

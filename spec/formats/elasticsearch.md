@@ -17,6 +17,8 @@ parameters of fields are not covered yet.
   tests send every request, each index under a name of its own, and read back that the server
   holds every index, mapping, `_meta` and document that the exporter does not report as left out
   ([Checks](../../CONTRIBUTING.md#checks)).
+- **Viewer:** when `OECM_KIBANA_URL` names a Kibana, the export tests send the requests through its
+  Console and check that a data view of each index lists every field and finds every document.
 - **Output:** one file for each search store of Elasticsearch and one for each data snapshot of
   one, `<namespace>/<local identifier>.elasticsearch.txt`, or `<local identifier>.elasticsearch.txt`
   in the root namespace.

@@ -47,12 +47,17 @@ All notable changes to the specification, the schemas and the reference tooling.
 - A test that each area of the model has a format that holds all of its data, on a model with every
   member of the areas: [coverage report](docs/coverage-report.md#where-each-area-is-kept-whole).
 - [ArchiMate](spec/formats/archimate.md) export: data snapshots, as data objects.
+- Tests that open the files in the viewers of their formats: bpmn.io, Swagger UI, the AsyncAPI React
+  component, Marquez, Kibana and the CALM command line:
+  [coverage report](docs/coverage-report.md#viewers).
 
 ### Changed
 
 - [ArchiMate](spec/formats/archimate.md) export: the documents of interactions and relationships,
   which were left out, are properties.
 - [BPMN](spec/formats/bpmn.md) export: the `language` of a flow, which was left out, is a property.
+- [OpenLineage](spec/formats/openlineage.md) export: the `dataSource` facet of a dataset gives a
+  `uri`, `urn:oecm:` and the identifier of the store, which Marquez needs to load the event.
 - Models have a stable `id`, and `generator` gives the `name` and `version` of the tool.
 - Technologies can give their `kind` and `version`, such as `{ name: JVM, kind: runtime, version:
 '21' }`.

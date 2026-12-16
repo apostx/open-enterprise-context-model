@@ -105,6 +105,28 @@ docker run -d --name oecm-dynamodb -p 8000:8000 amazon/dynamodb-local
 OECM_CFN_LINT=/tmp/cfn/bin/cfn-lint OECM_DYNAMODB_URL=http://127.0.0.1:8000 npm test
 ```
 
+Some tests open the files in the viewers of their formats:
+
+- With `OECM_BROWSER=1`, they open the BPMN files in bpmn.io and the OpenAPI and AsyncAPI documents
+  in Swagger UI and the AsyncAPI React component, development dependencies, in the Chromium of
+  Playwright (`npx playwright install chromium`).
+- When `OECM_MARQUEZ_URL` names a Marquez server, they send it the OpenLineage events and read back
+  the jobs, datasets and lineage graph.
+- When `OECM_KIBANA_URL` names a Kibana that reads the Elasticsearch server of the tests, they send
+  the requests through its Console and read the indexes through data views.
+- When `OECM_CALM` names the CALM command line, they run `calm validate --strict` and
+  `calm docify` on the CALM architecture.
+
+```sh
+docker run -d --name oecm-kibana -p 5601:5601 \
+  -e ELASTICSEARCH_HOSTS=http://host.docker.internal:9200 docker.elastic.co/kibana/kibana:8.17.0
+npm install --prefix /tmp/calm @finos/calm-cli@1.76.0
+OECM_BROWSER=1 OECM_MARQUEZ_URL=http://127.0.0.1:5000 OECM_KIBANA_URL=http://127.0.0.1:5601 \
+  OECM_CALM=/tmp/calm/node_modules/.bin/calm npm test
+```
+
+[Marquez](https://github.com/MarquezProject/marquez) runs with its own Docker Compose file.
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases

@@ -17,6 +17,9 @@ operation or a message.
   too, and each payload is the schema that the [Avro](avro.md) export writes for the message.
   Documents with Protocol Buffers payloads are parsed with the Protocol Buffers schema parser of
   AsyncAPI (`@asyncapi/protobuf-schema-parser`) too.
+- **Viewer:** with `OECM_BROWSER=1`, the export tests render every document with the AsyncAPI React
+  component, the viewer of AsyncAPI Studio, and check that it shows every server, operation,
+  message and schema without an error.
 - **Output:** one document for each [interface](../modules/architecture.md) that has message
   exchanges, `<namespace>/<local identifier>.asyncapi.yaml`, or `<local identifier>.asyncapi.yaml`
   in the root namespace.
