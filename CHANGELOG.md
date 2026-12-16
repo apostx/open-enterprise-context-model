@@ -6,6 +6,13 @@ All notable changes to the specification, the schemas and the reference tooling.
 
 ## [Unreleased]
 
+### Added
+
+- [ArchiMate](spec/formats/archimate.md) export: the ArchiMate 3.1 Model Exchange File Format, which
+  Archi imports, with domains, teams, systems, components, interfaces, data, environments,
+  resources, deployments, repositories and documents as elements, and containment, ownership,
+  interactions, data access and deployment as relationships.
+
 ### Changed
 
 - Models have a stable `id`, and `generator` gives the `name` and `version` of the tool.

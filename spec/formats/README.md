@@ -10,6 +10,7 @@ verified.
 | [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources, MCP servers, locations                           |
 | [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no decorators, timelines, evidence, patterns                      |
 | [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no custom elements, deployment groups, image views, tool settings |
+| [ArchiMate](archimate.md)         | `archimate`   | Domains, teams, architecture, data, deployment               | partial: no behaviour, motivation, strategy elements, diagrams             |
 | [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files, colours                                    |
 | [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                                                  |
 | [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                                                  |

@@ -64,6 +64,7 @@ npm run oecm -- bundle path/to/oecm.yaml     # write one self-contained document
 npm run oecm -- lock path/to/oecm.yaml       # pin included https content in oecm.lock.json
 npm run oecm -- export path/to/oecm.yaml --format backstage -o out   # write catalog-info.yaml
 npm run oecm -- export path/to/oecm.yaml --format structurizr        # print workspace.dsl
+npm run oecm -- export path/to/oecm.yaml --format archimate -o out   # model.xml for Archi
 npm run oecm -- export path/to/oecm.yaml --format dbml -o out        # one .dbml file a data store
 npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
 npm run oecm -- export path/to/oecm.yaml --format openapi -o out     # one .openapi.yaml file an HTTP interface

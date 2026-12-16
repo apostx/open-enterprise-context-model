@@ -47,6 +47,16 @@ mvn -q -f packages/export/test/parsers/avro/pom.xml dependency:copy-dependencies
 OECM_AVRO_CLASSPATH="$PWD/packages/export/test/parsers/avro/target/dependency/*" npm test
 ```
 
+The ArchiMate export tests read their output with fast-xml-parser, a development dependency. When
+`OECM_ARCHIMATE_SCHEMAS` names a directory with the XML schemas of the exchange format and Archi's
+table of allowed relationships, they validate the output with xmllint and check every relationship
+against the table. The script fetches both from the Archi repository at a pinned commit:
+
+```sh
+packages/export/test/parsers/archimate/fetch.sh
+OECM_ARCHIMATE_SCHEMAS="$PWD/packages/export/test/parsers/archimate/target" npm test
+```
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases
