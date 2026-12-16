@@ -44,8 +44,15 @@ All notable changes to the specification, the schemas and the reference tooling.
   reliabilities as measurements of the Data Quality Vocabulary, coverage, former identifiers, and
   the identifier, revision and generator of its models.
 
+- A test that each area of the model has a format that holds all of its data, on a model with every
+  member of the areas: [coverage report](docs/coverage-report.md#where-each-area-is-kept-whole).
+- [ArchiMate](spec/formats/archimate.md) export: data snapshots, as data objects.
+
 ### Changed
 
+- [ArchiMate](spec/formats/archimate.md) export: the documents of interactions and relationships,
+  which were left out, are properties.
+- [BPMN](spec/formats/bpmn.md) export: the `language` of a flow, which was left out, is a property.
 - Models have a stable `id`, and `generator` gives the `name` and `version` of the tool.
 - Technologies can give their `kind` and `version`, such as `{ name: JVM, kind: runtime, version:
 '21' }`.
