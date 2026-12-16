@@ -11,11 +11,14 @@ same within a major version.
 
 - Version 1.1 of the specification, in `schemas/1.1`. A model is checked with the schemas of the
   version it states, so that a model of 1.0 cannot use what 1.1 adds.
+- SKOS is supported: glossaries, topics and terms have `notes` (`skos:note`) and `translations`
+  (labels and notes in further languages); a topic's `memberOrder` makes it an ordered collection;
+  the `labels` of the `skos` block are SKOS-XL labels with their notes and relations.
 
 ### Changed
 
 - The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
-  keeps a supported format for each knowledge area as an open requirement: two areas have one.
+  keeps a supported format for each knowledge area as an open requirement: three areas have one.
 
 ## [1.0.0] - 2026-12-16
 

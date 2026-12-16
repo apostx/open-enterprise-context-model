@@ -28,6 +28,13 @@ Members: the [common members](../core.md#every-entity), the
 | `reviewers` | list of references | Who approves its terms. (`group`, `person`)                    |
 | `exclusive` | boolean            | Whether an element can be about only one term of the glossary. |
 
+Glossaries, topics and terms also have, from version 1.1 on:
+
+| Member         | Type                 | Description                                                            |
+| -------------- | -------------------- | ---------------------------------------------------------------------- |
+| `notes`        | list of Markdown     | Notes of no particular kind, such as `skos:note`.                      |
+| `translations` | list of translations | Its names and texts in further languages, one entry for each language. |
+
 ## Topics
 
 Collection `topics`, entity type `topic`. A subject area that groups terms, such as payments or
@@ -39,6 +46,14 @@ Members: the [common members](../core.md#every-entity), and:
 | ---------- | --------- | ------------------------------------------------------------ |
 | `glossary` | reference | The glossary the topic belongs to. (`glossary`) Containment. |
 | `parent`   | reference | The topic this one is part of. (`topic`) Containment.        |
+
+From version 1.1 on, a topic also has:
+
+| Member        | Type               | Description                                                                                                                    |
+| ------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `memberOrder` | list of references | Its members in order: the terms that name it in `topics` and the topics that name it as `parent`, once each. (`term`, `topic`) |
+
+A topic with an order is an ordered collection, such as the steps of a procedure.
 
 ## Terms
 
@@ -100,6 +115,23 @@ A term MAY have several broader terms. Terms form no cycle through `broader`
 `broader` says that the other concept is more general than the term; `narrower`, that it is more
 specific.
 
+### Translations
+
+A translation gives the names and texts of a glossary, a topic or a term in one further language
+([Names and languages](../core.md#names-and-languages)). Each member is the same as the member of
+the entity with that name, in the language of the translation; glossaries and topics translate
+`name`, `aliases`, `summary`, `description` and `notes` only.
+
+| Member                                                                                           | Type   | Description                                                     |
+| ------------------------------------------------------------------------------------------------ | ------ | --------------------------------------------------------------- |
+| `language`                                                                                       | string | REQUIRED. The language, as a BCP 47 language tag, such as `de`. |
+| `name`, `aliases`, `hiddenLabels`, `abbreviation`                                                |        | The names in the language.                                      |
+| `summary`, `description`, `definition`, `usage`, `history`, `editorialNote`, `examples`, `notes` |        | The texts in the language.                                      |
+
+As the texts of a model are in English, a translation into the language of the names holds texts
+only, and a translation into English holds names only; with a `title`, which is the English name,
+it holds no `name`.
+
 ## Rules
 
 Tools check these rules after the schema; each break is an error.
@@ -109,6 +141,10 @@ Tools check these rules after the schema; each break is an error.
 - A term does not name a term in `related` that it names in `broader` (`invalid-value`).
 - The topics of a term that belongs to a glossary are in that glossary, if they belong to one
   (`invalid-value`).
+- The `memberOrder` of a topic lists each of its members, and nothing else (`invalid-value`).
+- An entity has one translation for each language, compared without case. A translation holds no
+  names in the language of the entity's names, no texts in English, and no `name` in English when
+  the entity has a `title` (`invalid-value`).
 
 ## Where the concepts come from
 
@@ -125,6 +161,8 @@ Tools check these rules after the schema; each break is an error.
 | `parts`, `validValues`     |                                      |                           | has a, values            | valid values                |
 | `antonyms`, `replacedBy`   |                                      |                           |                          | antonyms, replacement terms |
 | `matches`                  | `exactMatch`, `closeMatch` and so on |                           | term source, source URL  |                             |
+| `notes`, `translations`    | `note`, labels with language tags    |                           |                          |                             |
+| `memberOrder`              | `OrderedCollection`, `memberList`    |                           |                          |                             |
 | `status`, `reviewers`      |                                      | `status`, `reviewers`     |                          |                             |
 | `exclusive`                |                                      | `mutuallyExclusive`       |                          |                             |
 | `about`                    |                                      | terms of assets           | terms of entities        | assigned entities           |

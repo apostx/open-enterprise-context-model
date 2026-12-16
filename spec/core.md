@@ -164,6 +164,10 @@ objects** have both. The named inner objects are the enums and their values, col
 keys, indexes, checks, relations and derivations of the data module, and the enum values and
 channel parameters of the contracts module.
 
+Glossaries, topics and terms MAY also give their names and texts in further languages, as a
+multilingual vocabulary does, in `translations` from version 1.1 on
+([Translations](modules/glossary.md#translations)).
+
 ### Presence in environments
 
 Something that exists only in some environments, such as a table that is not in production yet,

@@ -30,6 +30,20 @@
         "exclusive": {
           "description": "Whether an element can be about only one term of the glossary.",
           "type": "boolean"
+        },
+        "notes": {
+          "description": "Notes of no particular kind about it, as SKOS skos:note has them.",
+          "type": "array",
+          "items": {
+            "$ref": "../core.schema.json#/$defs/markdown"
+          }
+        },
+        "translations": {
+          "description": "Its labels and notes in further languages than that of its names, one entry for each language.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/namedTranslation"
+          }
         }
       },
       "unevaluatedProperties": false
@@ -63,6 +77,31 @@
           "x-oecm-ref": {
             "types": ["topic"],
             "containment": true
+          }
+        },
+        "notes": {
+          "description": "Notes of no particular kind about it, as SKOS skos:note has them.",
+          "type": "array",
+          "items": {
+            "$ref": "../core.schema.json#/$defs/markdown"
+          }
+        },
+        "translations": {
+          "description": "Its labels and notes in further languages than that of its names, one entry for each language.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/namedTranslation"
+          }
+        },
+        "memberOrder": {
+          "description": "The members of the topic in order: every term that names it in topics, and every topic that names it as parent, once each. A topic with an order is an ordered collection.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../core.schema.json#/$defs/reference",
+            "x-oecm-ref": {
+              "types": ["term", "topic"]
+            }
           }
         }
       },
@@ -241,6 +280,20 @@
               "types": []
             }
           }
+        },
+        "notes": {
+          "description": "Notes of no particular kind about it, as SKOS skos:note has them.",
+          "type": "array",
+          "items": {
+            "$ref": "../core.schema.json#/$defs/markdown"
+          }
+        },
+        "translations": {
+          "description": "Its labels and notes in further languages than that of its names, one entry for each language.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/translation"
+          }
         }
       },
       "unevaluatedProperties": false
@@ -272,6 +325,110 @@
         "vocabulary": {
           "description": "The name of the other vocabulary, such as FIBO.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "translation": {
+      "description": "The names and texts of a term in one further language.",
+      "type": "object",
+      "required": ["language"],
+      "properties": {
+        "language": {
+          "description": "The language of the labels and notes, as a BCP 47 language tag.",
+          "$ref": "../core.schema.json#/$defs/language"
+        },
+        "name": {
+          "description": "The preferred label in the language.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "aliases": {
+          "description": "Other labels in the language.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
+        "hiddenLabels": {
+          "description": "Spellings in the language that search finds but readers are not shown.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
+        "abbreviation": {
+          "description": "The short form in the language.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "summary": {
+          "description": "The summary in the language.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "description": {
+          "description": "The description in the language.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "definition": {
+          "description": "The definition in the language.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "usage": {
+          "description": "How and where the term is used, in the language.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "history": {
+          "description": "How the meaning or the use changed, in the language.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "editorialNote": {
+          "description": "A note for the people who keep the glossary, in the language.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "examples": {
+          "description": "Examples in the language.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
+        "notes": {
+          "description": "Notes of no particular kind, in the language.",
+          "type": "array",
+          "items": {
+            "$ref": "../core.schema.json#/$defs/markdown"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "namedTranslation": {
+      "description": "The names and texts of a glossary or a topic in one further language.",
+      "type": "object",
+      "required": ["language"],
+      "properties": {
+        "language": {
+          "description": "The language of the labels and notes, as a BCP 47 language tag.",
+          "$ref": "../core.schema.json#/$defs/language"
+        },
+        "name": {
+          "description": "The preferred label in the language.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "aliases": {
+          "description": "Other labels in the language.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
+        "summary": {
+          "description": "The summary in the language.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "description": {
+          "description": "The description in the language.",
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "notes": {
+          "description": "Notes of no particular kind, in the language.",
+          "type": "array",
+          "items": {
+            "$ref": "../core.schema.json#/$defs/markdown"
+          }
         }
       },
       "patternProperties": {
