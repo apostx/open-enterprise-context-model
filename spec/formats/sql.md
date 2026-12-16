@@ -116,10 +116,10 @@ The exporter reports:
 
 SQL has no place for the members of stores and tables other than those above, such as the `title`,
 `kind`, `owner`, `lifecycle`, `tags`, `links`, `domain` and `properties` of tables, and the
-`summary` of a table with a `description`; nor for the `description` of enum values, the `name`
-and `description` of enums in MySQL and the `description` of relations in MySQL; nor for relations
-that the database does not enforce, the `cardinality` and `optional` ends of relations, the
-`lineage` of tables (in [DBML](dbml.md)), the `properties` and extensions of columns, keys, indexes
-and relations, and example rows. The exporter leaves them out. Groups, people, systems, components
-and the other entities that are not data, and `reads` and `writes` relationships, are in other
-formats.
+`summary` of a table with a `description`; nor for the `description` of enum values, the `name` and
+`description` of enums in MySQL and the `description` of relations in MySQL; nor for relations that
+the database does not enforce, the `cardinality` and `optional` ends of relations, the `lineage` of
+tables (in [DBML](dbml.md)), the `fields` and `items` of columns, the `properties` and extensions of
+columns, keys, indexes and relations, and example rows. The exporter leaves them out. Groups,
+people, systems, components and the other entities that are not data, and `reads` and `writes`
+relationships, are in other formats.

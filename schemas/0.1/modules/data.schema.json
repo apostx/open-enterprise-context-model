@@ -469,12 +469,57 @@
             "$ref": "#/$defs/check"
           }
         },
+        "fields": {
+          "description": "The fields of a value that is a document, object or map, in their order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "items": {
+          "$ref": "#/$defs/item"
+        },
         "properties": {
           "$ref": "../core.schema.json#/$defs/properties"
         }
       },
       "not": {
         "required": ["default", "defaultExpression"]
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "description": "Each value of a column or field that is an array or a list.",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "description": "The type of each value in the database, such as string or object.",
+          "$ref": "../core.schema.json#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "../core.schema.json#/$defs/markdown"
+        },
+        "nullable": {
+          "description": "Whether a value can be null.",
+          "type": "boolean"
+        },
+        "fields": {
+          "description": "The fields of each value that is a document, object or map.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "items": {
+          "$ref": "#/$defs/item"
+        },
+        "properties": {
+          "$ref": "../core.schema.json#/$defs/properties"
+        }
       },
       "patternProperties": {
         "^x-": true

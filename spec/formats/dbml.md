@@ -44,7 +44,7 @@ and diagram views; architecture files (`diagram_type: arch`) do not yet.
 | `default`: an expression in backticks                             | `defaultExpression`.                                                                                                                  |
 | `check`                                                           | `checks` of the column without `name`.                                                                                                |
 | `note` of a column                                                | `description`.                                                                                                                        |
-| Custom properties of a column                                     | `properties` and extensions of the column.                                                                                            |
+| Custom properties of a column                                     | `properties`, extensions, and `fields` and `items` of the column, as JSON.                                                            |
 | Inline `ref`                                                      | `relations` of the table; the exporter writes `Ref` statements.                                                                       |
 | `indexes`: columns, expressions, `asc`, `desc`                    | `indexes`: `columns`, as column names, or `column` or `expression` with `order`.                                                      |
 | `indexes`: `pk`                                                   | `primaryKey`, with `name`, `type` and `description`.                                                                                  |

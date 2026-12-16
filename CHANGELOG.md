@@ -8,6 +8,8 @@ All notable changes to the specification, the schemas and the reference tooling.
 
 ### Added
 
+- Nested fields of columns: `fields` for the members of a document, object or map, and `items`
+  for the values of an array or list, at any depth; indexes name nested fields by their path.
 - [ArchiMate](spec/formats/archimate.md) export: the ArchiMate 3.1 Model Exchange File Format, which
   Archi imports, with domains, teams, systems, components, interfaces, data, environments,
   resources, deployments, repositories and documents as elements, and containment, ownership,
