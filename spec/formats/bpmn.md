@@ -158,4 +158,4 @@ leaves out.
 
 The `environments` and `exceptEnvironments`, `asyncBoundary`, `retry`, `properties` and extensions
 of steps are properties, as are the members of flows that BPMN has no place for. Knowledge about the
-model is not written, as in [every format](README.md).
+model is in [PROV-O](prov.md), as for [every format](README.md).

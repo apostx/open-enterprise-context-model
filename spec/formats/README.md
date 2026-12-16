@@ -25,10 +25,11 @@ verified.
 | [GraphQL](graphql.md)             | `graphql`       | GraphQL schemas                                              | supported                                                                  |
 | [Apache Avro](avro.md)            | `avro`          | Data types and protocols                                     | supported                                                                  |
 | [SKOS](skos.md)                   | `skos`          | Glossaries, topics and terms                                 | partial: no SKOS-XL, ordered collections, plain notes                      |
+| [PROV-O](prov.md)                 | `prov`          | Knowledge about the model: sources, citations, reliability   | partial: no activities, bundles, collections, revisions                    |
 
-Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
-alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former identifiers,
-and the identifier, revision and generator of the model are in no format. The
+Exporters write the knowledge of a model, and [PROV-O](prov.md) the knowledge about it: sources,
+citations, alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former
+identifiers, and the identifier, revision and generator of the model are in no other format. The
 [snapshots](../modules/data.md#snapshots) of data stores are in [DBML](dbml.md), a file each, and in
 the format of their store: [SQL DDL](sql.md), [MongoDB](mongodb.md), [DynamoDB](dynamodb.md) or
 [Elasticsearch](elasticsearch.md).

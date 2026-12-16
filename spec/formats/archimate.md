@@ -124,4 +124,4 @@ snapshots (in [DBML](dbml.md)), views and styles, and the entities of the
 [contracts module](../modules/contracts.md) other than interfaces, so the exporter leaves them out;
 the members that the contracts module adds to interfaces are properties. The `uses` and
 `correlatesWith` of interactions are properties with the identifiers they name. Knowledge about the
-model is not written, as in [every format](README.md).
+model is in [PROV-O](prov.md), as for [every format](README.md).

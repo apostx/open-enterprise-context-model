@@ -80,7 +80,7 @@ examples are in English, as every text of a model
 | `rdfs:label`, `oecm:entityType`         | The name and the entity type of elements that are not glossaries, topics or terms, such as owners.                                                                                                                      |
 | `oecm:*`                                | The other members: `scope`, `level`, `status`, `reviewers`, `parts`, `validValues`, `antonyms`, `owner`, `lifecycle`, `domain`, `exclusive`, `tags`, `environments`, `exceptEnvironments`, `properties` and extensions. |
 
-Knowledge about the model is not written, as in [every format](README.md).
+Knowledge about the model is in [PROV-O](prov.md), as for [every format](README.md).
 
 ## Diagnostics
 

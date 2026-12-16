@@ -25,7 +25,8 @@ Wikidata for competing claims, and the W3C Data Quality Vocabulary for quality m
   ranked normal (an open contradiction) or deprecated (kept for history).
 - **Reliability** is given by a person, or computed by tools from the citations, their age and the
   contradictions, with weights that the root model can change.
-- All of it is optional; a model without it is as complete as before. Exporters do not write it.
+- All of it is optional; a model without it is as complete as before. Exporters do not write it,
+  except the PROV-O exporter, which was added for it later.
 
 ## Consequences
 
