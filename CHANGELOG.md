@@ -7,6 +7,11 @@ same within a major version.
 
 ## [Unreleased]
 
+### Changed
+
+- The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
+  keeps a supported format for each knowledge area as an open requirement: two areas have one.
+
 ## [1.0.0] - 2026-12-16
 
 The first stable version. It covers enterprise and software architecture, the service catalog,
