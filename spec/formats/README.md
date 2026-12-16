@@ -5,24 +5,35 @@ requirements of [Conformance](../conformance.md#format-support) are met. The
 [coverage report](../../docs/coverage-report.md) sums up the coverage of every format and how it is
 verified.
 
-| Format                            | Identifier    | Knowledge exported                                           | Status                                                                     |
-| --------------------------------- | ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| [Backstage Catalog](backstage.md) | `backstage`   | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources, MCP servers, locations                           |
-| [FINOS CALM](calm.md)             | `calm`        | Architecture, deployment, flows                              | partial: no decorators, timelines, evidence, patterns                      |
-| [Structurizr](structurizr.md)     | `structurizr` | Architecture (C4), deployment, flows                         | partial: no custom elements, deployment groups, image views, tool settings |
-| [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files, colours                                    |
-| [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                                                  |
-| [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                                                  |
-| [AsyncAPI](asyncapi.md)           | `asyncapi`    | Messaging                                                    | supported                                                                  |
-| [Protocol Buffers](protobuf.md)   | `protobuf`    | gRPC services and messages                                   | supported                                                                  |
-| [GraphQL](graphql.md)             | `graphql`     | GraphQL schemas                                              | supported                                                                  |
-| [Apache Avro](avro.md)            | `avro`        | Data types and protocols                                     | supported                                                                  |
-| [SKOS](skos.md)                   | `skos`        | Glossaries, topics and terms                                 | partial: no SKOS-XL, ordered collections, plain notes                      |
+| Format                            | Identifier      | Knowledge exported                                           | Status                                                                     |
+| --------------------------------- | --------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| [Backstage Catalog](backstage.md) | `backstage`     | Domains, systems, components, APIs, resources, groups, users | partial: no AI resources, MCP servers, locations                           |
+| [FINOS CALM](calm.md)             | `calm`          | Architecture, deployment, flows                              | partial: no decorators, timelines, evidence, patterns                      |
+| [Structurizr](structurizr.md)     | `structurizr`   | Architecture (C4), deployment, flows                         | partial: no custom elements, deployment groups, image views, tool settings |
+| [ArchiMate](archimate.md)         | `archimate`     | Domains, teams, architecture, data, deployment               | partial: no behaviour, motivation, strategy elements, diagrams             |
+| [BPMN](bpmn.md)                   | `bpmn`          | Business flows                                               | partial: no collaborations, choreographies, process data, loops            |
+| [SQL DDL](sql.md)                 | `sql`           | Database structure and rows, for PostgreSQL and MySQL        | partial: no views, generated columns, partitions, routines                 |
+| [MongoDB](mongodb.md)             | `mongodb`       | Document collections, their schemas, indexes and documents   | partial: no views, capped collections, limits of values, partial indexes   |
+| [DynamoDB](dynamodb.md)           | `dynamodb`      | Key-value tables, their keys, indexes and items              | partial: no capacities, streams, expiry, encryption, vector indexes        |
+| [Elasticsearch](elasticsearch.md) | `elasticsearch` | Search indexes, their mappings and documents                 | partial: no settings, analyzers, aliases, parameters of fields             |
+| [OpenLineage](openlineage.md)     | `openlineage`   | Data lineage: datasets, derivations, what reads and writes   | partial: no runs, queries, statistics, data quality                        |
+| [DBML](dbml.md)                   | `dbml`          | Database structure                                           | partial: no architecture files, colours                                    |
+| [JSON Schema](json-schema.md)     | `json-schema`   | Data types                                                   | supported                                                                  |
+| [OpenAPI](openapi.md)             | `openapi`       | HTTP APIs                                                    | supported                                                                  |
+| [AsyncAPI](asyncapi.md)           | `asyncapi`      | Messaging                                                    | supported                                                                  |
+| [Protocol Buffers](protobuf.md)   | `protobuf`      | gRPC services and messages                                   | supported                                                                  |
+| [GraphQL](graphql.md)             | `graphql`       | GraphQL schemas                                              | supported                                                                  |
+| [Apache Avro](avro.md)            | `avro`          | Data types and protocols                                     | supported                                                                  |
+| [Documents](documents.md)         | `documents`     | The documents of the model, as they are                      | supported                                                                  |
+| [SKOS](skos.md)                   | `skos`          | Glossaries, topics and terms                                 | partial: no SKOS-XL, ordered collections, plain notes                      |
+| [PROV-O](prov.md)                 | `prov`          | Knowledge about the model: sources, citations, reliability   | partial: no activities, bundles, collections, revisions                    |
 
-Exporters write the knowledge of a model, not the knowledge about it: sources, citations,
-alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former identifiers,
-and the identifier, revision and generator of the model are in no format. The
-[snapshots](../modules/data.md#snapshots) of data stores are in [DBML](dbml.md), a file each.
+Exporters write the knowledge of a model, and [PROV-O](prov.md) the knowledge about it: sources,
+citations, alternatives, reliabilities and coverage ([Knowledge](../modules/knowledge.md)), former
+identifiers, and the identifier, revision and generator of the model are in no other format. The
+[snapshots](../modules/data.md#snapshots) of data stores are in [DBML](dbml.md), a file each, and in
+the format of their store: [SQL DDL](sql.md), [MongoDB](mongodb.md), [DynamoDB](dynamodb.md) or
+[Elasticsearch](elasticsearch.md).
 
 ## Page of a format
 

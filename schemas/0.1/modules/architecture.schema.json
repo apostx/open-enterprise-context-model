@@ -28,15 +28,6 @@
             "containment": true
           }
         },
-        "repositories": {
-          "description": "The repositories that hold the code of the system as a whole.",
-          "type": "array",
-          "items": {
-            "$ref": "../core.schema.json#/$defs/reference",
-            "x-oecm-ref": { "types": ["repository"] }
-          },
-          "uniqueItems": true
-        },
         "external": {
           "description": "Whether the element lies outside the organisation or scope the model describes.",
           "type": "boolean"
@@ -79,7 +70,10 @@
             "containment": true
           }
         },
-        "technologies": { "$ref": "../core.schema.json#/$defs/technologies" },
+        "technologies": {
+          "description": "Technologies the element is built with or runs on, such as languages, frameworks and products.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
         "source": {
           "description": "Where the component's code lives.",
           "$ref": "source.schema.json#/$defs/codeLocation"
@@ -92,28 +86,13 @@
           "description": "Names that infrastructure uses for the component, such as workload, resource or service account names.",
           "$ref": "../core.schema.json#/$defs/stringList"
         },
-        "codenames": {
-          "description": "Internal code names of the component.",
-          "$ref": "../core.schema.json#/$defs/stringList"
-        },
-        "domain": {
-          "description": "The business domain the component serves, when it serves one; else the domain of its system.",
-          "$ref": "../core.schema.json#/$defs/reference",
-          "x-oecm-ref": { "types": ["domain"] }
-        },
-        "repositories": {
-          "description": "The repositories that hold the component's code or configuration, besides the one of its source.",
-          "type": "array",
-          "items": {
-            "$ref": "../core.schema.json#/$defs/reference",
-            "x-oecm-ref": { "types": ["repository"] }
-          },
-          "uniqueItems": true
-        },
         "peripheral": {
           "description": "Whether the component supports the system without being part of its architecture, such as a web analytics tool.",
           "type": "boolean"
         }
+      },
+      "not": {
+        "required": ["system", "parent"]
       },
       "unevaluatedProperties": false
     },
@@ -218,7 +197,10 @@
           "description": "The protocol used, such as https or amqp. Other values are allowed.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
-        "technologies": { "$ref": "../core.schema.json#/$defs/technologies" },
+        "technologies": {
+          "description": "Technologies the element is built with or runs on, such as languages, frameworks and products.",
+          "$ref": "../core.schema.json#/$defs/stringList"
+        },
         "pattern": {
           "description": "How the communication works: request-response, one-way (a message without a response), publish-subscribe, point-to-point (through a queue), streaming, batch, polling or callback.",
           "enum": [
@@ -233,7 +215,7 @@
           ]
         },
         "dataFlow": {
-          "description": "Which way data flows: to-target, to-source, such as a read, or both; left out when it is not known.",
+          "description": "Which way data flows: to-target (the default), to-source, such as a read, or both.",
           "enum": ["to-target", "to-source", "both"]
         },
         "uses": {

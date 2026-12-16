@@ -4,7 +4,7 @@ The deployment module describes where systems run: environments, the infrastruct
 them, and the deployments of systems and components onto those resources, with the versions that
 run.
 
-Schema: [`modules/deployment.schema.json`](../../schemas/0.1/modules/deployment.schema.json).
+Schema: [`modules/deployment.schema.json`](../../schemas/1.0/modules/deployment.schema.json).
 
 ## Environments
 
@@ -84,7 +84,7 @@ the value used when no other is chosen, `enum`, the values it may take, and a `d
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 environments:
   production: { name: Production, kind: production }
 resources:

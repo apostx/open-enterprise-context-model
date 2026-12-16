@@ -14,11 +14,7 @@
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "engine": {
-          "description": "The database product, such as PostgreSQL or MySQL.",
-          "$ref": "../core.schema.json#/$defs/nonEmptyString"
-        },
-        "engineVersion": {
-          "description": "The version of the engine, such as 16 or 8.4.",
+          "description": "The database product, with its version, such as PostgreSQL 16.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "provider": {
@@ -152,13 +148,6 @@
         },
         "primaryKey": {
           "$ref": "#/$defs/primaryKey"
-        },
-        "uniqueKeys": {
-          "description": "The unique constraints of the table.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/uniqueKey"
-          }
         },
         "indexes": {
           "type": "array",
@@ -302,13 +291,6 @@
         "primaryKey": {
           "$ref": "#/$defs/primaryKey"
         },
-        "uniqueKeys": {
-          "description": "The unique constraints of the table.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/uniqueKey"
-          }
-        },
         "indexes": {
           "type": "array",
           "items": {
@@ -360,40 +342,6 @@
         },
         "type": {
           "description": "The kind of index behind the key, such as btree or hash.",
-          "$ref": "../core.schema.json#/$defs/nonEmptyString"
-        },
-        "description": {
-          "$ref": "../core.schema.json#/$defs/markdown"
-        }
-      },
-      "patternProperties": {
-        "^x-": true
-      },
-      "additionalProperties": false
-    },
-    "uniqueKey": {
-      "description": "A unique constraint: columns whose values no two rows share.",
-      "type": "object",
-      "required": ["columns"],
-      "properties": {
-        "columns": {
-          "description": "The columns of the constraint, in their order.",
-          "$ref": "#/$defs/columnNames"
-        },
-        "environments": {
-          "$ref": "../core.schema.json#/$defs/environmentList"
-        },
-        "exceptEnvironments": {
-          "$ref": "../core.schema.json#/$defs/environmentList"
-        },
-        "title": {
-          "$ref": "../core.schema.json#/$defs/title"
-        },
-        "language": {
-          "$ref": "../core.schema.json#/$defs/language"
-        },
-        "name": {
-          "description": "The name of the constraint in the database, such as orders_number_key.",
           "$ref": "../core.schema.json#/$defs/nonEmptyString"
         },
         "description": {
@@ -625,16 +573,12 @@
           "$ref": "#/$defs/columnNames"
         },
         "cardinality": {
-          "description": "How many rows of each table relate: many-to-one (the default), one-to-many, one-to-one or many-to-many.",
-          "enum": ["many-to-one", "one-to-many", "one-to-one", "many-to-many"]
+          "description": "How many rows of each table relate: many-to-one (the default), one-to-one or many-to-many.",
+          "enum": ["many-to-one", "one-to-one", "many-to-many"]
         },
         "optional": {
           "description": "Which end may have no row: target (a row of this table may have no row of the other table), source (a row of the other table may have no rows of this table), or both.",
           "enum": ["source", "target", "both"]
-        },
-        "enforced": {
-          "description": "Whether the database enforces the relation, as a foreign key: true, the default, or false for a relation that only the data follows, such as one known from code or inferred from names.",
-          "type": "boolean"
         },
         "onDelete": {
           "$ref": "#/$defs/referentialAction"

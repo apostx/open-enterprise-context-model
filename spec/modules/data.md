@@ -4,7 +4,7 @@ The data module describes where data is kept and how it is structured: data stor
 and columns, keys, indexes, checks, relations between tables, lineage, and rows of data. It also
 defines the relationship types that say which systems and components read and write the data.
 
-Schema: [`modules/data.schema.json`](../../schemas/0.1/modules/data.schema.json).
+Schema: [`modules/data.schema.json`](../../schemas/1.0/modules/data.schema.json).
 
 | Collection      | Entity type     | Description                                                                    |
 | --------------- | --------------- | ------------------------------------------------------------------------------ |
@@ -80,9 +80,29 @@ Members: the [common members](../core.md#every-entity), the
 | `default`           | string, number, boolean or null | The value when a row does not give one.                                                                             |
 | `defaultExpression` | string                          | An expression that computes the value when a row does not give one, such as now().                                  |
 | `checks`            | list of checks                  | Check constraints on the column.                                                                                    |
+| `fields`            | list of columns                 | The fields of a value that is a document, object or map, in their order: each a column, with these members.         |
+| `items`             | item                            | Each value of a column that is an array or a list.                                                                  |
 | `properties`        | object                          | Further facts as key-value pairs, as for [every entity](../core.md#every-entity).                                   |
 
 A column has at most one of `default` and `defaultExpression`.
+
+Columns of document stores and search indexes, and columns of other databases that hold JSON,
+describe the structure of their values with `fields` and `items`, at any depth. A field is a column
+of its own; its `type` is the type in the database, such as object, nested or M for a document and
+array or L for a list. Indexes name a field by its path, the names from the column down joined with
+`.`, such as `customer.address.city`; a path goes through the items of a list, as `lines.sku` names
+the `sku` of each line.
+
+### Items
+
+| Member        | Type            | Description                                                       |
+| ------------- | --------------- | ----------------------------------------------------------------- |
+| `type`        | string          | REQUIRED. The type of each value in the database, such as string. |
+| `description` | Markdown        |                                                                   |
+| `nullable`    | boolean         | Whether a value can be null.                                      |
+| `fields`      | list of columns | The fields of each value that is a document, object or map.       |
+| `items`       | item            | Each value of a value that is itself an array or a list.          |
+| `properties`  | object          | Further facts as key-value pairs.                                 |
 
 ### Primary keys
 
@@ -216,18 +236,19 @@ A relationship of these types whose ends are of other types is invalid (`wrong-r
 
 Tools check these rules after the schema; each break is an error.
 
-- Names that must differ (`duplicate-name`): the columns of a table; the tables of a data store,
-  by schema and name; the enums of a data store, by schema and name; the values of an enum.
-- Column names that must name a column (`unknown-name`): those of the primary key, of indexes,
-  of relations, of lineage and of records name columns of the table; `targetColumns` and
-  `sourceColumns` name columns of the other table. A table without `columns` does not list them,
-  so its column names are not checked.
-- A snapshot describes tables of its own data store (`invalid-value`), each once, by schema and
-  name (`duplicate-name`). Its table structures follow the rules of tables; a relation is checked
-  against the structure the snapshot gives for the other table, else against the table.
-- A relation pairs up its columns with those of the other table: `columns` and `targetColumns`
-  have the same number of columns (`invalid-value`). Without `targetColumns`, the other table has
-  a primary key (`missing-member`) with as many columns.
+- Names that must differ (`duplicate-name`): the columns of a table, and the fields of each value;
+  the tables of a data store, by schema and name; the enums of a data store, by schema and name; the
+  values of an enum.
+- Column names that must name a column (`unknown-name`): those of the primary key, of indexes, which
+  can also name a field by its path, of relations, of lineage and of records name columns of the
+  table; `targetColumns` and `sourceColumns` name columns of the other table. A table without
+  `columns` does not list them, so its column names are not checked.
+- A snapshot describes tables of its own data store (`invalid-value`), each once, by schema and name
+  (`duplicate-name`). Its table structures follow the rules of tables; a relation is checked against
+  the structure the snapshot gives for the other table, else against the table.
+- A relation pairs up its columns with those of the other table: `columns` and `targetColumns` have
+  the same number of columns (`invalid-value`). Without `targetColumns`, the other table has a
+  primary key (`missing-member`) with as many columns.
 
 Rules that need a table the model does not have, as when a model is checked on its own
 ([composition](../composition.md)), are skipped.
@@ -235,7 +256,7 @@ Rules that need a table the model does not have, as when a model is checked on i
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 components:
   orders-api: { name: Orders API }
 domains:

@@ -7,7 +7,7 @@ A model conforms to this specification when, after its includes are resolved:
 1. every document follows the rules of [Documents](core.md#documents);
 2. its includes follow the rules of [Composition](composition.md);
 3. the root model and every nested model are valid against the
-   [model schema](../schemas/0.1/model.schema.json);
+   [model schema](../schemas/1.0/model.schema.json);
 4. no qualified identifier is defined twice;
 5. every reference resolves to an entity of a type the referring member allows;
 6. no containment hierarchy forms a cycle;
@@ -86,6 +86,7 @@ The reference tooling reports problems with the following codes. Other tools MAY
 | `wrong-reference-type`       | error    | A reference names an entity of a type the member does not allow.                                                                                    |
 | `ambiguous-reference`        | warning  | A `local-id` reference resolves in the model's namespace while the root namespace has an entity of the same local identifier.                       |
 | `former-identifier`          | warning  | A reference names an entity by a former identifier.                                                                                                 |
+| `migrate-remote`             | warning  | `oecm migrate`: a remote document needs changes, which are not made.                                                                                |
 | `containment-cycle`          | error    | A containment hierarchy, such as a `parent` chain, or a `derivedFrom` chain forms a cycle.                                                          |
 | `duplicate-name`             | error    | Two things that need different names have the same name, such as two columns of a table.                                                            |
 | `unknown-name`               | error    | A name that must name something, such as a column of a key, names nothing.                                                                          |

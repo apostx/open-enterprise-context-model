@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { file_google_protobuf_descriptor } from '@bufbuild/protobuf/wkt';
 import { DirectiveLocation, Kind } from 'graphql';
 import { describe, expect, it } from 'vitest';
+import { ELEMENT_TYPES, MEMBERS, RELATIONSHIP_TYPES, VALUES } from './archimate-definition.ts';
 import { repository } from './helpers.ts';
 import { names, page, rows } from './matrix.ts';
 
@@ -201,6 +202,218 @@ const DEFINITIONS: Record<string, () => Promise<Definition>> = {
       ...['local-timestamp-nanos', 'duration', 'ascending', 'descending', 'ignore'],
     ].map((name) => ({ name, where: 'Avro' })),
   }),
+  bpmn: async () => {
+    // The metamodel of bpmn-moddle, the parser of bpmn.io: BPMN, its diagrams and their elements.
+    const definition: Definition = { members: [], values: [] };
+    for (const file of ['bpmn', 'bpmndi', 'dc', 'di']) {
+      const pkg = readJson(join(modules, `bpmn-moddle/resources/bpmn/json/${file}.json`));
+      for (const type of pkg['types'] as Json[]) {
+        const name = String(type['name']);
+        if (['bpmn', 'bpmndi'].includes(file) && type['isAbstract'] !== true) {
+          definition.members.push({ name, where: file });
+        }
+        for (const property of (type['properties'] ?? []) as Json[]) {
+          definition.members.push({ name: String(property['name']), where: `${file}:${name}` });
+        }
+      }
+      for (const enumeration of (pkg['enumerations'] ?? []) as Json[]) {
+        for (const literal of enumeration['literalValues'] as Json[]) {
+          definition.values.push({
+            name: String(literal['name']),
+            where: `${file}:${enumeration['name']}`,
+          });
+        }
+      }
+    }
+    return definition;
+  },
+  archimate: async () => ({
+    // The XML schema of the exchange format: see archimate-definition.ts.
+    members: [
+      ...[...ELEMENT_TYPES, ...RELATIONSHIP_TYPES].map((name) => ({ name, where: 'xsi:type' })),
+      ...Object.entries(MEMBERS).flatMap(([where, names]) =>
+        names.map((name) => ({ name, where })),
+      ),
+    ],
+    values: Object.entries(VALUES).flatMap(([where, names]) =>
+      names.map((name) => ({ name, where })),
+    ),
+  }),
+  dynamodb: async () => {
+    // The resource schema of AWS::DynamoDB::Table, the sections of a template and the attributes
+    // of a resource, and the members of a request of BatchWriteItem.
+    const table = fromSchema(
+      definitionsOf(
+        readJson(
+          join(repository, 'packages/export/test/parsers/cloudformation/aws-dynamodb-table.json'),
+        ),
+      ),
+      () => false,
+    );
+    const template = [
+      ...['AWSTemplateFormatVersion', 'Description', 'Metadata', 'Parameters', 'Rules'],
+      ...['Mappings', 'Conditions', 'Transform', 'Resources', 'Outputs'],
+    ].map((name) => ({ name, where: 'template' }));
+    const resource = [
+      ...['Type', 'Properties', 'Metadata', 'DependsOn', 'Condition', 'DeletionPolicy'],
+      ...['UpdatePolicy', 'UpdateReplacePolicy', 'CreationPolicy'],
+    ].map((name) => ({ name, where: 'resource' }));
+    const batch = [
+      ...['PutRequest', 'Item', 'DeleteRequest', 'S', 'N', 'B', 'BOOL', 'NULL', 'M', 'L'],
+      ...['SS', 'NS', 'BS'],
+    ].map((name) => ({ name, where: 'BatchWriteItem' }));
+    return {
+      members: [...table.members, ...template, ...resource, ...batch],
+      values: table.values,
+    };
+  },
+  openlineage: async () => {
+    // The events of OpenLineage 2-0-2 and the dataset and job facets of OpenLineage 1.56.
+    const base = join(repository, 'packages/export/test/parsers/openlineage');
+    const schemas = readdirSync(base)
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => [file, readJson(join(base, file))] as const);
+    const found = schemas.map(([file, schema]) =>
+      fromSchema(
+        Object.fromEntries(
+          Object.entries(definitionsOf(schema)).map(([where, value]) => [
+            `${file}#${where}`,
+            value,
+          ]),
+        ),
+        () => false,
+      ),
+    );
+    const facets = schemas
+      .filter(([file]) => file !== 'OpenLineage.json')
+      .flatMap(([file, schema]) =>
+        Object.keys(((schema['properties'] as Json | undefined) ?? {}) as Json).map((name) => ({
+          name,
+          where: file,
+        })),
+      );
+    return {
+      members: [...found.flatMap((definition) => definition.members), ...facets],
+      values: found.flatMap((definition) => definition.values),
+    };
+  },
+  prov: async () => {
+    // The classes and properties of PROV-O: its starting point, expanded and qualified terms.
+    const content = readFileSync(
+      join(repository, 'packages/export/test/parsers/prov/prov-o.nq'),
+      'utf8',
+    );
+    const category =
+      /^<http:\/\/www\.w3\.org\/ns\/prov#(\w+)> <http:\/\/www\.w3\.org\/ns\/prov#category> "(starting-point|expanded|qualified)"/gm;
+    const terms = [...new Set([...content.matchAll(category)].map((match) => match[1]!))];
+    return {
+      members: terms.map((name) => ({ name: `prov:${name}`, where: 'PROV-O' })),
+      values: [],
+    };
+  },
+  elasticsearch: async () => ({
+    // Elasticsearch 8.17: the body of a request that creates an index, the members of a mapping
+    // and its metadata fields, the mapping parameters of fields, the bulk actions, and the
+    // requests of the Console that the files have.
+    members: [
+      ...['mappings', 'settings', 'aliases'].map((name) => ({ name, where: 'create index' })),
+      ...['_meta', 'properties', 'dynamic', 'dynamic_templates', 'runtime', 'date_detection']
+        .concat(['numeric_detection', 'subobjects'])
+        .map((name) => ({ name, where: 'mapping' })),
+      ...['_id', '_index', '_source', '_routing', '_field_names', '_size', '_doc_count']
+        .concat(['_ignored', '_tier'])
+        .map((name) => ({ name, where: 'metadata fields' })),
+      ...['type', 'analyzer', 'search_analyzer', 'normalizer', 'coerce', 'copy_to', 'doc_values']
+        .concat(['eager_global_ordinals', 'enabled', 'fielddata', 'fields', 'format'])
+        .concat(['ignore_above', 'ignore_malformed', 'index', 'index_options', 'index_phrases'])
+        .concat(['index_prefixes', 'meta', 'norms', 'null_value', 'position_increment_gap'])
+        .concat(['properties', 'similarity', 'store', 'term_vector'])
+        .map((name) => ({ name, where: 'mapping parameters' })),
+      ...['index', 'create', 'update', 'delete'].map((name) => ({ name, where: '_bulk' })),
+      ...['PUT /<index>', 'POST /<index>/_bulk'].map((name) => ({ name, where: 'Console' })),
+    ],
+    values: [
+      ...['binary', 'boolean', 'keyword', 'constant_keyword', 'wildcard', 'long', 'integer'],
+      ...['short', 'byte', 'double', 'float', 'half_float', 'scaled_float', 'unsigned_long'],
+      ...['date', 'date_nanos', 'alias', 'object', 'flattened', 'nested', 'join'],
+      ...['integer_range', 'float_range', 'long_range', 'double_range', 'date_range'],
+      ...['ip_range', 'ip', 'version', 'aggregate_metric_double', 'histogram', 'text'],
+      ...['match_only_text', 'completion', 'search_as_you_type', 'semantic_text', 'token_count'],
+      ...['dense_vector', 'sparse_vector', 'rank_feature', 'rank_features', 'geo_point'],
+      ...['geo_shape', 'point', 'shape', 'percolator'],
+    ].map((name) => ({ name, where: 'field types' })),
+  }),
+  mongodb: async () => ({
+    // MongoDB 8.0: the keywords that $jsonSchema takes and its BSON types, the options of
+    // db.createCollection and of createIndex, and the index key values; and the mongosh methods
+    // and Extended JSON types that the scripts use.
+    members: [
+      ...['additionalItems', 'additionalProperties', 'allOf', 'anyOf', 'bsonType'],
+      ...['dependencies', 'description', 'enum', 'exclusiveMaximum', 'exclusiveMinimum'],
+      ...['items', 'maximum', 'maxItems', 'maxLength', 'maxProperties', 'minimum', 'minItems'],
+      ...['minLength', 'minProperties', 'not', 'oneOf', 'pattern', 'patternProperties'],
+      ...['properties', 'required', 'title', 'type', 'uniqueItems'],
+    ]
+      .map((name) => ({ name, where: '$jsonSchema' }))
+      .concat(
+        [
+          ...['capped', 'size', 'max', 'timeseries', 'expireAfterSeconds', 'clusteredIndex'],
+          ...['changeStreamPreAndPostImages', 'validator', 'validationLevel'],
+          ...['validationAction', 'collation', 'storageEngine', 'indexOptionDefaults'],
+          ...['viewOn', 'pipeline', 'writeConcern', 'encryptedFields', 'comment'],
+        ].map((name) => ({ name, where: 'createCollection' })),
+        [
+          ...['name', 'unique', 'sparse', 'partialFilterExpression', 'hidden', 'weights'],
+          ...['default_language', 'language_override', 'textIndexVersion'],
+          ...['2dsphereIndexVersion', 'bits', 'min', 'max', 'wildcardProjection'],
+          ...['expireAfterSeconds', 'collation', 'storageEngine'],
+        ].map((name) => ({ name, where: 'createIndex' })),
+        [
+          ...['db.getSiblingDB', 'db.createCollection', 'createIndex', 'insertMany'],
+          ...['EJSON.deserialize', '_id'],
+        ].map((name) => ({ name, where: 'mongosh' })),
+        [
+          ...['$numberDecimal', '$numberDouble', '$numberLong', '$numberInt', '$date'],
+          ...['$oid'],
+        ].map((name) => ({ name, where: 'Extended JSON' })),
+      ),
+    values: [
+      ...['double', 'string', 'object', 'array', 'binData', 'objectId', 'bool', 'date', 'null'],
+      ...['regex', 'javascript', 'int', 'timestamp', 'long', 'decimal', 'minKey', 'maxKey'],
+    ]
+      .map((name) => ({ name, where: 'bsonType' }))
+      .concat([
+        ...['1', '-1', 'text', '2dsphere', '2d', 'hashed', '$**'].map((name) => ({
+          name,
+          where: 'index keys',
+        })),
+      ]),
+  }),
+  sql: async () => ({
+    // The data definition statements of PostgreSQL 16 and MySQL 8.0: the clauses of CREATE TABLE,
+    // CREATE INDEX and ALTER TABLE, and the other statements that create objects of a database.
+    members: [
+      ...['CREATE SCHEMA', 'CREATE DATABASE', 'CREATE TYPE … AS ENUM', 'CREATE TYPE … AS'],
+      ...['CREATE DOMAIN', 'CREATE SEQUENCE', 'CREATE FUNCTION', 'CREATE PROCEDURE'],
+      ...['CREATE TRIGGER', 'CREATE EXTENSION', 'GRANT', 'REVOKE', 'CREATE ROLE'],
+      ...['CREATE POLICY', 'ENABLE ROW LEVEL SECURITY', 'CREATE TABLE', 'CREATE VIEW'],
+      ...['CREATE MATERIALIZED VIEW', 'CREATE INDEX', 'INDEX', 'COMMENT ON TABLE', 'COMMENT ='],
+      ...['COMMENT ON COLUMN', 'COMMENT ON TYPE', 'COMMENT ON CONSTRAINT', 'COMMENT ON INDEX'],
+      ...['COMMENT', 'NOT NULL', 'NULL', 'DEFAULT', 'GENERATED BY DEFAULT AS IDENTITY'],
+      ...['AUTO_INCREMENT', 'UNIQUE', 'CHECK', 'CONSTRAINT', 'PRIMARY KEY', 'ENUM'],
+      ...['GENERATED ALWAYS AS', 'STORED', 'VIRTUAL', 'COLLATE', 'CHARACTER SET'],
+      ...['PARTITION BY', 'INHERITS', 'TABLESPACE', 'UNLOGGED', 'TEMPORARY', 'ENGINE', 'WITH'],
+      ...['USING', 'FULLTEXT', 'SPATIAL', 'INCLUDE', 'WHERE', 'NULLS FIRST', 'NULLS LAST'],
+      ...['NULLS NOT DISTINCT', 'INVISIBLE', 'CONCURRENTLY', 'EXCLUDE', 'INSERT INTO … VALUES'],
+      ...['DEFAULT VALUES', '() VALUES ()', 'ALTER TABLE … ADD … FOREIGN KEY … REFERENCES'],
+      ...['ON DELETE', 'ON UPDATE', 'MATCH FULL', 'MATCH PARTIAL', 'MATCH SIMPLE', 'DEFERRABLE'],
+      ...['INITIALLY DEFERRED', 'NOT VALID', 'SET standard_conforming_strings'],
+    ].map((name) => ({ name, where: 'SQL' })),
+    values: [
+      ...['CASCADE', 'RESTRICT', 'SET NULL', 'SET DEFAULT', 'NO ACTION', 'ASC', 'DESC'],
+      ...['BTREE', 'HASH', 'TRUE', 'FALSE', 'NULL'],
+    ].map((name) => ({ name, where: 'SQL' })),
+  }),
   skos: async () => ({
     // https://www.w3.org/TR/skos-reference/#summary
     members: [
@@ -227,6 +440,10 @@ const COORDINATES =
   'A schema coordinate names a part of a schema from outside it; a schema has none';
 
 /** By format, by `where#name` or `name`. */
+// The members of BPMN types that a row of the page names as a whole, other than those named one by one.
+const wildcards = (row: string, types: string[]): Record<string, Not> =>
+  Object.fromEntries(types.map((type) => [`bpmn:${type}#*`, { row }]));
+
 const NOT_NAMED: Record<string, Record<string, Not>> = {
   openapi: {},
   asyncapi: {
@@ -410,9 +627,44 @@ const NOT_NAMED: Record<string, Record<string, Not>> = {
     styles: { row: '`views`' },
     '--': { outside: 'A comment of the DSL, which holds no data' },
   },
+  archimate: {},
+  bpmn: {
+    ...wildcards('Members of collaborations, participants, partners, interfaces and operations', [
+      ...['Collaboration', 'Interface', 'Operation', 'Participant', 'ParticipantAssociation'],
+      ...['ParticipantMultiplicity', 'PartnerEntity', 'PartnerRole', 'MessageFlowAssociation'],
+    ]),
+    ...wildcards('Members of conversations and the correlation of messages', [
+      ...['CallConversation', 'ConversationAssociation', 'ConversationNode', 'CorrelationKey'],
+      ...['CorrelationProperty', 'CorrelationPropertyBinding', 'CorrelationSubscription'],
+      ...['CorrelationPropertyRetrievalExpression', 'InteractionNode', 'SubConversation'],
+    ]),
+    ...wildcards('Members of choreographies', [
+      ...['CallChoreography', 'ChoreographyActivity', 'ChoreographyTask'],
+      'GlobalChoreographyTask',
+    ]),
+    ...wildcards('Members of the data of processes, events and activities', [
+      ...['Activity', 'Assignment', 'CatchEvent', 'DataAssociation', 'DataInput', 'DataObject'],
+      ...['DataObjectReference', 'DataOutput', 'DataStore', 'DataStoreReference', 'ThrowEvent'],
+      ...['InputOutputBinding', 'InputOutputSpecification', 'InputSet', 'ItemAwareElement'],
+      ...['ItemDefinition', 'Message', 'OutputSet'],
+    ]),
+    ...Object.fromEntries(
+      ['Diagram', 'DiagramElement', 'LabeledEdge', 'LabeledShape'].map((type) => [
+        `di:${type}#*`,
+        { row: 'Members of diagrams and their elements in general' },
+      ]),
+    ),
+  },
   dbml: {},
+  documents: {},
   avro: {},
   skos: {},
+  dynamodb: {},
+  elasticsearch: {},
+  mongodb: {},
+  openlineage: {},
+  prov: {},
+  sql: {},
 };
 
 /** The names that a page gives in backticks anywhere, with each part of a dotted name. */

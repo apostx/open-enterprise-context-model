@@ -1,6 +1,6 @@
 # The central model of the Example platform. Teams keep their own models next to their code;
 # this one aggregates them and defines what is shared.
-oecm: '0.1'
+oecm: '1.0'
 name: { $include: ./meta.yaml#/name }
 description: { $includeText: ./docs/overview.md }
 x-example-review: { $include: ./meta.yaml#/review }

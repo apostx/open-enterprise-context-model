@@ -5,8 +5,8 @@ on it: the sources, the claims they support, the claims of sources that disagree
 reliability that follows. It follows W3C PROV for sources, the statement ranks of Wikidata for
 claims that disagree, and the W3C Data Quality Vocabulary for reliability as a measure.
 
-Schema: [`modules/knowledge.schema.json`](../../schemas/0.1/modules/knowledge.schema.json); the
-members of entities are in [`core.schema.json`](../../schemas/0.1/core.schema.json).
+Schema: [`modules/knowledge.schema.json`](../../schemas/1.0/modules/knowledge.schema.json); the
+members of entities are in [`core.schema.json`](../../schemas/1.0/core.schema.json).
 
 | Collection | Entity type | Description                                                         |
 | ---------- | ----------- | ------------------------------------------------------------------- |
@@ -45,7 +45,8 @@ Every entity has these members too ([common members](../core.md#every-entity)):
 | `reliability`  | number               | How far the entity can be relied on, from 0 to 1, as a person judges it. |
 | `coverage`     | coverage             | How well the entity is known ([Coverage](#coverage)).                    |
 
-They are knowledge about the entity, not facts of the entity itself: exporters do not write them.
+They are knowledge about the entity, not facts of the entity itself: only the
+[PROV-O](../formats/prov.md) exporter writes them.
 
 ### Citations
 

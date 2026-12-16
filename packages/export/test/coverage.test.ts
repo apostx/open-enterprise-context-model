@@ -6,6 +6,7 @@
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { BpmnModdle } from 'bpmn-moddle';
 import { describe, expect, it } from 'vitest';
 import { parseAllDocuments } from 'yaml';
 import { repository } from './helpers.ts';
@@ -32,6 +33,9 @@ const EXTENSION = /(^|\s|")x-[a-z]/m;
 
 /** Probes by the first cell of a row; `inline` looks in the expectations of the format's tests. */
 const PROBES: Record<string, Record<string, Probe>> = {
+  archimate: {
+    Values: [/<value>\w+, \w+<\/value>/, /<value>\[\{&quot;|<value>\[\{"/],
+  },
   asyncapi: {
     Extensions: EXTENSION,
     'Extensions of Contact and License': /contact:\n( +\S[^\n]*\n)*? +x-/,
@@ -68,6 +72,8 @@ const PROBES: Record<string, Record<string, Probe>> = {
       inline: /displayName: 'Ada',\n\s+email: 'ada@example\.com',\n\s+picture: '/,
     },
   },
+  bpmn: {},
+
   calm: {
     '`controls`': { inline: /controls/ },
     '`adrs`': { inline: /adrs/ },
@@ -176,6 +182,56 @@ const PROBES: Record<string, Record<string, Probe>> = {
     '`oecm:*`': /oecm:\w+/,
     '`skos:historyNote`, `skos:changeNote`': /skos:historyNote/,
   },
+  dynamodb: {
+    'A template': /^AWSTemplateFormatVersion: "2010-09-09"$/m,
+    'An items file': /^\{\n {2}"[\w.-]+": \[\n {4}\{\n {6}"PutRequest"/m,
+  },
+  elasticsearch: {
+    'A file': /^PUT \/[\w-]+\n\{\n {2}"mappings"/m,
+    '`PUT /<index>`': /^PUT \/[\w-]+$/m,
+    'An array': /"tags": \{\n\s+"type": "keyword"/,
+    '`POST /<index>/_bulk`': /^POST \/[\w-]+\/_bulk$/m,
+  },
+  mongodb: {
+    'A script': /^db\.createCollection\(/m,
+    'Keys: `1`, `-1`': [/\{"[\w.]+":1[,}]/, /"[\w.]+":-1[,}]/],
+  },
+  openlineage: {
+    'A file': /^\[\n {2}\{\n {4}"eventTime"/,
+  },
+  documents: {
+    'A file': { inline: /'orders-openapi\.openapi\.yaml',/ },
+    '`.openapi.yaml`, `.openapi.json`': { inline: /'stock-openapi\.openapi\.json',/ },
+    '`.asyncapi.yaml`, `.asyncapi.json`': { inline: /'order-events\.asyncapi\.yaml',/ },
+    '`.schema.json`, `.schema.yaml`': { inline: /'order-schema\.schema\.json',/ },
+    '`.avsc`, `.avpr`, `.avdl`': {
+      inline: /'order-idl\.avdl',\n\s+'order-protocol\.avpr',\n\s+'order-record\.avsc',/,
+    },
+    '`.graphql`, `.graphql.json`': { inline: /'catalog-graphql\.graphql',/ },
+    '`.proto`': { inline: /'catalog-proto\.proto',/ },
+    '`.wsdl`': { inline: /'legacy-wsdl\.wsdl',/ },
+    '`.md`': { inline: /'design-note\.md',/ },
+    '`.json`, `.yaml`, `.xml`, `.html`, `.csv`': { inline: /'status-page\.html',/ },
+    '`.txt`': { inline: /'notes\.txt',/ },
+  },
+  prov: {
+    'A file': /^@prefix dct: <http:\/\/purl\.org\/dc\/terms\/> \.\n/,
+    '`oecm:*`': [/oecm:kind /, /oecm:path /, /oecm:x-confidence /],
+  },
+  sql: {
+    '`CREATE TYPE … AS ENUM`': /^CREATE TYPE \S+ AS ENUM \(/m,
+    '`DEFAULT`: a string, number, `TRUE`, `FALSE`, `NULL`': [
+      /DEFAULT '/,
+      /DEFAULT \d/,
+      /DEFAULT TRUE/,
+      /DEFAULT FALSE/,
+      /DEFAULT NULL/,
+    ],
+    '`INSERT INTO … VALUES`': /^INSERT INTO \S+ \([^)]*\) VALUES$/m,
+    '`ALTER TABLE … ADD … FOREIGN KEY … REFERENCES`':
+      /^ALTER TABLE \S+ ADD (CONSTRAINT \S+ )?FOREIGN KEY \([^)]*\) REFERENCES /m,
+  },
+
   structurizr: {
     identifier: [/^ +[\w-]+__[\w-]+ = container "/m, /^ +[\w-]+__[\w-]+ = [\w-]+ -> /m],
     name: /= softwareSystem "[^"]+"/,
@@ -226,8 +282,40 @@ interface Written {
   adds: boolean;
 }
 
-/** The expected files of a format's tests, as text and, for YAML and JSON, as keys and values. */
-function written(format: string): Written {
+/**
+ * The types, with the types they extend, and the members of what bpmn-moddle reads from a BPMN
+ * file, by the names of its metamodel, which the matrix uses.
+ */
+async function bpmnNames(content: string, found: Written): Promise<void> {
+  const { rootElement } = await new BpmnModdle().fromXML(content);
+  const seen = new Set<unknown>();
+  const visit = (value: unknown): void => {
+    if (Array.isArray(value)) value.forEach(visit);
+    if (value === null || typeof value !== 'object' || Array.isArray(value) || seen.has(value)) {
+      if (value !== null && typeof value !== 'object') found.values.add(String(value));
+      return;
+    }
+    seen.add(value);
+    const element = value as Record<string, unknown> & {
+      $descriptor?: { allTypes?: Array<{ name: string }> };
+    };
+    for (const type of element.$descriptor?.allTypes ?? []) {
+      found.keys.add(type.name.replace(/^\w+:/, ''));
+    }
+    for (const [key, item] of Object.entries(element)) {
+      if (key.startsWith('$')) continue;
+      found.keys.add(key);
+      visit(item);
+    }
+  };
+  visit(rootElement);
+}
+
+/**
+ * The expected files of a format's tests, as text and, for YAML and JSON, as keys and values, and
+ * for BPMN, as the names of its metamodel.
+ */
+async function written(format: string): Promise<Written> {
   const fixtures = join(repository, 'packages/export/test/fixtures');
   const found: Written = {
     text: '',
@@ -258,6 +346,7 @@ function written(format: string): Written {
       continue;
     }
     found.text += `${content}\n`;
+    if (path.endsWith('.bpmn')) await bpmnNames(content, found);
     if (/\.(ya?ml|json|avsc|avpr)$/.test(path)) {
       for (const document of parseAllDocuments(content)) collect(document.toJS(), '');
     }
@@ -277,11 +366,11 @@ function found(name: string, output: Written): boolean {
 
 describe('coverage matrices', () => {
   for (const format of FORMATS) {
-    it(`exercises every row of ${format}`, () => {
+    it(`exercises every row of ${format}`, async () => {
       const page = readFileSync(join(repository, `spec/formats/${format}.md`), 'utf8');
       const status = /Status: \*\*(supported|partial)\*\*/.exec(page)?.[1];
       expect(status, 'the status of the page').toBeDefined();
-      const output = written(format);
+      const output = await written(format);
       const probes = PROBES[format]!;
       const used = new Set<string>();
       const gaps: string[] = [];

@@ -1,6 +1,6 @@
 {
   "name": "@oecm/export",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Exporters from OECM models to other formats.",
   "license": "Apache-2.0",
@@ -9,13 +9,15 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@oecm/core": "^0.1.0",
+    "@oecm/core": "^1.0.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@asyncapi/avro-schema-parser": "^3.1.0",
     "@asyncapi/parser": "^3.6.6",
     "@asyncapi/protobuf-schema-parser": "^4.0.1",
+    "@asyncapi/react-component": "^3.3.0",
+    "@aws-sdk/client-dynamodb": "^3.1191.0",
     "@backstage/catalog-model": "^1.10.3",
     "@bufbuild/buf": "^1.76.0",
     "@bufbuild/protobuf": "^2.17.0",
@@ -23,9 +25,16 @@
     "@finos/calm-schema": "1.3.0",
     "@seriousme/openapi-schema-validator": "^2.12.0",
     "@types/n3": "^1.26.6",
+    "@types/pg": "^8.23.1",
     "ajv": "^8.20.0",
     "avro-js": "1.12.2",
+    "bpmn-js": "^18.33.1",
+    "bpmn-moddle": "^10.4.0",
+    "fast-xml-parser": "^5.12.1",
     "graphql": "^17.1.0",
-    "n3": "^2.13.12"
+    "mysql2": "^3.27.0",
+    "n3": "^2.13.12",
+    "pg": "^8.23.1",
+    "swagger-ui-dist": "^5.36.0"
   }
 }

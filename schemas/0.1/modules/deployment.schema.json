@@ -58,13 +58,8 @@
             "types": ["system"]
           }
         },
-        "technologies": { "$ref": "../core.schema.json#/$defs/technologies" },
-        "provider": {
-          "description": "Who operates the resource, such as aws, azure, gcp or on-premise. Other values are allowed.",
-          "$ref": "../core.schema.json#/$defs/nonEmptyString"
-        },
-        "infrastructureNames": {
-          "description": "Names that infrastructure uses for the resource, such as account numbers or resource names.",
+        "technologies": {
+          "description": "Technologies the element is built with or runs on, such as languages, frameworks and products.",
           "$ref": "../core.schema.json#/$defs/stringList"
         },
         "instances": {
@@ -72,6 +67,9 @@
           "type": "integer",
           "minimum": 1
         }
+      },
+      "not": {
+        "required": ["environment", "parent"]
       },
       "unevaluatedProperties": false
     },

@@ -2,18 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apostx.github.io/open-enterprise-context-model/schemas/0.1/formats/graphql.schema.json",
   "title": "OECM format block: GraphQL",
-  "description": "Data that only GraphQL needs. The model: directiveDefinitions and scalars. Types: kind, type, inputName, specifiedBy and directives. Interfaces: query, mutation, subscription, directives and types. Operations: directives. The block of a field or a variant is #/$defs/field; of an inner type expression, #/$defs/expression; of an enum value, #/$defs/enumValue.",
+  "description": "Data that only GraphQL needs. The model: directiveDefinitions and scalars. Types: kind, type, inputName, specifiedBy and directives. Interfaces: query, mutation, subscription and directives. Operations: directives. The block of a field or a variant is #/$defs/field; of an inner type expression, #/$defs/expression; of an enum value, #/$defs/enumValue.",
   "type": "object",
   "properties": {
-    "types": {
-      "description": "Interfaces: types that the schema has besides those that its requests reach.",
-      "type": "array",
-      "items": {
-        "$ref": "../core.schema.json#/$defs/reference",
-        "x-oecm-ref": { "types": ["type"] }
-      },
-      "uniqueItems": true
-    },
     "directiveDefinitions": {
       "description": "The model: the directives that every schema defines, by name.",
       "type": "object",

@@ -246,7 +246,7 @@ describe('format blocks', () => {
     formats:
       backstage:
         labels: { 'bad key': x, tier: 'not valid' }
-        owner: team
+        colour: team
 `),
     });
     expect(messages(result)).toEqual([
@@ -257,7 +257,7 @@ describe('format blocks', () => {
         "a DNS subdomain and '/', such as example.com/team-size.",
       'invalid-value: "tier" does not have the expected form. Letters and digits in groups ' +
         "separated by '-', '_' or '.', at most 63 characters; or empty.",
-      'unknown-member: "owner" is not a member of "backstage"',
+      'unknown-member: "colour" is not a member of "backstage"',
     ]);
   });
 });
@@ -389,6 +389,40 @@ tables:
       'duplicate-name: another enum of the data store is named "e"',
       'duplicate-name: another column of the table is named "a"',
       'duplicate-name: another table of the data store is named "orders"',
+    ]);
+  });
+
+  it('takes nested fields, and checks their names and the paths that indexes give', async () => {
+    const result = await check({
+      'oecm.yaml': model(`dataStores: { s: { kind: document } }
+tables:
+  orders:
+    store: s
+    columns:
+      - name: customer
+        type: object
+        fields:
+          - { name: name, type: string }
+          - { name: name, type: string }
+          - name: address
+            type: object
+            fields: [{ name: city, type: string }]
+      - name: lines
+        type: array
+        items:
+          type: object
+          fields: [{ name: sku, type: string }, { name: sku, type: string }]
+      - { name: tags, type: array, items: { type: string, nullable: false } }
+    indexes:
+      - { columns: [customer.address.city, lines.sku, tags] }
+      - { columns: [customer.zip, { column: lines.qty }] }
+`),
+    });
+    expect(messages(result)).toEqual([
+      'duplicate-name: another field of the value is named "name"',
+      'duplicate-name: another field of the value is named "sku"',
+      'unknown-name: the table has no column "customer.zip"',
+      'unknown-name: the table has no column "lines.qty"',
     ]);
   });
 

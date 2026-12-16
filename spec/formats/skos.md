@@ -19,7 +19,7 @@ IRI is `urn:oecm:` followed by the qualified identifier. An entity's `skos` bloc
 `iri` instead, such as the IRI under which a term is published already.
 
 What SKOS has no property for is written with properties of the OECM vocabulary,
-`https://apostx.github.io/open-enterprise-context-model/vocab/0.1/` (prefix `oecm`), named after
+`https://apostx.github.io/open-enterprise-context-model/vocab/1/` (prefix `oecm`), named after
 the member: `oecm:scope`, `oecm:level` and so on. Values that are not strings are typed:
 `xsd:boolean`, `xsd:integer`, `xsd:double`, or `rdf:JSON` for objects and lists.
 
@@ -80,7 +80,7 @@ examples are in English, as every text of a model
 | `rdfs:label`, `oecm:entityType`         | The name and the entity type of elements that are not glossaries, topics or terms, such as owners.                                                                                                                      |
 | `oecm:*`                                | The other members: `scope`, `level`, `status`, `reviewers`, `parts`, `validValues`, `antonyms`, `owner`, `lifecycle`, `domain`, `exclusive`, `tags`, `environments`, `exceptEnvironments`, `properties` and extensions. |
 
-Knowledge about the model is not written, as in [every format](README.md).
+Knowledge about the model is in [PROV-O](prov.md), as for [every format](README.md).
 
 ## Diagnostics
 

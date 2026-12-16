@@ -9,6 +9,9 @@ patterns have none yet, and the exporter does not write data stores, tables and 
   1.3.0 and with the reference rules of the CALM validator: unique identifiers, relationships that
   name existing nodes and interfaces, and nodes that some relationship names. The example's
   architecture also passes `calm validate --strict` of `@finos/calm-cli`.
+- **Viewer:** when `OECM_CALM` names the CALM command line, the export tests run
+  `calm validate --strict` and check that `calm docify` writes a page for each node,
+  relationship and flow.
 - **Output:** one file, `architecture.json`.
 
 ## Coverage matrix
@@ -110,7 +113,7 @@ patterns have none yet, and the exporter does not write data stores, tables and 
 
 ## Format block
 
-Schema: [`formats/calm.schema.json`](../../schemas/0.1/formats/calm.schema.json). Which members
+Schema: [`formats/calm.schema.json`](../../schemas/1.0/formats/calm.schema.json). Which members
 apply depends on what the entity, or the model, becomes:
 
 | Member                 | Applies to                                         | Description                                                                     |

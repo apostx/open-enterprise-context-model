@@ -8,7 +8,7 @@ retries and the paths taken on failure. It covers the concepts of
 architecture, the flows of [FINOS CALM](https://calm.finos.org/) and the dynamic views of
 [Structurizr](https://docs.structurizr.com/dsl/language#dynamic-view).
 
-Schema: [`modules/flows.schema.json`](../../schemas/0.1/modules/flows.schema.json).
+Schema: [`modules/flows.schema.json`](../../schemas/1.0/modules/flows.schema.json).
 
 ## Flows
 
@@ -101,7 +101,7 @@ Tools check these rules after the schema; each break is an error.
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 flows:
   place-order:
     name: Place order
@@ -137,5 +137,6 @@ flows:
 
 | Format                                         | What it writes                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------------ |
+| [BPMN](../formats/bpmn.md)                     | A process with a diagram for each flow, holding the flows that it calls  |
 | [CALM](../formats/calm.md#flows)               | A flow with a transition for each interaction step                       |
 | [Structurizr](../formats/structurizr.md#flows) | A dynamic view for each flow, with parallel sequences for parallel steps |

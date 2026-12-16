@@ -1,8 +1,8 @@
 # Operations module
 
-The operations module holds what people need to run systems. Version 0.1 covers log sources.
+The operations module holds what people need to run systems. Version 1.0 covers log sources.
 
-Schema: [`modules/operations.schema.json`](../../schemas/0.1/modules/operations.schema.json).
+Schema: [`modules/operations.schema.json`](../../schemas/1.0/modules/operations.schema.json).
 
 ## Log sources
 
@@ -45,7 +45,7 @@ Links of a log source point to its search pages, dashboards or runbooks.
 ## Example
 
 ```yaml
-oecm: '0.1'
+oecm: '1.0'
 environments:
   production: { name: Production }
 components:
