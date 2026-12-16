@@ -86,7 +86,7 @@ change the rest of the script.
   as JSON reads them: a number of a column without a number type is a double or, when it is
   whole, an integer.
 - **Snapshots:** a snapshot script has the snapshot's enums and its table structures with columns,
-  with the `name`, `schema`, `title`, `description` and `summary` of the model's table where it
+  with the `name`, `schema`, `description` and `summary` of the model's table where it
   gives none.
 
 The exporter reports:

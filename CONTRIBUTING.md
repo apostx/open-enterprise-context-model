@@ -85,6 +85,16 @@ OECM_MONGODB_URL=mongodb://127.0.0.1:27017 \
   OECM_MONGOSH=/tmp/mongosh/node_modules/.bin/mongosh npm test
 ```
 
+The Elasticsearch export tests send every request to the server that `OECM_ELASTICSEARCH_URL`
+names, with indexes under names of their own, read back the mappings and documents, and delete the
+indexes. With Docker:
+
+```sh
+docker run -d --name oecm-elasticsearch -p 9200:9200 -e discovery.type=single-node \
+  -e xpack.security.enabled=false docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+OECM_ELASTICSEARCH_URL=http://127.0.0.1:9200 npm test
+```
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases

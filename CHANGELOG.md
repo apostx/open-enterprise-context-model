@@ -24,6 +24,10 @@ All notable changes to the specification, the schemas and the reference tooling.
 - [MongoDB](spec/formats/mongodb.md) export: a mongosh script for each document store of MongoDB
   and data snapshot of one, with its collections, a `$jsonSchema` validator for each from the
   columns and their nested fields, indexes, and documents with the BSON types of their columns.
+- [Elasticsearch](spec/formats/elasticsearch.md) export: requests for the Console of Kibana Dev
+  Tools for each search store of Elasticsearch or OpenSearch and data snapshot of one, with an
+  index for each table, the mapping of its fields and nested fields, its texts in `_meta`, and its
+  documents in a bulk request.
 
 ### Changed
 
