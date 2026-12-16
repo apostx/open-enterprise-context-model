@@ -16,6 +16,9 @@ All notable changes to the specification, the schemas and the reference tooling.
   Modeler open, with its steps as tasks and events, choices and parallel branches as gateways, waits
   as catch events, failure paths on boundary events, subflows as call activities, phases as groups,
   and a diagram.
+- [SQL DDL](spec/formats/sql.md) export: a script for each relational data store and data
+  snapshot, for PostgreSQL or MySQL by the engine of the store, with schemas, enums, tables,
+  columns, keys, checks, indexes, rows, foreign keys and comments.
 
 ### Changed
 

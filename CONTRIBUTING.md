@@ -61,6 +61,18 @@ The BPMN export tests read their output with bpmn-moddle, the parser of bpmn.io,
 dependency. When xmllint is installed, they also validate the output with the XML schema of BPMN
 2.0 that bpmn-moddle ships.
 
+The SQL export tests run every script on PostgreSQL and MySQL when `OECM_POSTGRES_URL` and
+`OECM_MYSQL_URL` name servers, and read back from the catalog of the database what it holds. Each
+script runs in a new database, which the test drops afterwards, as it does the MySQL databases of
+the schemas of tables, so use servers that hold nothing else. With Docker:
+
+```sh
+docker run -d --name oecm-postgres -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16
+docker run -d --name oecm-mysql -p 3306:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.0
+OECM_POSTGRES_URL=postgresql://postgres@localhost:5432/postgres \
+  OECM_MYSQL_URL=mysql://root@127.0.0.1:3306 npm test
+```
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases
