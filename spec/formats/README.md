@@ -13,6 +13,7 @@ verified.
 | [ArchiMate](archimate.md)         | `archimate`   | Domains, teams, architecture, data, deployment               | partial: no behaviour, motivation, strategy elements, diagrams             |
 | [BPMN](bpmn.md)                   | `bpmn`        | Business flows                                               | partial: no collaborations, choreographies, process data, loops            |
 | [SQL DDL](sql.md)                 | `sql`         | Database structure and rows, for PostgreSQL and MySQL        | partial: no views, generated columns, partitions, routines                 |
+| [MongoDB](mongodb.md)             | `mongodb`     | Document collections, their schemas, indexes and documents   | partial: no views, capped collections, limits of values, partial indexes   |
 | [DBML](dbml.md)                   | `dbml`        | Database structure                                           | partial: no architecture files, colours                                    |
 | [JSON Schema](json-schema.md)     | `json-schema` | Data types                                                   | supported                                                                  |
 | [OpenAPI](openapi.md)             | `openapi`     | HTTP APIs                                                    | supported                                                                  |

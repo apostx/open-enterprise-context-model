@@ -21,6 +21,9 @@ All notable changes to the specification, the schemas and the reference tooling.
 - [SQL DDL](spec/formats/sql.md) export: a script for each relational data store and data
   snapshot, for PostgreSQL or MySQL by the engine of the store, with schemas, enums, tables,
   columns, keys, checks, indexes, rows, foreign keys and comments.
+- [MongoDB](spec/formats/mongodb.md) export: a mongosh script for each document store of MongoDB
+  and data snapshot of one, with its collections, a `$jsonSchema` validator for each from the
+  columns and their nested fields, indexes, and documents with the BSON types of their columns.
 
 ### Changed
 

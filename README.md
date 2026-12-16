@@ -68,6 +68,7 @@ npm run oecm -- export path/to/oecm.yaml --format archimate -o out   # model.xml
 npm run oecm -- export path/to/oecm.yaml --format bpmn -o out        # one .bpmn file a flow, for bpmn.io
 npm run oecm -- export path/to/oecm.yaml --format dbml -o out        # one .dbml file a data store
 npm run oecm -- export path/to/oecm.yaml --format sql -o out         # one .sql script a data store
+npm run oecm -- export path/to/oecm.yaml --format mongodb -o out     # one .mongodb.js script a document store, for mongosh
 npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
 npm run oecm -- export path/to/oecm.yaml --format openapi -o out     # one .openapi.yaml file an HTTP interface
 npm run oecm -- export path/to/oecm.yaml --format asyncapi -o out    # one .asyncapi.yaml file a messaging interface

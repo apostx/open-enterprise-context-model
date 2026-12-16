@@ -73,6 +73,18 @@ OECM_POSTGRES_URL=postgresql://postgres@localhost:5432/postgres \
   OECM_MYSQL_URL=mysql://root@127.0.0.1:3306 npm test
 ```
 
+The MongoDB export tests run every script with mongosh when `OECM_MONGODB_URL` names a server and
+`OECM_MONGOSH` the shell, and read back the collections, validators, indexes and documents. Each
+script runs in a new database, which the test drops afterwards with the databases of the schemas
+of tables. With Docker and npm:
+
+```sh
+docker run -d --name oecm-mongo -p 27017:27017 mongo:8.0
+npm install --prefix /tmp/mongosh mongosh@2
+OECM_MONGODB_URL=mongodb://127.0.0.1:27017 \
+  OECM_MONGOSH=/tmp/mongosh/node_modules/.bin/mongosh npm test
+```
+
 Every diagnostic code has a test that triggers it.
 
 ## Releases
