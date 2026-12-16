@@ -137,7 +137,7 @@ view. A view of the model that shows a flow has its own name.
 
 ## Format block
 
-Schema: [`formats/structurizr.schema.json`](../../schemas/1.0/formats/structurizr.schema.json).
+Schema: [`formats/structurizr.schema.json`](../../schemas/1.1/formats/structurizr.schema.json).
 
 | Member               | Applies to                                                                       | Description                                                                         |
 | -------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |

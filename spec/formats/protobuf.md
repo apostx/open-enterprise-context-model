@@ -106,7 +106,7 @@ for, standard or custom, are written with `options` of the block.
 
 ## Format block
 
-Schema: [`formats/protobuf.schema.json`](../../schemas/1.0/formats/protobuf.schema.json). The
+Schema: [`formats/protobuf.schema.json`](../../schemas/1.1/formats/protobuf.schema.json). The
 model has `files`; types have `type`, `import`, `parent`, `reserved`, `reservedNames`, `options`
 and `extend`; messages have `reserved`, `reservedNames` and `options`; interfaces have `service`
 and `options`; operations have `options`. Fields and variants have `number`, `jsonName`, `type`,

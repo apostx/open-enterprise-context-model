@@ -8,7 +8,7 @@ retries and the paths taken on failure. It covers the concepts of
 architecture, the flows of [FINOS CALM](https://calm.finos.org/) and the dynamic views of
 [Structurizr](https://docs.structurizr.com/dsl/language#dynamic-view).
 
-Schema: [`modules/flows.schema.json`](../../schemas/1.0/modules/flows.schema.json).
+Schema: [`modules/flows.schema.json`](../../schemas/1.1/modules/flows.schema.json).
 
 ## Flows
 

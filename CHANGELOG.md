@@ -7,6 +7,11 @@ same within a major version.
 
 ## [Unreleased]
 
+### Added
+
+- Version 1.1 of the specification, in `schemas/1.1`. A model is checked with the schemas of the
+  version it states, so that a model of 1.0 cannot use what 1.1 adds.
+
 ### Changed
 
 - The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)

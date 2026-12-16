@@ -104,7 +104,7 @@ The [formats](spec/formats/README.md) page lists the export formats.
 | Path                                           | Content                                           |
 | ---------------------------------------------- | ------------------------------------------------- |
 | [`spec/`](spec/README.md)                      | The specification                                 |
-| [`schemas/`](schemas/1.0/)                     | Normative JSON Schemas (draft 2020-12)            |
+| [`schemas/`](schemas/1.1/)                     | Normative JSON Schemas (draft 2020-12)            |
 | [`docs/requirements.md`](docs/requirements.md) | Requirements                                      |
 | [`docs/adr/`](docs/adr/README.md)              | Architecture decision records                     |
 | `packages/core`                                | Parsing, composition, validation, normalized form |

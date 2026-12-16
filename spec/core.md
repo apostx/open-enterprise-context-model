@@ -296,7 +296,7 @@ wherever it keeps the object that holds them; they MUST ignore extensions they d
 
 ## Schema annotations
 
-The JSON Schemas in [`schemas/`](../schemas/1.0/) use two annotation keywords, so that tools can
+The JSON Schemas in [`schemas/`](../schemas/1.1/) use two annotation keywords, so that tools can
 find entities and references without knowing the modules:
 
 - `x-oecm-collection` on the schema of a collection: the entity type of its entities;

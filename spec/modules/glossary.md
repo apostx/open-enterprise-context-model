@@ -6,7 +6,7 @@ the model they are about. It covers the concepts of W3C
 [SKOS](https://www.w3.org/TR/skos-reference/) and of the business glossaries of data catalogs, such
 as OpenMetadata, DataHub and Apache Atlas.
 
-Schema: [`modules/glossary.schema.json`](../../schemas/1.0/modules/glossary.schema.json).
+Schema: [`modules/glossary.schema.json`](../../schemas/1.1/modules/glossary.schema.json).
 
 | Collection   | Entity type | Description                                                    |
 | ------------ | ----------- | -------------------------------------------------------------- |

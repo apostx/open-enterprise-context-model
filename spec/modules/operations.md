@@ -2,7 +2,7 @@
 
 The operations module holds what people need to run systems. Version 1.0 covers log sources.
 
-Schema: [`modules/operations.schema.json`](../../schemas/1.0/modules/operations.schema.json).
+Schema: [`modules/operations.schema.json`](../../schemas/1.1/modules/operations.schema.json).
 
 ## Log sources
 

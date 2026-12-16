@@ -7,7 +7,7 @@ A model conforms to this specification when, after its includes are resolved:
 1. every document follows the rules of [Documents](core.md#documents);
 2. its includes follow the rules of [Composition](composition.md);
 3. the root model and every nested model are valid against the
-   [model schema](../schemas/1.0/model.schema.json);
+   [model schema](../schemas/1.1/model.schema.json);
 4. no qualified identifier is defined twice;
 5. every reference resolves to an entity of a type the referring member allows;
 6. no containment hierarchy forms a cycle;

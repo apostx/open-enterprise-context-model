@@ -10,7 +10,7 @@ and the header colours of DBML tables.
 Presentation never carries knowledge. A fact shown only in a view, such as a red that means
 "deprecated", belongs in the model as a member, a tag or a lifecycle.
 
-Schema: [`modules/views.schema.json`](../../schemas/1.0/modules/views.schema.json).
+Schema: [`modules/views.schema.json`](../../schemas/1.1/modules/views.schema.json).
 
 | Collection | Entity type | Description                                                        |
 | ---------- | ----------- | ------------------------------------------------------------------ |

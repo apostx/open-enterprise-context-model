@@ -4,7 +4,7 @@ The deployment module describes where systems run: environments, the infrastruct
 them, and the deployments of systems and components onto those resources, with the versions that
 run.
 
-Schema: [`modules/deployment.schema.json`](../../schemas/1.0/modules/deployment.schema.json).
+Schema: [`modules/deployment.schema.json`](../../schemas/1.1/modules/deployment.schema.json).
 
 ## Environments
 

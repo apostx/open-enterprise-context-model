@@ -4,7 +4,7 @@ The data module describes where data is kept and how it is structured: data stor
 and columns, keys, indexes, checks, relations between tables, lineage, and rows of data. It also
 defines the relationship types that say which systems and components read and write the data.
 
-Schema: [`modules/data.schema.json`](../../schemas/1.0/modules/data.schema.json).
+Schema: [`modules/data.schema.json`](../../schemas/1.1/modules/data.schema.json).
 
 | Collection      | Entity type     | Description                                                                    |
 | --------------- | --------------- | ------------------------------------------------------------------------------ |

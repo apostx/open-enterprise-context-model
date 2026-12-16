@@ -2,7 +2,7 @@
 
 The source module describes where code lives: repositories, and places in them.
 
-Schema: [`modules/source.schema.json`](../../schemas/1.0/modules/source.schema.json).
+Schema: [`modules/source.schema.json`](../../schemas/1.1/modules/source.schema.json).
 
 ## Repositories
 

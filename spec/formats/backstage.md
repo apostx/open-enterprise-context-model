@@ -120,7 +120,7 @@ the Backstage export does not repeat the diagnostics of the other exporters.
 
 ## Format block
 
-Schema: [`formats/backstage.schema.json`](../../schemas/1.0/formats/backstage.schema.json). The
+Schema: [`formats/backstage.schema.json`](../../schemas/1.1/formats/backstage.schema.json). The
 model's block has one member, `owner`: the owner of the entities that have none of their own and
 inherit none, as a reference to a Backstage entity, such as `group:default/guests`. Backstage
 needs an owner for every entity, and a model may record none. An entity's block:

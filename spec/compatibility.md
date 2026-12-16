@@ -71,11 +71,11 @@ local document of the model that needs a change, keeping its comments and layout
 Remote documents are not changed: each that needs a change is reported (`migrate-remote`), to be
 migrated where it is kept and locked again. A model that is not valid is not changed.
 
-From 0.1, the draft, to 1.0:
+From 0.1, the draft, to 1.0 and later:
 
-| Change                                                    | What `oecm migrate` writes                                                       |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| The version                                               | `oecm: '1.0'` in the root model and in every nested model that states a version. |
-| `dataFlow` of an interaction: `to-target` was the default | `dataFlow: to-target` on each interaction without one: in 1.0, none is unknown.  |
+| Change                                                    | What `oecm migrate` writes                                                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| The version                                               | The version of the tool, such as `oecm: '1.1'`, in the root model and in every nested model that states a version. |
+| `dataFlow` of an interaction: `to-target` was the default | `dataFlow: to-target` on each interaction without one: in 1.0, none is unknown.                                    |
 
 Everything else that changed from 0.1 to 1.0 only adds; the [changelog](../CHANGELOG.md) lists it.
