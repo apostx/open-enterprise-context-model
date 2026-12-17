@@ -7,6 +7,13 @@ same within a major version.
 
 ## [Unreleased]
 
+### Added
+
+- The OECM export (`--format oecm`) writes the normalized form of a model in one JSON file, which
+  browser-based viewers read as it is. `--query` takes a selection set, such as
+  `{ systems { name owner } }`, and keeps only those members, so that a viewer reads a much
+  smaller file of the same structure ([OECM](spec/formats/oecm.md)).
+
 ### Fixed
 
 - The model schema of 1.0 stated `"0.1"` in `oecm`, so that a JSON Schema validator on its own
