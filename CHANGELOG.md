@@ -25,6 +25,10 @@ same within a major version.
   with `notes`, written as sticky notes and diagram views; the colours of references, table groups,
   dependencies and sticky notes from styles, with `background: none`, and the style members
   `labelPosition` and `stacked` for groups; relations and lineage steps have `tags`.
+- The OECM export (`--format oecm`) writes the normalized form of a model in one JSON file, which
+  browser-based viewers read as it is. `--query` takes a selection set, such as
+  `{ systems { name owner } }`, and keeps only those members, so that a viewer reads a much
+  smaller file of the same structure ([OECM](spec/formats/oecm.md)).
 
 ### Fixed
 
