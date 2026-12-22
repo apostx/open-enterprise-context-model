@@ -43,12 +43,13 @@ npx prettier@3 --check .
 
 ## Releases
 
-Work happens on `develop`; `main` receives released versions. For a release:
+Work happens on `main`, which can therefore hold a version that is not released yet: the changelog
+lists it as unreleased, and the status in the README names the released one. For a release:
 
 1. Add the version to [CHANGELOG.md](CHANGELOG.md), and set the status in
    [README.md](README.md) and [spec/README.md](spec/README.md).
 2. Run the checks above with the tooling that implements the version.
-3. Merge `develop` into `main` and tag the merge `v<version>`.
+3. Tag the commit `v<version>`.
 
 A new version of the specification gets its own schema directory, such as `schemas/1.1`, and the
 `oecm` member of models states it.
