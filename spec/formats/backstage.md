@@ -1,12 +1,13 @@
 # Backstage Software Catalog
 
-Identifier: `backstage`. Status: **partial**. Every construct has a place in the model, except AI
-resources, the remote endpoints of MCP servers and locations; the matrix names each gap.
+Identifier: `backstage`. Status: **supported**. Every construct has a place in the model, from
+version 1.1 on.
 
 - **Version:** `backstage.io/v1alpha1` entities, as `@backstage/catalog-model` 1.10 defines them.
 - **Validator:** the export tests check every entity with the entity policies of
   `@backstage/catalog-model` (default namespace, no foreign root fields, field formats, schema) and
-  with the validator of its kind.
+  with the validator of its kind, and of its type for AI resources and MCP servers (the `alpha`
+  validators).
 - **Output:** one file, `catalog-info.yaml`, with one YAML document per entity.
 
 ## Coverage matrix
@@ -30,18 +31,17 @@ resources, the remote endpoints of MCP servers and locations; the matrix names e
 
 ### Kinds
 
-| Backstage kind                             | Model                                                                                     |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `Domain`                                   | `domains`                                                                                 |
-| `System`                                   | `systems`                                                                                 |
-| `Component`                                | `components`                                                                              |
-| `Resource`                                 | `resources`                                                                               |
-| `Group`                                    | `groups`                                                                                  |
-| `User`                                     | `people`                                                                                  |
-| `API`                                      | `interfaces`, with the definitions that the contract exporters write.                     |
-| `Location`                                 | Not model data: it tells a catalog where to read catalog files, such as the exported one. |
-| `AiResource`                               | Not covered yet: skills, rules and plugins of AI coding tools come in a later version.    |
-| `API` of type `mcp-server`: `spec.remotes` | Not covered yet: the remote endpoints of MCP servers come in a later version.             |
+| Backstage kind | Model                                                                          |
+| -------------- | ------------------------------------------------------------------------------ |
+| `Domain`       | `domains`                                                                      |
+| `System`       | `systems`                                                                      |
+| `Component`    | `components`                                                                   |
+| `Resource`     | `resources`                                                                    |
+| `Group`        | `groups`                                                                       |
+| `User`         | `people`                                                                       |
+| `API`          | `interfaces`, with the definitions that the contract exporters write.          |
+| `AiResource`   | `aiResources` ([AI module](../modules/ai.md))                                  |
+| `Location`     | `locations` of the model's block: where a catalog reads further catalog files. |
 
 ### Domain
 
@@ -101,6 +101,45 @@ takes the content of the first [document](../modules/documents.md) in its `docum
 `format` is openapi, asyncapi, graphql, protobuf or grpc. Check a definition with its own format:
 the Backstage export does not repeat the diagnostics of the other exporters.
 
+### API of type mcp-server
+
+An interface whose `protocol` is `mcp`, in any case, is an MCP server: an API of type
+`mcp-server`, which has remotes instead of a definition.
+
+| Backstage                                     | Model                                                                                        |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `spec.type`                                   | `mcp-server`                                                                                 |
+| `spec.lifecycle`, `spec.owner`, `spec.system` | As for other APIs.                                                                           |
+| `spec.remotes[]`                              | The endpoints of deployments that reach the interface, each once.                            |
+| `spec.remotes[].type`                         | The `transport` of the endpoint, else `stdio` for a command and `streamable-http` for a URL. |
+| `spec.remotes[].url`                          | The `url` of the endpoint, else its `command`.                                               |
+
+### AiResource
+
+| Backstage                                                                    | Model                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `spec.type`                                                                  | `kind`: `skill`, `rule`, `plugin`, `marketplace` or another value. |
+| `spec.lifecycle`                                                             | `lifecycle`, as for components.                                    |
+| `spec.owner`                                                                 | `owner`, else the owner of the system.                             |
+| `spec.system`                                                                | `system`                                                           |
+| `spec.version`                                                               | `version`                                                          |
+| `spec.disciplines`, `spec.agents`, `spec.dependsOn`                          | `disciplines`, `agents`, `dependsOn`                               |
+| `spec.categories`, `spec.allowedTools`, `spec.license`, `spec.compatibility` | `categories`, `allowedTools`, `license`, `compatibility`           |
+| `spec.category`, `spec.rationale`                                            | `category`, `rationale`                                            |
+| `spec.skills`                                                                | `skills`                                                           |
+| `spec.plugins`                                                               | `plugins`                                                          |
+
+The `source` of an AI resource is its `backstage.io/source-location`, as for components.
+
+### Location
+
+| Backstage                               | Model                                                     |
+| --------------------------------------- | --------------------------------------------------------- |
+| `metadata.name`, `title`, `description` | `name`, `title`, `description` of an item of `locations`. |
+| `spec.type`                             | `type`                                                    |
+| `spec.target`, `spec.targets`           | `target`, `targets`                                       |
+| `spec.presence`                         | `presence`: `required` or `optional`.                     |
+
 ### Group
 
 | Backstage                                        | Model                                        |
@@ -120,10 +159,13 @@ the Backstage export does not repeat the diagnostics of the other exporters.
 
 ## Format block
 
-Schema: [`formats/backstage.schema.json`](../../schemas/1.0/formats/backstage.schema.json). The
+Schema: [`formats/backstage.schema.json`](../../schemas/1.1/formats/backstage.schema.json). The
 model's block has one member, `owner`: the owner of the entities that have none of their own and
 inherit none, as a reference to a Backstage entity, such as `group:default/guests`. Backstage
-needs an owner for every entity, and a model may record none. An entity's block:
+needs an owner for every entity, and a model may record none. From version 1.1 on, it also has
+`locations`: Location entities, each with a REQUIRED `name` (a Backstage name), a `title`, a
+`description`, the `type` of its targets, one `target` or several `targets`, and `presence`. An
+entity's block:
 
 | Member        | Type   | Description                                                                                                                                                             |
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -159,25 +201,27 @@ by namespace and name.
 The exporter reports:
 
 - `export-missing-member` when an entity has no owner, not even an inherited one or the `owner`
-  of the model's block, or when a component, resource or group has no `kind`, which Backstage
-  requires as its type;
+  of the model's block, or when a component, resource, group or AI resource has no `kind`, which
+  Backstage requires as its type, and for a rule without `category` or `rationale`, a plugin
+  without `skills` and a marketplace without `plugins`;
 - `export-invalid-name` when two namespaces become the same Backstage namespace, or a namespace
   becomes `default`, and for an identifier longer than the 63 characters of a Backstage name;
 - `export-left-out` for a tag without characters that Backstage allows, and a label or annotation
   whose key or value Backstage does not allow, such as one longer than it allows; for an interface
-  without a definition, which is left out; and for the definitions of an interface other than the
-  one written, when `apiType` does not choose;
+  without a definition, or an MCP server without endpoints, which is left out; and for the
+  definitions of an interface other than the one written, when `apiType` does not choose;
 - `export-ignored-member` for an `apiType` that the interface has no definition of.
 
 ### Not in the catalog
 
 Backstage has no place for the following, so the exporter leaves them out: actors, the style,
-protocol and technologies of interactions, environments, the versions, instances, endpoints and
-health checks of deployments, log sources, data snapshots, glossaries, topics, terms, documents,
-flows, views, styles, repositories other than as the source location of components, `aliases`,
-`properties`, `technologies`, `external`, `codenames`, `infrastructureNames`, the `responsibilities`
-and `peripheral` of components, the `domain` of components other than through their system, the
-`repositories` of systems and components, and the `provider` and `instances` of resources. It also
+protocol and technologies of interactions, environments, the versions, instances, endpoints (other
+than the remotes of MCP servers) and health checks of deployments, log sources, data snapshots,
+glossaries, topics, terms, documents, flows, views, styles, repositories other than as the source
+location of components and AI resources, `aliases`, `properties`, `technologies`, `external`,
+`codenames`, `infrastructureNames`, the `responsibilities` and `peripheral` of components, the
+`domain` of components other than through their system, the `repositories` of systems and
+components, and the `provider` and `instances` of resources. It also
 leaves out relationships of other types than `depends-on`, and `depends-on` relationships whose
 source is not a component or a resource: only those entities have `spec.dependsOn`. The exporter
 does not write data stores and tables yet, nor the `reads` and `writes` relationships of the data

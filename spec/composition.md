@@ -157,7 +157,7 @@ A large model can be read in part through its **index**: a JSON document, `oecm.
 to the root document by default, that says where each entity is written. A tool that needs a few
 entities, and perhaps those they refer to, reads only the documents that hold them, and gets them
 as the [normalized form](#normalized-form) has them. Schema:
-[`index.schema.json`](../schemas/1.0/index.schema.json).
+[`index.schema.json`](../schemas/1.1/index.schema.json).
 
 | Member         | Type                 | Description                                                                          |
 | -------------- | -------------------- | ------------------------------------------------------------------------------------ |

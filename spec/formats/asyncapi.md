@@ -171,7 +171,7 @@ for, such as the `servers` of a channel or the `protocolVersion` of a server, ar
 
 ## Format block
 
-Schema: [`formats/asyncapi.schema.json`](../../schemas/1.0/formats/asyncapi.schema.json). Interfaces
+Schema: [`formats/asyncapi.schema.json`](../../schemas/1.1/formats/asyncapi.schema.json). Interfaces
 have `id`, `defaultContentType`, `types` and `add`; channels, operations and messages have
 `bindings`.
 

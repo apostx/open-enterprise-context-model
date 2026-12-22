@@ -4,7 +4,7 @@ The deployment module describes where systems run: environments, the infrastruct
 them, and the deployments of systems and components onto those resources, with the versions that
 run.
 
-Schema: [`modules/deployment.schema.json`](../../schemas/1.0/modules/deployment.schema.json).
+Schema: [`modules/deployment.schema.json`](../../schemas/1.1/modules/deployment.schema.json).
 
 ## Environments
 
@@ -61,15 +61,19 @@ than its own.
 
 ### Endpoints
 
-| Member      | Type      | Description                                                |
-| ----------- | --------- | ---------------------------------------------------------- |
-| `url`       | URI       | REQUIRED. The URL, such as https://api.example.com/orders. |
-| `interface` | reference | The interface reached at this address. (`interface`)       |
-| `variables` | map       | The variables of a URL template, by name.                  |
+| Member      | Type      | Description                                                                                                                                                                  |
+| ----------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`       | URI       | The URL, such as https://api.example.com/orders.                                                                                                                             |
+| `command`   | string    | From version 1.1 on, instead of a URL: the command line that starts a local server and talks to it over its standard input and output, such as `npx -y @example/mcp-server`. |
+| `interface` | reference | The interface reached at this address. (`interface`)                                                                                                                         |
+| `transport` | string    | From version 1.1 on: how clients talk to the server here, such as streamable-http, sse or stdio for MCP servers. Other values are allowed.                                   |
+| `variables` | map       | The variables of a URL template, by name.                                                                                                                                    |
+
+An endpoint has a `url` or a `command`, not both (`missing-member`, `invalid-value`).
 
 With `variables`, the URL is a template (RFC 6570) whose names in braces are the variables, such as
 `https://{region}.api.example.com`: one address for each value. Each name in braces is a variable,
-and each variable is in braces in the URL (`unknown-name`). A variable has a `default` (REQUIRED),
+and each variable is in braces in the URL (`unknown-name`); an endpoint without a URL has none. A variable has a `default` (REQUIRED),
 the value used when no other is chosen, `enum`, the values it may take, and a `description`.
 
 ### Health checks

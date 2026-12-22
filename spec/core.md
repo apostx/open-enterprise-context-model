@@ -164,6 +164,10 @@ objects** have both. The named inner objects are the enums and their values, col
 keys, indexes, checks, relations and derivations of the data module, and the enum values and
 channel parameters of the contracts module.
 
+Glossaries, topics and terms MAY also give their names and texts in further languages, as a
+multilingual vocabulary does, in `translations` from version 1.1 on
+([Translations](modules/glossary.md#translations)).
+
 ### Presence in environments
 
 Something that exists only in some environments, such as a table that is not in production yet,
@@ -296,7 +300,7 @@ wherever it keeps the object that holds them; they MUST ignore extensions they d
 
 ## Schema annotations
 
-The JSON Schemas in [`schemas/`](../schemas/1.0/) use two annotation keywords, so that tools can
+The JSON Schemas in [`schemas/`](../schemas/1.1/) use two annotation keywords, so that tools can
 find entities and references without knowing the modules:
 
 - `x-oecm-collection` on the schema of a collection: the entity type of its entities;

@@ -113,7 +113,7 @@ patterns have none yet, and the exporter does not write data stores, tables and 
 
 ## Format block
 
-Schema: [`formats/calm.schema.json`](../../schemas/1.0/formats/calm.schema.json). Which members
+Schema: [`formats/calm.schema.json`](../../schemas/1.1/formats/calm.schema.json). Which members
 apply depends on what the entity, or the model, becomes:
 
 | Member                 | Applies to                                         | Description                                                                     |

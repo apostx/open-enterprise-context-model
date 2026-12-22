@@ -5,7 +5,7 @@ OpenAPI document of an API that the model does not describe in its contracts yet
 a specification. Elements name them, or places in them, in
 [`documentation`](../core.md#document-locators).
 
-Schema: [`modules/documents.schema.json`](../../schemas/1.0/modules/documents.schema.json).
+Schema: [`modules/documents.schema.json`](../../schemas/1.1/modules/documents.schema.json).
 
 ## Documents
 

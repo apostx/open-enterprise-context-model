@@ -121,7 +121,7 @@ The block is the `graphql` [format block](#format-block).
 
 ## Format block
 
-Schema: [`formats/graphql.schema.json`](../../schemas/1.0/formats/graphql.schema.json). The model
+Schema: [`formats/graphql.schema.json`](../../schemas/1.1/formats/graphql.schema.json). The model
 has `directiveDefinitions` and `scalars`; types have `kind`, `type`, `inputName`, `specifiedBy` and
 `directives`; interfaces have `query`, `mutation`, `subscription`, `directives` and `types`;
 operations have `directives`. Fields and variants have `type` and `directives`; other expressions,

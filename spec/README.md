@@ -17,7 +17,7 @@ supported format and viewer is produced from it.
 | [Compatibility](compatibility.md) | What stays the same between versions, and migration                                                                            |
 | [Modules](modules/README.md)      | The knowledge areas: their collections and entity types                                                                        |
 | [Formats](formats/README.md)      | Export targets, their coverage matrices and format blocks                                                                      |
-| [Schemas](../schemas/1.0/)        | Normative JSON Schemas (draft 2020-12)                                                                                         |
+| [Schemas](../schemas/1.1/)        | Normative JSON Schemas (draft 2020-12)                                                                                         |
 
 The [requirements](../docs/requirements.md) and the
 [architecture decision records](../docs/adr/README.md) explain why the specification is the way it

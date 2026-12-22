@@ -4,7 +4,7 @@ The architecture module describes software systems: what they consist of, what t
 and what uses them. It covers the static structure of the C4 model (people, software systems,
 containers, components) and the nodes and relationships of architecture-as-code formats.
 
-Schema: [`modules/architecture.schema.json`](../../schemas/1.0/modules/architecture.schema.json).
+Schema: [`modules/architecture.schema.json`](../../schemas/1.1/modules/architecture.schema.json).
 
 ## Systems
 
@@ -71,11 +71,11 @@ Collection `interfaces`, entity type `interface`. A way to use a system or compo
 
 Members: the [common members](../core.md#every-entity), the [members of owned entities](../core.md#owned-entities), and:
 
-| Member     | Type      | Description                                                                                                       |
-| ---------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
-| `provider` | reference | REQUIRED. The system or component that offers the interface. (`system`, `component`) Containment.                 |
-| `protocol` | string    | The protocol, such as https, grpc, graphql, websocket, amqp, kafka, mqtt, jdbc or ldap. Other values are allowed. |
-| `version`  | string    | The version of the interface, such as v2.                                                                         |
+| Member     | Type      | Description                                                                                                                            |
+| ---------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `provider` | reference | REQUIRED. The system or component that offers the interface. (`system`, `component`) Containment.                                      |
+| `protocol` | string    | The protocol, such as https, grpc, graphql, websocket, amqp, kafka, mqtt, jdbc, ldap or mcp (an MCP server). Other values are allowed. |
+| `version`  | string    | The version of the interface, such as v2.                                                                                              |
 
 An interface belongs to its provider. The [contracts module](contracts.md) describes its operations
 and messages and adds members such as its security and license; deployments give its addresses.

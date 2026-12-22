@@ -7,7 +7,7 @@ A model conforms to this specification when, after its includes are resolved:
 1. every document follows the rules of [Documents](core.md#documents);
 2. its includes follow the rules of [Composition](composition.md);
 3. the root model and every nested model are valid against the
-   [model schema](../schemas/1.0/model.schema.json);
+   [model schema](../schemas/1.1/model.schema.json);
 4. no qualified identifier is defined twice;
 5. every reference resolves to an entity of a type the referring member allows;
 6. no containment hierarchy forms a cycle;
@@ -46,12 +46,12 @@ A format is officially supported, for a version of it, when:
 
 A format whose matrix has constructs that the model does not cover yet, or does not hold because
 they are presentation or not model data, is **partial**: its page and the
-[list of formats](formats/README.md) say which. The [coverage report](../docs/coverage-report.md)
+[list of formats](formats/README.md) say which. The [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md)
 sums up every format.
 
 ## Diagnostics
 
-The reference tooling reports problems with the following codes. Other tools MAY use them.
+The [reference tooling](https://github.com/apostx/oecm-tools) reports problems with the following codes. Other tools MAY use them.
 
 | Code                         | Severity | Meaning                                                                                                                                             |
 | ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |

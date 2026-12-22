@@ -88,7 +88,7 @@ The block is the `json-schema` [format block](#format-block) of an expression.
 
 ## Format block
 
-Schema: [`formats/json-schema.schema.json`](../../schemas/1.0/formats/json-schema.schema.json).
+Schema: [`formats/json-schema.schema.json`](../../schemas/1.1/formats/json-schema.schema.json).
 Expressions, fields and variants have the block; so do types, which also have `id` and
 `vocabulary`. Subschemas in it are type expressions of the model, with blocks of their own.
 
