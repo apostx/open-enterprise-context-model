@@ -1,3 +1,0 @@
-Project "Orders database" {
-  database_type: 'PostgreSQL 16'
-}

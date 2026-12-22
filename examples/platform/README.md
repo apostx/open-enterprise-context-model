@@ -14,12 +14,14 @@ A small model split over several documents, to show [composition](../../spec/com
 | `orders/data.yaml`        | The team's data store and tables, included collection by collection                                  |
 | `orders/contracts.yaml`   | The team's API and event contracts, included the same way                                            |
 
+With the `oecm` command of the [reference tooling](https://github.com/apostx/oecm-tools), in this directory:
+
 ```sh
-npm run oecm -- validate examples/platform/oecm.yaml
-npm run oecm -- validate --partial --root examples/platform examples/platform/orders/oecm.yaml
-npm run oecm -- resolve examples/platform/oecm.yaml
+oecm validate oecm.yaml
+oecm validate --partial --root . orders/oecm.yaml
+oecm resolve oecm.yaml
 ```
 
-The tests check that this layout and the single document
-[`platform.single.yaml`](../../packages/core/test/fixtures/platform.single.yaml) have the same
-normalized form.
+The tests of the tooling check that this layout and the single document
+[`platform.single.yaml`](https://github.com/apostx/oecm-tools/blob/main/packages/core/test/fixtures/platform.single.yaml)
+have the same normalized form.

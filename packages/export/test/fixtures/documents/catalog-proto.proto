@@ -1,3 +1,0 @@
-syntax = "proto3";
-package catalog;
-message Product { string id = 1; }
