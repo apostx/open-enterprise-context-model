@@ -1,7 +1,4 @@
-node_modules/
-coverage/
-dist/
-*.log
 .DS_Store
+*.log
+node_modules/
 .oecm/cache/
-packages/export/test/parsers/*/target/

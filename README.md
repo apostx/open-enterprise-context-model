@@ -1,14 +1,22 @@
 # Open Enterprise Context Model (OECM)
 
-An open, tool-independent data model of enterprise IT knowledge, with reference tooling.
-
-Knowledge about a system is spread over catalogs, diagrams, API contracts, database schemas and
-deployment files, each in its own format. OECM describes it once: business domains and teams,
-systems and components, their interactions, contracts, data stores, flows and deployments. Every
-supported format and viewer is then produced from that one model.
+An open, tool-independent data model of enterprise IT knowledge. This repository is the
+specification: its text, its normative schemas, example models and the reasons behind it. It holds
+no software; the [implementations](#implementations) are projects of their own.
 
 > **Status:** version 1.0.0, the first stable version ([changelog](CHANGELOG.md)). Within 1.x,
 > versions only add: see [Compatibility](spec/compatibility.md).
+
+## Abstract
+
+Knowledge about a system is spread over catalogs, diagrams, API contracts, database schemas and
+deployment files, each in its own format. None of them holds the whole picture, and keeping them
+consistent is manual work.
+
+OECM describes that knowledge once: business domains and teams, systems and components, their
+interactions, contracts, data stores, flows and deployments. Every supported format and viewer is
+then produced from that one model. A model is JSON or YAML, can be one file or be split over many
+repositories, and is read the same way by people, tools and AI agents.
 
 ## Principles
 
@@ -52,73 +60,39 @@ domains:
     description: { $includeText: ./docs/checkout.md }
 ```
 
-## Using the tooling
-
-Requirements: Node.js 22.18 or newer and npm.
-
-```sh
-npm install
-npm run oecm -- validate path/to/oecm.yaml   # report problems as file:line:column
-npm run oecm -- resolve path/to/oecm.yaml    # print the normalized form
-npm run oecm -- bundle path/to/oecm.yaml     # write one self-contained document
-npm run oecm -- lock path/to/oecm.yaml       # pin included https content in oecm.lock.json
-npm run oecm -- export path/to/oecm.yaml --format backstage -o out   # write catalog-info.yaml
-npm run oecm -- export path/to/oecm.yaml --format structurizr        # print workspace.dsl
-npm run oecm -- export path/to/oecm.yaml --format archimate -o out   # model.xml for Archi
-npm run oecm -- export path/to/oecm.yaml --format bpmn -o out        # one .bpmn file a flow, for bpmn.io
-npm run oecm -- export path/to/oecm.yaml --format dbml -o out        # one .dbml file a data store
-npm run oecm -- export path/to/oecm.yaml --format sql -o out         # one .sql script a data store
-npm run oecm -- export path/to/oecm.yaml --format dynamodb -o out    # one CloudFormation template a DynamoDB store, and its items
-npm run oecm -- export path/to/oecm.yaml --format elasticsearch -o out # one file of Console requests a search store
-npm run oecm -- export path/to/oecm.yaml --format mongodb -o out     # one .mongodb.js script a document store, for mongosh
-npm run oecm -- export path/to/oecm.yaml --format json-schema -o out # one .schema.json file a type
-npm run oecm -- export path/to/oecm.yaml --format documents -o out   # the content of each document, in its own format
-npm run oecm -- export path/to/oecm.yaml --format openapi -o out     # one .openapi.yaml file an HTTP interface
-npm run oecm -- export path/to/oecm.yaml --format asyncapi -o out    # one .asyncapi.yaml file a messaging interface
-npm run oecm -- export path/to/oecm.yaml --format openlineage -o out # openlineage.json, the lineage for Marquez
-npm run oecm -- export path/to/oecm.yaml --format protobuf -o out    # one .proto file a package
-npm run oecm -- export path/to/oecm.yaml --format prov -o out        # provenance.ttl, the sources and knowledge about the model
-npm run oecm -- export path/to/oecm.yaml --format graphql -o out     # one .graphql file a GraphQL interface
-npm run oecm -- export path/to/oecm.yaml --format avro -o out        # one .avsc file a type, one .avpr file a protocol
-npm run oecm -- export path/to/oecm.yaml --format skos               # print glossary.ttl, the glossary as SKOS
-npm run oecm -- reliability path/to/oecm.yaml # how far entities can be relied on, and contradictions
-npm run oecm -- index path/to/oecm.yaml -o path/to/oecm.index.json # where each entity is written
-npm run oecm -- get path/to/oecm.index.json orders/orders-api --depth 1 # read some entities alone
-npm run oecm -- get path/to/oecm.index.json orders/orders-api --select /description # a part of one
-npm run oecm -- migrate path/to/oecm.yaml # rewrite a model of version 0.1 for 1.0, in place
-```
-
-`oecm validate --partial` checks a team's model on its own, reporting references to entities that
-other models define as warnings. Includes read local files only inside the model's directory, or
-the directories that `--root` names, and remote content only when it is pinned, and only from the
-hosts that `--allow-host` names when it is given. An export writes
-what the format can hold, and warns about what it writes another way or leaves out; with
-`--strict`, as in CI, it then writes nothing.
-[`examples/platform`](examples/platform/README.md) shows a model split over several documents.
+[`examples/platform`](examples/platform/README.md) shows a model split over several documents, and
 [`examples/online-boutique`](examples/online-boutique/README.md) models a real microservices demo,
 with a model next to the code of each service.
-The [formats](spec/formats/README.md) page lists the export formats.
 
-## Repository layout
+## Reading the specification
 
-| Path                                           | Content                                           |
-| ---------------------------------------------- | ------------------------------------------------- |
-| [`spec/`](spec/README.md)                      | The specification                                 |
-| [`schemas/`](schemas/1.1/)                     | Normative JSON Schemas (draft 2020-12)            |
-| [`docs/requirements.md`](docs/requirements.md) | Requirements                                      |
-| [`docs/adr/`](docs/adr/README.md)              | Architecture decision records                     |
-| `packages/core`                                | Parsing, composition, validation, normalized form |
-| `packages/export`                              | Exporters                                         |
-| `packages/cli`                                 | The `oecm` command                                |
-| `examples/`                                    | Example models                                    |
+| To learn                                  | Read                                                                          |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| What OECM is for, and what it leaves out  | [Requirements](docs/requirements.md)                                          |
+| How a model is written                    | [Core](spec/core.md), then [Composition](spec/composition.md)                 |
+| What can be described                     | [Modules](spec/modules/README.md), one page for each knowledge area           |
+| What a model becomes in each format       | [Formats](spec/formats/README.md), with a coverage matrix for each            |
+| What a conforming model or tool has to do | [Conformance](spec/conformance.md) and [Compatibility](spec/compatibility.md) |
+| Why it is the way it is                   | [Architecture decision records](docs/adr/README.md)                           |
 
-## Development
+The normative parts are [`spec/`](spec/README.md) and [`schemas/`](schemas/1.1/) (JSON Schema draft
+2020-12, a directory for each version). Everything else explains them.
 
-```sh
-npm test            # unit and fixture tests
-npm run typecheck   # TypeScript checks
-npm run format      # Prettier
-```
+## Implementations
+
+| Project                                                        | What it does                                                                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [oecm-tools](https://github.com/apostx/oecm-tools)             | The reference tooling: the `oecm` command, which validates, resolves, bundles, migrates and exports models |
+| [oecm-builder-mcp](https://github.com/apostx/oecm-builder-mcp) | An MCP server with which AI agents build and maintain models                                               |
+| [DomainMap](https://apostx.github.io/domain-map-demo/)         | An offline explorer of the architecture, flows, contracts and data of a model                              |
+
+The specification can be implemented in any language from its text and schemas. The reference
+tooling checks both: its tests run against a copy of this repository at a recorded commit
+([ADR 0011](docs/adr/0011-specification-and-tooling-apart.md)).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

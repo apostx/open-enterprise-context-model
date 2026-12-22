@@ -1,6 +1,7 @@
 # Changelog
 
-All notable changes to the specification, the schemas and the reference tooling. The format follows
+All notable changes to the specification and its schemas; up to version 1.0.0 also those of the
+reference tooling, which has [a changelog of its own](https://github.com/apostx/oecm-tools/blob/main/CHANGELOG.md) since. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/); [Compatibility](spec/compatibility.md) says what stays the
 same within a major version.
@@ -41,7 +42,11 @@ same within a major version.
 
 ### Changed
 
-- The [coverage report](docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
+- This repository holds the specification only: the text, the schemas and the examples. The
+  reference tooling moved to [oecm-tools](https://github.com/apostx/oecm-tools), with its history, tests and the coverage report
+  ([ADR 0011](docs/adr/0011-specification-and-tooling-apart.md)). The `oecm` command works as before,
+  from a checkout of that repository. Models, schemas and their `$id`s did not change.
+- The [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
   keeps a supported format for each knowledge area as an open requirement: five areas have one.
 
 ## [1.0.0] - 2026-12-16
@@ -49,7 +54,7 @@ same within a major version.
 The first stable version. It covers enterprise and software architecture, the service catalog,
 flows, relational and NoSQL data, lineage, provenance, contracts and documents, and glossaries,
 each with a format that holds all of its data and a free viewer
-([coverage report](docs/coverage-report.md)). Models of 0.1 are migrated with `oecm migrate`.
+([coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md)). Models of 0.1 are migrated with `oecm migrate`.
 
 ### Added
 
@@ -94,14 +99,14 @@ each with a format that holds all of its data and a free viewer
   the identifier, revision and generator of its models.
 
 - A test that each area of the model has a format that holds all of its data, on a model with every
-  member of the areas: [coverage report](docs/coverage-report.md#where-each-area-is-kept-whole).
+  member of the areas: [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md#where-each-area-is-kept-whole).
 - [ArchiMate](spec/formats/archimate.md) export: data snapshots, as data objects.
 - [Online Boutique](examples/online-boutique/README.md) example: the microservices demo of Google
   Cloud with a model next to the code of each service, tested when read from pinned repositories
   and against the demo's own `demo.proto`.
 - Tests that open the files in the viewers of their formats: bpmn.io, Swagger UI, the AsyncAPI React
   component, Marquez, Kibana and the CALM command line:
-  [coverage report](docs/coverage-report.md#viewers).
+  [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md#viewers).
 
 ### Changed
 
@@ -171,7 +176,7 @@ The first draft of the specification, with its schemas and reference tooling.
   Further tests check the matrix of each format against the format's official definition, read
   every output back and compare its values with the model, and check that a model split over files
   and its bundle give the same files. A format whose matrix has presentation or constructs that are
-  not model data is partial; the [coverage report](docs/coverage-report.md) sums up every format.
+  not model data is partial; the [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md) sums up every format.
   OpenAPI, AsyncAPI and GraphQL documents can hold types that nothing in them refers to, listed in
   `types` of the interface's format block.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
