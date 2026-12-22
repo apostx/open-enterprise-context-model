@@ -8,6 +8,13 @@ same within a major version.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-22
+
+It only adds to 1.0: a model of 1.0 is a model of 1.1 with the same meaning, and stays at 1.0 unless
+it needs something new. The additions support SKOS, Backstage and DBML, and describe AI resources,
+such as skills and rules. From this version on, the schemas of 1.1 do not change
+([Compatibility](spec/compatibility.md#schemas-and-vocabularies)).
+
 ### Added
 
 - Version 1.1 of the specification, in `schemas/1.1`. A model is checked with the schemas of the
@@ -30,7 +37,6 @@ same within a major version.
   browser-based viewers read as it is. `--query` takes a selection set, such as
   `{ systems { name owner } }`, and keeps only those members, so that a viewer reads a much
   smaller file of the same structure ([OECM](spec/formats/oecm.md)).
-
 - The migration from 1.0 to 1.1, which changes only the version
   ([Compatibility](spec/compatibility.md#migration)), and a
   [plan](docs/migrating-to-1.1.md) for a model in use, with what to look for in the systems it
@@ -40,10 +46,12 @@ same within a major version.
 
 - The model schema of 1.0 stated `"0.1"` in `oecm`, so that a JSON Schema validator on its own
   refused every model of 1.0
-  ([issue 1](https://github.com/apostx/open-enterprise-context-model/issues/1)). It states `"1.0"` now, corrected in place as [Compatibility](spec/compatibility.md) allows for
-  such an error; the 1.1 schema states `"1.0"` and `"1.1"`, and the titles of the model and index
-  schemas name their version. A test reads each version's schemas with Ajv alone. The tools were
-  not affected.
+  ([issue 1](https://github.com/apostx/open-enterprise-context-model/issues/1)). It states `"1.0"`
+  now, corrected in place as [Compatibility](spec/compatibility.md) allows for such an error; the
+  1.1 schema states `"1.0"` and `"1.1"`, and the titles of the model and index schemas name their
+  version. A test reads each version's schemas with Ajv alone. The tools were not affected.
+- The [list of modules](spec/modules/README.md) called every module a draft, though they are stable
+  since 1.0.
 
 ### Changed
 
@@ -187,6 +195,7 @@ The first draft of the specification, with its schemas and reference tooling.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
   `reliability`, `index` and `get` (with `--select` for parts of entities).
 
-[Unreleased]: https://github.com/apostx/open-enterprise-context-model/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/apostx/open-enterprise-context-model/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v1.1.0
 [1.0.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v1.0.0
 [0.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v0.1.0
