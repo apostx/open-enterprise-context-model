@@ -31,6 +31,11 @@ same within a major version.
   `{ systems { name owner } }`, and keeps only those members, so that a viewer reads a much
   smaller file of the same structure ([OECM](spec/formats/oecm.md)).
 
+- The migration from 1.0 to 1.1, which changes only the version
+  ([Compatibility](spec/compatibility.md#migration)), and a
+  [plan](docs/migrating-to-1.1.md) for a model in use, with what to look for in the systems it
+  describes.
+
 ### Fixed
 
 - The model schema of 1.0 stated `"0.1"` in `oecm`, so that a JSON Schema validator on its own
