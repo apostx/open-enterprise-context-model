@@ -8,6 +8,13 @@ same within a major version.
 
 ## [Unreleased]
 
+### Added
+
+- ArchiMate holds more of the model: flows as business processes, with what starts them and takes
+  part in them; the views of the model, or generated ones, as diagrams with a layout and the colours
+  of the styles; what runs on a resource as a relationship between the two; and the properties that
+  tools group and colour elements by ([ArchiMate](spec/formats/archimate.md)).
+
 ## [1.1.0] - 2026-12-22
 
 It only adds to 1.0: a model of 1.0 is a model of 1.1 with the same meaning, and stays at 1.0 unless
