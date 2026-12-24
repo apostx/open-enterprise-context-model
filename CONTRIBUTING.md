@@ -20,7 +20,7 @@ specification; changes to the software belong to the
 
 ## Checks
 
-The tests of the [reference tooling](https://github.com/apostx/oecm-tools) check the
+The tests of the [reference tooling](https://github.com/oecm-org/oecm-tools) check the
 specification: the schemas on their own, the examples in the text, the example models, and each
 coverage matrix against the official definition of its format and against what the exporter writes.
 They read a copy of this repository. To check a change, commit it here, on any branch, and take

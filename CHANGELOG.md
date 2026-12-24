@@ -1,12 +1,15 @@
 # Changelog
 
 All notable changes to the specification and its schemas; up to version 1.0.0 also those of the
-reference tooling, which has [a changelog of its own](https://github.com/apostx/oecm-tools/blob/main/CHANGELOG.md) since. The format follows
+reference tooling, which has [a changelog of its own](https://github.com/oecm-org/oecm-tools/blob/main/CHANGELOG.md) since. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/); [Compatibility](spec/compatibility.md) says what stays the
 same within a major version.
 
 ## [Unreleased]
+
+The repository is at [oecm-org/open-enterprise-context-model](https://github.com/oecm-org/open-enterprise-context-model).
+The addresses that identify the schemas and the vocabulary do not change.
 
 ### Added
 
@@ -59,7 +62,7 @@ such as skills and rules. From this version on, the schemas of 1.1 do not change
 
 - The model schema of 1.0 stated `"0.1"` in `oecm`, so that a JSON Schema validator on its own
   refused every model of 1.0
-  ([issue 1](https://github.com/apostx/open-enterprise-context-model/issues/1)). It states `"1.0"`
+  ([issue 1](https://github.com/oecm-org/open-enterprise-context-model/issues/1)). It states `"1.0"`
   now, corrected in place as [Compatibility](spec/compatibility.md) allows for such an error; the
   1.1 schema states `"1.0"` and `"1.1"`, and the titles of the model and index schemas name their
   version. A test reads each version's schemas with Ajv alone. The tools were not affected.
@@ -69,10 +72,10 @@ such as skills and rules. From this version on, the schemas of 1.1 do not change
 ### Changed
 
 - This repository holds the specification only: the text, the schemas and the examples. The
-  reference tooling moved to [oecm-tools](https://github.com/apostx/oecm-tools), with its history, tests and the coverage report
+  reference tooling moved to [oecm-tools](https://github.com/oecm-org/oecm-tools), with its history, tests and the coverage report
   ([ADR 0011](docs/adr/0011-specification-and-tooling-apart.md)). The `oecm` command works as before,
   from a checkout of that repository. Models, schemas and their `$id`s did not change.
-- The [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
+- The [coverage report](https://github.com/oecm-org/oecm-tools/blob/main/docs/coverage-report.md#outstanding-a-supported-format-for-each-area)
   keeps a supported format for each knowledge area as an open requirement: five areas have one.
 
 ## [1.0.0] - 2026-12-16
@@ -80,7 +83,7 @@ such as skills and rules. From this version on, the schemas of 1.1 do not change
 The first stable version. It covers enterprise and software architecture, the service catalog,
 flows, relational and NoSQL data, lineage, provenance, contracts and documents, and glossaries,
 each with a format that holds all of its data and a free viewer
-([coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md)). Models of 0.1 are migrated with `oecm migrate`.
+([coverage report](https://github.com/oecm-org/oecm-tools/blob/main/docs/coverage-report.md)). Models of 0.1 are migrated with `oecm migrate`.
 
 ### Added
 
@@ -125,14 +128,14 @@ each with a format that holds all of its data and a free viewer
   the identifier, revision and generator of its models.
 
 - A test that each area of the model has a format that holds all of its data, on a model with every
-  member of the areas: [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md#where-each-area-is-kept-whole).
+  member of the areas: [coverage report](https://github.com/oecm-org/oecm-tools/blob/main/docs/coverage-report.md#where-each-area-is-kept-whole).
 - [ArchiMate](spec/formats/archimate.md) export: data snapshots, as data objects.
 - [Online Boutique](examples/online-boutique/README.md) example: the microservices demo of Google
   Cloud with a model next to the code of each service, tested when read from pinned repositories
   and against the demo's own `demo.proto`.
 - Tests that open the files in the viewers of their formats: bpmn.io, Swagger UI, the AsyncAPI React
   component, Marquez, Kibana and the CALM command line:
-  [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md#viewers).
+  [coverage report](https://github.com/oecm-org/oecm-tools/blob/main/docs/coverage-report.md#viewers).
 
 ### Changed
 
@@ -202,13 +205,13 @@ The first draft of the specification, with its schemas and reference tooling.
   Further tests check the matrix of each format against the format's official definition, read
   every output back and compare its values with the model, and check that a model split over files
   and its bundle give the same files. A format whose matrix has presentation or constructs that are
-  not model data is partial; the [coverage report](https://github.com/apostx/oecm-tools/blob/main/docs/coverage-report.md) sums up every format.
+  not model data is partial; the [coverage report](https://github.com/oecm-org/oecm-tools/blob/main/docs/coverage-report.md) sums up every format.
   OpenAPI, AsyncAPI and GraphQL documents can hold types that nothing in them refers to, listed in
   `types` of the interface's format block.
 - `@oecm/cli`: the `oecm` command, with `validate`, `resolve`, `bundle`, `lock`, `export`,
   `reliability`, `index` and `get` (with `--select` for parts of entities).
 
-[Unreleased]: https://github.com/apostx/open-enterprise-context-model/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v1.1.0
-[1.0.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v1.0.0
-[0.1.0]: https://github.com/apostx/open-enterprise-context-model/releases/tag/v0.1.0
+[Unreleased]: https://github.com/oecm-org/open-enterprise-context-model/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/oecm-org/open-enterprise-context-model/releases/tag/v1.1.0
+[1.0.0]: https://github.com/oecm-org/open-enterprise-context-model/releases/tag/v1.0.0
+[0.1.0]: https://github.com/oecm-org/open-enterprise-context-model/releases/tag/v0.1.0
