@@ -15,6 +15,12 @@ same within a major version.
   of the styles; what runs on a resource as a relationship between the two; and the properties that
   tools group and colour elements by ([ArchiMate](spec/formats/archimate.md)).
 
+### Fixed
+
+- Structurizr has a place for every element that a view names: a landscape of components becomes a
+  container or component view, and elsewhere the element that holds one shows instead
+  ([Structurizr](spec/formats/structurizr.md#views)).
+
 ## [1.1.0] - 2026-12-22
 
 It only adds to 1.0: a model of 1.0 is a model of 1.1 with the same meaning, and stays at 1.0 unless
