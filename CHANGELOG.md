@@ -17,12 +17,29 @@ The addresses that identify the schemas and the vocabulary do not change.
   part in them; the views of the model, or generated ones, as diagrams with a layout and the colours
   of the styles; what runs on a resource as a relationship between the two; and the properties that
   tools group and colour elements by ([ArchiMate](spec/formats/archimate.md)).
+- ArchiMate has the technologies: a `SystemSoftware` element for each language, framework and product
+  with its version, which serves what is built with it or runs on it
+  ([ArchiMate](spec/formats/archimate.md#technologies)).
+- Backstage has the contracts that a model keeps as documents: APIs, with the components that provide
+  and consume them ([Backstage](spec/formats/backstage.md#contracts-kept-as-documents)); and the
+  technologies, as tags.
+- BPMN says with whom a step is performed, by its name, and where the names of events, gateways and
+  branches are ([BPMN](spec/formats/bpmn.md#diagrams)).
+
+### Changed
+
+- ArchiMate writes documents as `Representation` instead of `Artifact`, so that tools do not list the
+  contracts of APIs among the technologies.
 
 ### Fixed
 
 - Structurizr has a place for every element that a view names: a landscape of components becomes a
   container or component view, and elsewhere the element that holds one shows instead
   ([Structurizr](spec/formats/structurizr.md#views)).
+- Structurizr shows every deployment that has resources: in the environment that it names, also when its
+  resources name none, with the resources that these are in
+  ([Structurizr](spec/formats/structurizr.md#resources-of-an-environment)). Before, such a deployment
+  was left out.
 
 ## [1.1.0] - 2026-12-22
 
